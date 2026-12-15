@@ -1,0 +1,11 @@
+# Build artifacts and local state — never commit these
+*.agapp
+dist/
+*.zip
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+.tmp-*
+*.tmp-mcpreset
+.antigem-state/

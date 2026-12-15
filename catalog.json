@@ -1,0 +1,669 @@
+{
+  "generated_from": "scripts/catalog.py",
+  "packages": [
+    {
+      "kind": "app",
+      "folder": "anyapk-picker",
+      "id": "com.anyapk.picker",
+      "name": "AnyAPK Picker",
+      "version": "1.0.0",
+      "description": "Browse GitHub releases and pick the right APK asset by architecture (default sam1am/anyapk); downloads open in your browser \u2014 this app cannot install APKs",
+      "permissions": {
+        "network": {
+          "hosts": [
+            "api.github.com"
+          ]
+        }
+      },
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "117618750cbcaf7654fc438f63aae6f5cabca52dbde9cb6860c8a9900a572ea4",
+          "size": 10096
+        },
+        {
+          "path": "icon.png",
+          "sha256": "2f445822eea43ebfe2037b0e99c08d831311f9d4b7728ed1d81e631e2fd2f464",
+          "size": 10762
+        },
+        {
+          "path": "index.html",
+          "sha256": "2ce74db3f15fbc32073ca1cf55e417ac6afe24b9bc92c81a6a617370493856c5",
+          "size": 4362
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "c046d4d04809247b3e8ae6919c532f28b4685fe55b1212fca1748c70c4f8601d",
+          "size": 455
+        },
+        {
+          "path": "style.css",
+          "sha256": "20777d4ab40b22041beb664c6d9fb4d4ad84c9042b874dade0907e7e7a99ae26",
+          "size": 1424
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "app-registry",
+      "id": "com.appregistry.miniapp",
+      "name": "App Registry",
+      "version": "1.0.0",
+      "description": "Your app list, kept straight: registry with search/filters, bulk import by package id, and Markdown/CSV/HTML/JSON export with Play & F-Droid links",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "b645db71f5b67c16ff956b9e088c51be72e62b443e30e639d53c40eceba4b19b",
+          "size": 19724
+        },
+        {
+          "path": "icon.png",
+          "sha256": "7c40ace638e56836c58ba6e844e2de8876c8f3d22c5cd50f79a15a82f726b072",
+          "size": 12605
+        },
+        {
+          "path": "index.html",
+          "sha256": "6586a4e6955a165a6a6d5185e6a210df15d607a405435fa200caec57d33bf55b",
+          "size": 9175
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "07412c44c2851f0169d1cc918b8cd558a7e4153ba78d74b02b9a319c3bf72eb0",
+          "size": 353
+        },
+        {
+          "path": "style.css",
+          "sha256": "efc80fccc913b45869779408d4f7eb0583efbd23bdcb57f12c007e9b87e28f0c",
+          "size": 2034
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "appflowy",
+      "id": "com.appflowy.workspace",
+      "name": "AppFlowy",
+      "version": "1.0.0",
+      "description": "Offline AppFlowy-style workspace: nested pages with editor and preview, task board database, search and export \u2014 all local",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "a9bfb4d2155b3e59afbbf1908a4736227d8c83d63eadca6a0393d56f501d6d14",
+          "size": 26417
+        },
+        {
+          "path": "icon.png",
+          "sha256": "d3d2a2b1d8e0cb50b816d8463a293fc1c004b42cc1e14f4b91ee39161fc37e26",
+          "size": 19852
+        },
+        {
+          "path": "index.html",
+          "sha256": "b98c0154bef7e9d8d5cf5f2c89f735063d273d8bdb8adc78f2434a5a51855c7f",
+          "size": 10314
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "4dac69833f937d28a760fa4841521d9c66361f2b9a820ccae3090a2106ac02e9",
+          "size": 326
+        },
+        {
+          "path": "style.css",
+          "sha256": "4a304a7a1351748926d47e9184b28c5a28548b2f4278c71356d42603ceed804d",
+          "size": 3519
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "autojs-script-box",
+      "id": "com.autojs.scriptbox",
+      "name": "AutoJs Script Box",
+      "version": "1.0.0",
+      "description": "Write, save and run small JavaScript scripts against AntiGem device/storage/UI APIs, with captured output \u2014 AutoJs-style scripting inside the mini app only",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "a258c726d9bb90a2294f12df21231eaadddab95b6b492ff4a16bf3beee9a1e8a",
+          "size": 13653
+        },
+        {
+          "path": "icon.png",
+          "sha256": "78b2d972ee7aa81e2bf59fa77561d75472bf28e3b434e247c27ab27ff7c980d4",
+          "size": 13221
+        },
+        {
+          "path": "index.html",
+          "sha256": "adc229fb0fc4996d13436c04008f7f00f94ec55390623b2fbc1cceb71b9f91da",
+          "size": 5797
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "4e5f360d66fa2007dab44befc6b436b3fd94ff1e77bd19ec0b100125063ad8bc",
+          "size": 366
+        },
+        {
+          "path": "style.css",
+          "sha256": "0d370eed8fd620655d579dc1f2b8976c22c849441aff7eb15fdc2b33fd909514",
+          "size": 2078
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "battery-watch",
+      "id": "com.batterywatch.miniapp",
+      "name": "Battery Watch",
+      "version": "1.0.0",
+      "description": "Battery level, charging state and drain/charge history sampled on this phone \u2014 sessions, %/hour estimates and level chart, all local",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "6f35139091cfa1ea36c6b008386074d250a57257ac31057e4df07f83acabf4ae",
+          "size": 15937
+        },
+        {
+          "path": "icon.png",
+          "sha256": "f3b4a618e19c8c3a60ee68e182c16467df99bef8165b1b44cf792a21e4ac5e56",
+          "size": 13990
+        },
+        {
+          "path": "index.html",
+          "sha256": "13bac5858080d1f3afbd898f0eaddcf0fc9ca991b02ec9eeaa1e3364c7342a1b",
+          "size": 6511
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "f3ca2d2a25305ec03d60113f8b0fc0286b8c696be7f2be1aa6af244780705ed8",
+          "size": 343
+        },
+        {
+          "path": "style.css",
+          "sha256": "8d49a7893d87c2d9eeea006d2dfb8085074810fe2154a6a4d8319179db0d0e08",
+          "size": 2325
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "block-drop",
+      "id": "com.blockdrop.miniapp",
+      "name": "Block Drop",
+      "version": "1.0.0",
+      "description": "A falling-block game for the phone: ghost piece, hold, next queue, levels and combos, swipe + button + keyboard controls, high score on-device",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "1cb7dfffb7d2081a36a23061ce403c59d8d616bd514cb2b3be0342d9d9e442ca",
+          "size": 24571
+        },
+        {
+          "path": "icon.png",
+          "sha256": "c191a5d217e0664fb725af7f6c60406c70467b8ee33d12d36367fd5bf4d00409",
+          "size": 5790
+        },
+        {
+          "path": "index.html",
+          "sha256": "38ca50d306d4ec04760cd816da7b387385caeb98c5d1dd30e246d89650e7e2b5",
+          "size": 6758
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "f2377eefff8963fe45213e206a0088ce0537b3668feee817727d659a35a554fd",
+          "size": 345
+        },
+        {
+          "path": "style.css",
+          "sha256": "665d15da2f099e935ffcbfb188e37e472611331b59cd8c0363cd2b4ae072dcc2",
+          "size": 2559
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "connectbot-host-vault",
+      "id": "com.connectbot.hostvault",
+      "name": "SSH Host Vault",
+      "version": "1.0.0",
+      "description": "Offline SSH host-profile vault for ConnectBot users: nicknames, hosts, ports, usernames and auth-method notes \u2014 never passwords or private keys",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "da94ba29985df426d8d37c59970c738a89a901758bae5b216154c8d4cc1578ba",
+          "size": 16581
+        },
+        {
+          "path": "icon.png",
+          "sha256": "9d77e596acf7e2679eaf85c67a78d830a188399fe854cdc677d284f47b705d42",
+          "size": 8047
+        },
+        {
+          "path": "index.html",
+          "sha256": "bacd56371d0f0440662c9e88ebab95d7b83af5715e9b114d1d4fc897e6749211",
+          "size": 13525
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "c8be84f4e58338c5ee86f71a80a2008521f7cf743a1d237ac40591c9cf50bc21",
+          "size": 355
+        },
+        {
+          "path": "style.css",
+          "sha256": "cb2d24c7f52a773df6d3f2a959690cae222da42491154ddba1311ad164bbdef0",
+          "size": 2632
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "find-my-ip",
+      "id": "com.findmyip.workspace",
+      "name": "Find My IP",
+      "version": "1.0.0",
+      "description": "Your public IPv4/IPv6 at a glance (ipify only), on-device change history, and offline IP tools \u2014 validator, classifier and CIDR calculator. No geo lookup.",
+      "permissions": {
+        "network": {
+          "hosts": [
+            "api.ipify.org",
+            "api6.ipify.org",
+            "api64.ipify.org"
+          ]
+        }
+      },
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "b8ebf29d96c53a4b971880a5ed82fb32cbc5a16df927501f3865be549987e05c",
+          "size": 19599
+        },
+        {
+          "path": "icon.png",
+          "sha256": "5d18d176a6f2f56fb74a21c88285904745e69ab0c787e5fd26a0a60be4c04ded",
+          "size": 23675
+        },
+        {
+          "path": "index.html",
+          "sha256": "df7aa0816819676e8640f52cd33f7165fa8a6bbe34be90b72ed50e02d96ced3a",
+          "size": 9649
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "f275c30a04cb16361062625da80570ccfd94d60c83806c9de680aaf2749ef2a7",
+          "size": 509
+        },
+        {
+          "path": "style.css",
+          "sha256": "afaa4fba1e036237a2aae807635f983e0a2d2238d2aecc9fcbe7d2a139d85240",
+          "size": 1843
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "keystone-packet-builder",
+      "id": "com.keystone.packetbuilder",
+      "name": "Keystone Packet Builder",
+      "version": "1.0.0",
+      "description": "Build Keystone dispute packets (gfe_check / ingestion_check) as on-device check summaries compatible with PacketViewerActivity \u2014 offline, no raw PII",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "5f056977d1b9204b0e4c83ce716f7d43d811720028605d894c2b07970a4ae312",
+          "size": 21851
+        },
+        {
+          "path": "icon.png",
+          "sha256": "1980adaea7749a5993a64bd158bf588a3ebf7959d230bcd747b406d1b5d1c8d0",
+          "size": 4622
+        },
+        {
+          "path": "index.html",
+          "sha256": "fc31db92432ebd4ad6a59c992a26e18a9c67e432e320ee78ee9d63a909fd6bf1",
+          "size": 15103
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "8fe5689061ecbde081779aa7f2292c1f6b3462e736e7ff0b81b335ab0eeacb13",
+          "size": 371
+        },
+        {
+          "path": "style.css",
+          "sha256": "15f4fc6de3fea9e4cc1fd84036e1b859e7d8b66a142ca26fa3e02cf22fb1fb4c",
+          "size": 2775
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "md-notes",
+      "id": "com.example.mdnotes",
+      "name": "MD Notes",
+      "version": "1.1.0",
+      "description": "Markdown notes as real .md files: search, tags, preview, backup and share",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "96f8e4908dd824497a27ce730ed961832afe12a2b090b348fa21996796f3cd1e",
+          "size": 29848
+        },
+        {
+          "path": "check_dom_ids.py",
+          "sha256": "a17a324911f1f07758a4395402f9e2331f76fb0afb079f64fa31f754b2c86187",
+          "size": 1947
+        },
+        {
+          "path": "index.html",
+          "sha256": "d5be3748e9e0905b9a581966cd9a8a7a001488e474b29fccf85b8db5844c189c",
+          "size": 4404
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "344c4d81c17867d3dfebeb95484120161350b8f24a316f0f4324b3a52b924ac8",
+          "size": 250
+        },
+        {
+          "path": "style.css",
+          "sha256": "8547977af6f4b69af7a8c9065c12e0e8381de8a2e47b17d0fe25c92d01955e90",
+          "size": 3181
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "mister-download-manager",
+      "id": "com.misterdownloadmanager.dashboard",
+      "name": "Mister Download Manager",
+      "version": "1.0.0",
+      "description": "Dashboard, install guide and offline download-queue planner for Mister Download Manager (anefzaoui/misterdownloadmanager) \u2014 it plans downloads, it does not download",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "78ea07f86c800327ce13b389bda2e31cbf075875554872d43e13fc4ff4f4749c",
+          "size": 22812
+        },
+        {
+          "path": "icon.png",
+          "sha256": "af8552ef5978ff7c298a5180dbbfb8e396f2bc8bf6502319867a614c133bdc23",
+          "size": 8692
+        },
+        {
+          "path": "index.html",
+          "sha256": "3f430322ea9eaffa46bc60da40a593ea21252bf0c60d959c0a4f4e705241d6a5",
+          "size": 15531
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "4e7832cfa03a45a3de853d603e7c779156e43c3a7e083390b8dd1546b9697afb",
+          "size": 396
+        },
+        {
+          "path": "style.css",
+          "sha256": "ec662fb6148cd0c5591eba10a83d87384f8b76bcb39db4333bcddcc6181d300f",
+          "size": 3126
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "octogit",
+      "id": "com.octogit.workspace",
+      "name": "OctoGit",
+      "version": "1.0.0",
+      "description": "A better GitHub experience on mobile: offline OctoGit-style workspace (repos, files, editor drafts, releases, pins) with optional live GitHub mode \u2014 token off by default",
+      "permissions": {
+        "network": {
+          "hosts": [
+            "api.github.com"
+          ]
+        }
+      },
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "e742a398f12922d7d76e6078492872825480b709e031e4be8699ccd6c575f8b0",
+          "size": 30337
+        },
+        {
+          "path": "icon.png",
+          "sha256": "824a708b1924a66e9cd681a3e333027cad88b028a8da2c4ee78329ab8b61b3d8",
+          "size": 13992
+        },
+        {
+          "path": "index.html",
+          "sha256": "b35b536a480215eaf8aad27d00a2c6a3dcbc020c0ffa22f5a000450280cadf14",
+          "size": 11289
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "099056d166b9dd2d7ba435517507e9db75e1561db1c4ca499bdff5992a84f077",
+          "size": 468
+        },
+        {
+          "path": "style.css",
+          "sha256": "d7f0d2f2d06c243814a4ad5061c739d86c1c701cf7728460f041b61904333657",
+          "size": 3320
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "rustanything-dashboard",
+      "id": "com.rustanything.dashboard",
+      "name": "Rust Anything",
+      "version": "1.0.0",
+      "description": "Migration dashboard for erkamyaman/rust-anything: checklist, commands, languages and results \u2014 fully offline",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "d83b7610e46b251c0dbfcae7912aaf7e7c9f7f6e9f6e22e041e0f0f09044a094",
+          "size": 14558
+        },
+        {
+          "path": "icon.png",
+          "sha256": "c788078d023f7ae313d0a24175d1ad089c759ebd6c103c9982661fe53fe30485",
+          "size": 15210
+        },
+        {
+          "path": "index.html",
+          "sha256": "eeb17b24993a2664475522e113a23d0ce3954f60579a7342ee447bd9fb815ae1",
+          "size": 10877
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "ae5bae24e06d9e83e6f9d230760ebc1ae2256c935329c795fe32753b72e965b3",
+          "size": 321
+        },
+        {
+          "path": "style.css",
+          "sha256": "3637e3e35d0185cbf7621ef1632f2c88a53e0044fbc52a7552f06b049898fa57",
+          "size": 2474
+        }
+      ]
+    },
+    {
+      "kind": "plugin",
+      "folder": "aio-sideloading",
+      "id": "aio-sideloading",
+      "name": "AiO Sideloading Guides & Resources",
+      "version": "1.0.0",
+      "description": "Knowledge MCP from the AiO Sideloading guide (Pub: 30 Nov 2026, Edit: 15 Dec 2026, @th3g3ntl3mxn): recommend a sideloading method for the exact iOS version (Enterprise/NexStore & Feather-Ksign, SideInstaller, SideStore+LiveContainer, TrollStore 14-17 excl. 14.0b1/16.7/17.0.1+, Sideloadly, paid certs), compare methods, and answer FAQ/troubleshooting (blacklist/DNS, 7-day refresh, JIT, push vs local notifications). No browser automation or host permissions.",
+      "permissions": [],
+      "tools": [
+        "sideload_recommend",
+        "sideload_get_method",
+        "sideload_compare",
+        "sideload_faq",
+        "sideload_troubleshoot",
+        "sideload_versions_matrix"
+      ],
+      "files": [
+        {
+          "path": "icon.svg",
+          "sha256": "6d1275ea0f8fa675f7e4b396a43959e538be739522b5caa6f0cf9aa91f0cff34",
+          "size": 477
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "e2b24d129ec2e989d040632a8fcc38771629ecff3fb379c1f395e20a8f868ce3",
+          "size": 6223
+        },
+        {
+          "path": "skills/aio-sideloading/blacklist-and-refresh.md",
+          "sha256": "ca30427ce9a4ad50832e06b58c53e98ae958d190bb72c6f6a5e78086f584760a",
+          "size": 2028
+        },
+        {
+          "path": "skills/aio-sideloading/enterprise-setup.md",
+          "sha256": "1f39f482aa6b3dfe218058c84bdb813d3f2cef1aa32a90752d6b7d4e8356d2d3",
+          "size": 2177
+        },
+        {
+          "path": "skills/aio-sideloading.md",
+          "sha256": "6647b1952058a4c4c720ae7db984e423f19d1cd13084fbe4282d953e4c6ee576",
+          "size": 5333
+        },
+        {
+          "path": "worker.js",
+          "sha256": "a6bb5f5458358c2e665e771d49ab845d19e051fdf785802aae6d37426a988fbd",
+          "size": 29497
+        }
+      ]
+    },
+    {
+      "kind": "plugin",
+      "folder": "keystone-audit-guard",
+      "id": "keystone-audit-guard",
+      "name": "Keystone Audit Guard",
+      "version": "1.0.1",
+      "description": "Guard an audit/ingestion pipeline against dark-pattern traps: vague-denial masking, zero-payment limbo, GFE $400 variance, statistical baseline poisoning (MAD/IQR/Z-score consensus), replay duplicates (composite SHA-256 dedupe), temporal/version blindness, and ReDoS regex patterns \u2014 plus static-only analysis of rooted-Android CA bind-mount scripts (never executes them).",
+      "permissions": [
+        "storage"
+      ],
+      "tools": [
+        "audit_claim",
+        "audit_outliers",
+        "dedupe_records",
+        "audit_regex_safety",
+        "analyze_ca_script"
+      ],
+      "files": [
+        {
+          "path": "claim.js",
+          "sha256": "784caae8491349f2b5bc7e818138812311fe1640707b9ee0e566ec3756a98da3",
+          "size": 5489
+        },
+        {
+          "path": "dedupe.js",
+          "sha256": "5787f808e6b78e179d85d2be1e04f01992e721ef4085de71e6fdce3cd75c43c2",
+          "size": 2486
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "f232af71c3211bca2796fbb943f6812ed6e03c8521431431627598952ce8ad30",
+          "size": 397
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "9c9e6baf4839a41096e64dee012dc79c9c093496e378ead72fde8bdd83b9c13b",
+          "size": 6937
+        },
+        {
+          "path": "outliers.js",
+          "sha256": "5e3b7f4a4d71c99778add75bac1c85362174ab51f0b940dcb9e29c95dc36083b",
+          "size": 2627
+        },
+        {
+          "path": "scriptguard.js",
+          "sha256": "87ff64b87067f23b58338af0077503154ff3daa4f2b41b847c1d3641fbcd24af",
+          "size": 6993
+        },
+        {
+          "path": "skills/keystone-audit-guard/troubleshooting.md",
+          "sha256": "2456b002cc7a104bdd691f648cb6c3c95548bf063acaa72d0b52eeffbb457c9d",
+          "size": 3679
+        },
+        {
+          "path": "skills/keystone-audit-guard.md",
+          "sha256": "8fc256d29ba4b9b67825574bbb0e29d51f28d4c8e0e401a0ee3ac7b9cc544f94",
+          "size": 3877
+        },
+        {
+          "path": "util.js",
+          "sha256": "78bef5b9e950a24c88fea3e493eeff5afd522e55993539fbccb7f9b08316e6e6",
+          "size": 2755
+        },
+        {
+          "path": "worker.js",
+          "sha256": "649129039f0cbcd84da62fb4b3920ed1538fe69d28ff6f11aa57b713fdceaf7a",
+          "size": 1322
+        }
+      ]
+    },
+    {
+      "kind": "plugin",
+      "folder": "mcp-reset-reconnect",
+      "id": "mcp-reset-reconnect",
+      "name": "MCP Reset & Reconnect",
+      "version": "1.0.0",
+      "description": "Fix the all-personal-MCPs-401 failure: compare the X-Device-Id header in the AntiGem bridge configs against the current device TOKEN (fingerprints only, never values), back up both configs, rewrite stale localhost headers, and verify \u2014 reconnecting notes/theme/language/mini-app/plugin-developer and extension MCPs without touching remote servers.",
+      "permissions": [
+        "antigemFiles"
+      ],
+      "tools": [
+        "mcp_diagnose",
+        "mcp_reset_apply",
+        "mcp_reset_verify",
+        "mcp_backup_list"
+      ],
+      "files": [
+        {
+          "path": "icon.svg",
+          "sha256": "18c32ce17f2ad906942b53400b854c7a2bc2ac3b6ff8156d543740128ac12bfe",
+          "size": 339
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "df5d369521286849f0da00fff2c2912fe3620d6f57ea35fef9d99c64f58984db",
+          "size": 2822
+        },
+        {
+          "path": "skills/mcp-reset/troubleshooting.md",
+          "sha256": "3bf7fe4a97f911087cebf710430d45c728b0a773129456aa96b7fb3c9513c9c6",
+          "size": 2998
+        },
+        {
+          "path": "skills/mcp-reset.md",
+          "sha256": "e019efc8d92b58b16a014e5b1108710725c641020921b80044ef5dfd971c55a5",
+          "size": 3380
+        },
+        {
+          "path": "worker.js",
+          "sha256": "7a02b8e794256eae9951a281ba3815688304736e67c0146be6e86f2c6b0426fa",
+          "size": 10208
+        }
+      ]
+    }
+  ]
+}
