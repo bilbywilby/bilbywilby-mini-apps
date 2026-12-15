@@ -509,6 +509,43 @@
     },
     {
       "kind": "app",
+      "folder": "quicktile-commands",
+      "id": "com.quicktile.commands",
+      "name": "QuickTile Commands",
+      "version": "1.0.0",
+      "description": "Copyable adb/Shizuku settings commands for the secure settings QuickTile toggles \u2014 Private DNS, USB debugging, Wi-Fi scanning, animations and more, with favorites and a custom builder",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "f4b73b2347c2dc6074f73b271dacc48a3d260462d19883025f4b2b4372d4d6f5",
+          "size": 16307
+        },
+        {
+          "path": "icon.png",
+          "sha256": "fe27c97e9c09f1b8c40ab3b7efb462eae4c3984044badc1b71211e31d1b7716c",
+          "size": 11015
+        },
+        {
+          "path": "index.html",
+          "sha256": "f120f6192d3370fbad8e2fd0f7d11980a445e289a2eb8eb4df14240d5c24cf8e",
+          "size": 7758
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "c398952422c3354ff643f12eb76d9333ac5fee47b052533adfb2d9801de6773e",
+          "size": 397
+        },
+        {
+          "path": "style.css",
+          "sha256": "14abf681c749d5074f389ff38236b45271b0c4b135edf847bd1edc6034ed8937",
+          "size": 2268
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "rustanything-dashboard",
       "id": "com.rustanything.dashboard",
       "name": "Rust Anything",
