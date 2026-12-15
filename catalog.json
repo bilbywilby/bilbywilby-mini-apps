@@ -619,6 +619,43 @@
       ]
     },
     {
+      "kind": "app",
+      "folder": "zip-manager",
+      "id": "com.zipmanager.miniapp",
+      "name": "Zip & RAR Manager",
+      "version": "1.0.0",
+      "description": "Inspect, verify and extract ZIP archives and create new ones on-device; RAR files are detected and handed off (RAR extraction needs the native RAR app)",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "e5345a0bb80c6af51dfe631408d2402b96c0296771adef0df2da3517c7184ada",
+          "size": 25454
+        },
+        {
+          "path": "icon.png",
+          "sha256": "033571866d8558427fd161eefaba98b75c7c49065f10d759576f87f3d5d9a289",
+          "size": 9490
+        },
+        {
+          "path": "index.html",
+          "sha256": "14eedc710f1e1a13f093cc057b8677a0b7069f1df87dae693358d6915c9098fc",
+          "size": 8449
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "e8c7f8107a0d9a504546d699061dc8ed1c35ccca3f1753ebcb4113cf40699114",
+          "size": 362
+        },
+        {
+          "path": "style.css",
+          "sha256": "66d3998b38b1353a71bdc944569b41e38a6077b21a9602f0aa9326296ee40c85",
+          "size": 2791
+        }
+      ]
+    },
+    {
       "kind": "plugin",
       "folder": "aio-sideloading",
       "id": "aio-sideloading",
