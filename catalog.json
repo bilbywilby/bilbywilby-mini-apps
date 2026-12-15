@@ -162,6 +162,43 @@
     },
     {
       "kind": "app",
+      "folder": "autumandu",
+      "id": "com.autumandu.fuellog",
+      "name": "AutuMandu",
+      "version": "1.0.0",
+      "description": "Vehicle fuel log: cars, refuelings with full-tank consumption, recurring costs, reminders, reports and CSV export \u2014 all local",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "d011198485738bec457be107a43b193365360c161a097c6ba1cb015262bf4c74",
+          "size": 40014
+        },
+        {
+          "path": "icon.png",
+          "sha256": "766d6de359268531126fcb5fbc4672d345f8608cf0fc2f0d819a0204232f64ab",
+          "size": 13117
+        },
+        {
+          "path": "index.html",
+          "sha256": "a3022cca1648ed9e824462bc3c995f5509e6710b2e2ea284bef9562caf0280d2",
+          "size": 15199
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "71b5cd377fdf85580212cee7a8678852f2d1e301455cca72b8fb5119f6a5d130",
+          "size": 329
+        },
+        {
+          "path": "style.css",
+          "sha256": "cfc2d5e92aba647153a58ae5feb3d3429883033c2651ae9ba361c14e6eb78d97",
+          "size": 2716
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "battery-watch",
       "id": "com.batterywatch.miniapp",
       "name": "Battery Watch",
