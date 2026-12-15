@@ -123,15 +123,20 @@
       "folder": "autojs-script-box",
       "id": "com.autojs.scriptbox",
       "name": "AutoJs Script Box",
-      "version": "1.0.0",
-      "description": "Write, save and run small JavaScript scripts against AntiGem device/storage/UI APIs, with captured output \u2014 AutoJs-style scripting inside the mini app only",
-      "permissions": [],
+      "version": "1.1.0",
+      "description": "Write, save and run small JavaScript scripts against AntiGem device/storage/UI APIs and (with your per-server approval) MCP tools like Notes and Themes, with captured output \u2014 AutoJs-style scripting inside the mini app only",
+      "permissions": {
+        "mcp": [
+          "notes_mcp",
+          "theme_mcp"
+        ]
+      },
       "tools": [],
       "files": [
         {
           "path": "app.js",
-          "sha256": "a258c726d9bb90a2294f12df21231eaadddab95b6b492ff4a16bf3beee9a1e8a",
-          "size": 13653
+          "sha256": "fbd3a6cb2eb68e80c612a7cfb731addc63e9903b72fa7593005746752f4d537b",
+          "size": 18695
         },
         {
           "path": "icon.png",
@@ -140,13 +145,13 @@
         },
         {
           "path": "index.html",
-          "sha256": "adc229fb0fc4996d13436c04008f7f00f94ec55390623b2fbc1cceb71b9f91da",
-          "size": 5797
+          "sha256": "d0f6876000fa847e65641039e9d8bf28ed7f616f66ef9208dabede12091324fa",
+          "size": 7151
         },
         {
           "path": "manifest.json",
-          "sha256": "4e5f360d66fa2007dab44befc6b436b3fd94ff1e77bd19ec0b100125063ad8bc",
-          "size": 366
+          "sha256": "2cec6117d93cc36fb0eac166b57390927c0c5bc602aa3fcfae35afcda0ba5ef7",
+          "size": 490
         },
         {
           "path": "style.css",

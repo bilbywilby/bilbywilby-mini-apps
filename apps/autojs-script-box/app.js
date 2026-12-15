@@ -15,6 +15,11 @@ const storage = AG && AG.storage ? AG.storage : {
 export const SCRIPT_TIMEOUT_MS = 5000;
 export const MAX_SCRIPT_CHARS = 20000;
 const HAPTIC_KINDS = ['light', 'medium', 'heavy', 'selection', 'success', 'warning', 'error'];
+export const MCP_ALLOWED = ['notes_mcp', 'theme_mcp'];
+export function slugifyFilename(title) {
+  const base = String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  return (base || 'script') + '.js';
+}
 
 export function fmtValue(v) {
   if (typeof v === 'string') return v;
@@ -69,6 +74,23 @@ export function makeApi(store, ag) {
         if (ag && ag.device && ag.device.copy) return await ag.device.copy(String(text));
         if (typeof navigator !== 'undefined' && navigator.clipboard) return await navigator.clipboard.writeText(String(text));
         throw new Error('clipboard unavailable');
+      },
+    },
+    mcp: {
+      list: async function (server) {
+        if (!MCP_ALLOWED.includes(server)) throw new Error('api.mcp server not allowed: ' + server + ' (allowed: ' + MCP_ALLOWED.join(', ') + ')');
+        if (!ag || !ag.mcp || !ag.mcp.list) throw new Error('api.mcp unavailable outside the AntiGem app');
+        return await ag.mcp.list(server);
+      },
+      call: async function (server, tool, args) {
+        if (!MCP_ALLOWED.includes(server)) throw new Error('api.mcp server not allowed: ' + server + ' (allowed: ' + MCP_ALLOWED.join(', ') + ')');
+        if (!ag || !ag.mcp || !ag.mcp.call) throw new Error('api.mcp unavailable outside the AntiGem app');
+        const r = await ag.mcp.call(server, tool, args || {});
+        if (r && r.isError) {
+          const t = (r.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('\n');
+          throw new Error(t || ('MCP tool failed: ' + server + '/' + tool));
+        }
+        return r;
       },
     },
     haptic: function (kind) {
@@ -158,6 +180,7 @@ function init() {
   let currentTab = 'scripts';
   let running = false;
   let outputLines = [];
+  let runHistory = storage.get('autojs.runHistory', []) || [];
 
   function saveScripts() { storage.set('autojs.scripts', scripts); }
   function msg(text, isErr) {
@@ -192,6 +215,38 @@ function init() {
   }
   el('clearOutputBtn').addEventListener('click', function () { outputLines = []; renderOutput(); });
 
+  function recordRun(title, ok, durationMs) {
+    runHistory.unshift({ at: Date.now(), title, ok, durationMs });
+    runHistory = runHistory.slice(0, 50);
+    storage.set('autojs.runHistory', runHistory);
+    renderRuns();
+  }
+  function renderRuns() {
+    const wrap = el('runHistoryList');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    if (!runHistory.length) {
+      wrap.appendChild(elem('p', 'ag-caption ag-muted', 'No runs yet.'));
+      return;
+    }
+    for (const r of runHistory.slice(0, 20)) {
+      const card = elem('div', 'ag-card ag-card-outlined script-card');
+      const head = elem('div', 'script-head');
+      const t = elem('span', 'script-title', r.title);
+      const badge = elem('span', 'ag-badge ' + (r.ok ? 'ag-badge-success' : 'ag-badge'), r.ok ? 'ok' : 'failed');
+      head.append(t, badge);
+      const meta = elem('p', 'ag-caption ag-muted script-meta', new Date(r.at).toLocaleString() + ' · ' + r.durationMs + ' ms');
+      card.append(head, meta);
+      wrap.appendChild(card);
+    }
+  }
+  el('clearRunsBtn').addEventListener('click', function () {
+    runHistory = [];
+    storage.remove('autojs.runHistory');
+    renderRuns();
+    toast('Run history cleared');
+  });
+
   async function runCurrent() {
     if (running) return;
     const src = el('sBody').value;
@@ -203,8 +258,10 @@ function init() {
     el('lastRunAt').textContent = 'running…';
     pushLine('dim', '— run started —');
     const started = Date.now();
+    const runTitle = el('sTitle').value.trim() || 'unsaved script';
     const res = await runScriptSource(src, makeApi(storage, AG), pushLine, SCRIPT_TIMEOUT_MS);
     const secs = ((Date.now() - started) / 1000).toFixed(1);
+    recordRun(runTitle, res.ok, Date.now() - started);
     pushLine(res.ok ? 'ret' : 'error', res.ok ? '— finished ok in ' + secs + 's —' : '— failed after ' + secs + 's —');
     el('lastRunAt').textContent = 'last run ' + fmtTime(Date.now());
     running = false;
@@ -290,7 +347,19 @@ function init() {
         renderList();
         toast('Deleted');
       });
-      actions.append(run, edit, del);
+      const exportBtn = elem('button', 'ag-btn ag-btn-tonal', '⭳ .js');
+      exportBtn.type = 'button';
+      exportBtn.setAttribute('aria-label', 'Export ' + s.title + ' as a .js file into data/scripts');
+      exportBtn.addEventListener('click', async function () {
+        if (!AG || !AG.fs || !AG.fs.write) { msg('File export needs the AntiGem app (AntiGem.fs).', true); return; }
+        const file = slugifyFilename(s.title);
+        try {
+          await AG.fs.write('data/scripts/' + file, s.body);
+          msg('Exported to data/scripts/' + file + ' — find it in this app data folder or re-import it below.', false);
+          toast('Exported ' + file);
+        } catch (e) { msg('Export failed: ' + (e && e.message ? e.message : e), true); }
+      });
+      actions.append(run, edit, exportBtn, del);
       card.append(head, preview, actions);
       wrap.appendChild(card);
     }
@@ -316,12 +385,39 @@ function init() {
     });
   }
 
+  el('importDataBtn').addEventListener('click', async function () {
+    if (!AG || !AG.fs || !AG.fs.list || !AG.fs.read) { msg('Import needs the AntiGem app (AntiGem.fs).', true); return; }
+    let entries = [];
+    try { entries = await AG.fs.list('data/scripts'); }
+    catch (e) { msg('No data/scripts folder yet — export a script (.js button on a card) first.', false); return; }
+    const files = (entries || []).filter(function (e2) {
+      return e2 && String(e2.name || '').toLowerCase().endsWith('.js') && (e2.isFile || e2.type === 'file');
+    });
+    if (!files.length) { msg('No .js files found in data/scripts.', false); return; }
+    let added = 0, skipped = 0;
+    const now = Date.now();
+    for (const f of files) {
+      const path = String(f.path || '').startsWith('data/') ? f.path : 'data/scripts/' + f.name;
+      let body = '';
+      try { body = await AG.fs.read(path); } catch (e) { continue; }
+      const title = String(f.name).replace(/\.js$/i, '').replace(/[-_]+/g, ' ').trim() || 'Imported script';
+      if (scripts.some(function (x) { return x.title.toLowerCase() === title.toLowerCase(); })) { skipped++; continue; }
+      scripts.unshift({ id: 'script-' + now.toString(36) + '-' + Math.random().toString(36).slice(2, 6) + '-' + added, title, body: String(body), createdAt: now, updatedAt: now });
+      added++;
+    }
+    if (added) saveScripts();
+    renderList();
+    msg('Imported ' + added + ' script(s) from data/scripts; skipped ' + skipped + ' already-present title(s).', false);
+    if (added) toast('Imported ' + added + ' scripts');
+  });
+
   globalThis.__scriptbox = {
     state: function () { return { scripts: scripts.length, editingId, running, titles: scripts.map(function (s) { return s.title; }) }; },
     runCurrent: runCurrent,
   };
 
   renderList();
+  renderRuns();
   updateCharCount();
 }
 

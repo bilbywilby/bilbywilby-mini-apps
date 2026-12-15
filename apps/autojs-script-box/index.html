@@ -50,12 +50,23 @@
           </div>
         </div>
 
+        <div class="ag-row actions-row import-row">
+          <button class="ag-btn ag-btn-tonal" id="importDataBtn" type="button">⇥ Import from data/scripts</button>
+        </div>
+        <p class="ag-caption ag-muted">Exported .js files land in this app's <code class="ag-mono">data/scripts/</code> folder — import scans it for new scripts.</p>
+
         <h2 class="ag-section">Script library</h2>
         <div id="scriptList" class="ag-stack"></div>
         <div class="ag-empty" id="scriptEmpty" hidden>
           <div class="ag-empty-icon">📜</div>
           <div class="ag-empty-title">No scripts yet</div>
           <p class="ag-muted">Write one above and tap Save.</p>
+        </div>
+
+        <h2 class="ag-section">Run history</h2>
+        <div id="runHistoryList" class="ag-stack"></div>
+        <div class="ag-row actions-row">
+          <button class="ag-btn ag-btn-tonal" id="clearRunsBtn" type="button">Clear run history</button>
         </div>
       </section>
 
@@ -76,13 +87,19 @@ api.haptic(kind)      // light|medium|heavy|selection|success|warning|error
 api.sleep(ms)         // capped at 2000 ms per call
 api.now()             // ISO timestamp
 api.base64.encode(text) / decode(b64)
+api.mcp.list(server)             // tools of an approved MCP server
+api.mcp.call(server, tool, args) // e.g. 'notes_mcp', 'notes_list', {}
 log(...values)        // same as console.log</pre>
+          <p class="ag-body-s">Approved MCP servers in v1.1.0: <code class="ag-mono">notes_mcp</code> and <code class="ag-mono">theme_mcp</code> —
+            each is granted separately by you (permission prompt). <code class="ag-mono">api.mcp.call</code> throws when the tool returns
+            <code class="ag-mono">isError</code>, with the tool's own error text. Read a tool's arguments from <code class="ag-mono">api.mcp.list</code> first.</p>
         </div>
         <div class="ag-card warn-card">
           <div class="ag-card-title">⚠ Trust model</div>
-          <p class="ag-body-s">Scripts run in this page with the app's own access (device info, app storage, toasts, clipboard writes).
+          <p class="ag-body-s">Scripts run in this page with the app's own access (device info, app storage, toasts, clipboard writes,
+            and — for the MCP servers you approve — whatever those tools can do, e.g. creating/deleting notes or switching themes).
             There is no sandbox isolation from the page — only run scripts you wrote or fully trust.
-            External network is unavailable (no network permission declared), scripts cannot touch other apps,
+            External network is unavailable (no network permission declared), scripts cannot touch other apps directly,
             and anything still running after the 5 s timeout is abandoned by the runner but not force-killed mid-await.</p>
         </div>
         <h2 class="ag-section">About the original</h2>
