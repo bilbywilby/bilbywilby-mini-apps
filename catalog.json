@@ -508,6 +508,43 @@
       ]
     },
     {
+      "kind": "app",
+      "folder": "settings-directory",
+      "id": "com.settingsdir.miniapp",
+      "name": "Settings Directory",
+      "version": "1.0.0",
+      "description": "Searchable directory of Android Settings screens with copyable adb am-start commands and favorites \u2014 companion to Automatic Advanced Settings Expander",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "8405d035792c9e8ecd16a67becbc0f9c2d705459fd89ef388f4fbb222b259ad0",
+          "size": 15787
+        },
+        {
+          "path": "icon.png",
+          "sha256": "a103abec925606a6d58df78c51b299781a4682611ab4322bfa11bda1eee759ab",
+          "size": 12657
+        },
+        {
+          "path": "index.html",
+          "sha256": "404bee9026d2cef0cf9eb5ee934480d0c9309d2d118798c4bb95ed351e0cd214",
+          "size": 5520
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "c6e6aaf8f5a09868c6c6ca415c09c395f7f48496dd06b88150e18e4621e903e2",
+          "size": 365
+        },
+        {
+          "path": "style.css",
+          "sha256": "359e1a961e7f35c9bc916556e0fead1e064410736e620f06dbc78826951b1cfb",
+          "size": 1923
+        }
+      ]
+    },
+    {
       "kind": "plugin",
       "folder": "aio-sideloading",
       "id": "aio-sideloading",
