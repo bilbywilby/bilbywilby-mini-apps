@@ -1015,6 +1015,48 @@
     },
     {
       "kind": "app",
+      "folder": "orbot-companion",
+      "id": "com.orbot.companion",
+      "name": "Orbot Companion",
+      "version": "1.0.0",
+      "description": "Companion deck for Orbot 17.9.9 (Tor 0.4.9.18.1): simulated Tor start/bootstrap control, pluggable-transport bridge-line parser (obfs4/snowflake/meek), per-app VPN routing, torrc builder and guide \u2014 offline simulation",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "1c23ba1fa91d387c040ff12a91fb7df0c8edae0ebb0d344e99636cc1ea610e3b",
+          "size": 16858
+        },
+        {
+          "path": "icon.png",
+          "sha256": "0b3dce76eb4c14e3de55e07a43071481afb4335d0c4291c694335241064423b1",
+          "size": 26839
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "1f804479ad28b8fc9aa06e62c7ff28625defda24c10bd3235acd8e6987a60d63",
+          "size": 569
+        },
+        {
+          "path": "index.html",
+          "sha256": "061a79ba59bb3517f4256eccb2ee7d3092aa39b7fb42d568ff20d9f38f8060e0",
+          "size": 8568
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "bc61c247a13e4fad35eacd977f09d03ebc2ecae2c1d2ebdba5450bf1fc568e77",
+          "size": 425
+        },
+        {
+          "path": "style.css",
+          "sha256": "0d27a198414b0dd0a38a04eac425cfa71acf534deb7a6bd7a498db5e3c03e5d3",
+          "size": 3633
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "power-user-deck",
       "id": "com.powerdeck.app",
       "name": "Power User Deck",
