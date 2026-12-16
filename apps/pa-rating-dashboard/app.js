@@ -626,6 +626,20 @@ function init() {
       wrap.appendChild(row);
     }
     el('prevEmpty').hidden = rows.length > 0;
+    try {
+      if (typeof window !== 'undefined' && typeof window.renderDarkPatternPrevalence === 'function') {
+        const payload = {
+          totals: {
+            total_hits: rows.reduce((s, r) => s + r.hit_count, 0),
+            total_redos_hits: rows.reduce((s, r) => s + r.redos_hit_count, 0),
+            total_carc_hits: rows.reduce((s, r) => s + r.carc_hit_count, 0),
+          },
+          by_insurer_date_code: rows,
+        };
+        window.__DARK_PATTERN_PREVALENCE__ = payload;
+        window.renderDarkPatternPrevalence(payload);
+      }
+    } catch (e) { /* prevalence view is progressive enhancement over the ledger */ }
   }
   function loudNum(id) {
     const v = Number(String(el(id).value || '').replace(/[$,%]/g, '').trim());
