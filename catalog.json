@@ -1104,8 +1104,8 @@
       "files": [
         {
           "path": "app.js",
-          "sha256": "ab23d2fc9ae720cd579fdc7e615b20a6135200469a753e7541bda816ba712f8f",
-          "size": 56048
+          "sha256": "3be01fe84d4ff698ad4724891f3af0aa564836153f2e57ecf2424371d57c15f4",
+          "size": 62325
         },
         {
           "path": "dark_pattern_prevalence.css",
@@ -1144,8 +1144,8 @@
         },
         {
           "path": "index.html",
-          "sha256": "7e38f0eb1c54de64dcd5432256c0a24a0f13f80f4cc40b50d99decdd4016b223",
-          "size": 28244
+          "sha256": "44de9c9a0578b73c6d28b62374042a95500d4a36a9caad0327d23a240c5c54e8",
+          "size": 29205
         },
         {
           "path": "manifest.json",
@@ -1221,6 +1221,11 @@
           "path": "tools/ingest_pa_rating_data.py",
           "sha256": "ad2a251ea2beae2c8ba88966109dd301ea29807c08a45d044c3c169748d60f8f",
           "size": 16400
+        },
+        {
+          "path": "tools/pa-archives.test.mjs",
+          "sha256": "f457753e482eb9c3b77a554af7e40cc85d6451b59d30f151fdd83900fa86bee8",
+          "size": 9395
         },
         {
           "path": "tools/pid_py2027_table.csv",

@@ -151,7 +151,7 @@
       <section id="tab-archives" class="tab-panel" hidden>
         <div class="hero">
           <div class="ag-display">Source archives</div>
-          <p class="ag-body-s muted">Every time a primary source is pinged, fetched, downloaded or uploaded, it lands here: timestamped, SHA-256 hashed, and anonymized (emails, tokens and long identifiers redacted; content is hashed, never stored). Stored only on this phone.</p>
+          <p class="ag-body-s muted">Record every primary-source touch here: timestamped, SHA-256 hashed, hash-chained to the previous entry, and anonymized (emails, phones, SSNs, DOBs, tokens and claim/member IDs redacted or HMAC-pseudonymized; content is hashed, never stored). Honest scope: live-seed loads and dashboard downloads log automatically; Pennie/CMS/PID/DHS pings and uploads are manual entries — this app has no network permission to ping them itself. Stored only on this phone, capped at 200 entries (oldest evicted; exports carry the chain tip so eviction stays verifiable).</p>
         </div>
 
         <div class="panel">
@@ -187,9 +187,19 @@
               <span class="ag-label">URL or file path (query secrets are stripped)</span>
             </label>
           </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="archActor" placeholder=" " autocomplete="off">
+              <span class="ag-label">Actor (who — defaults to local-user)</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="archHmacSecret" type="password" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">HMAC secret for personal IDs (session only, never stored/exported)</span>
+            </label>
+          </div>
           <label class="ag-field">
             <input class="ag-input" id="archNote" placeholder=" " autocomplete="off">
-            <span class="ag-label">Note (optional — emails/phones/tokens auto-redacted)</span>
+            <span class="ag-label">Note (optional — emails/phones/SSNs/tokens auto-redacted or HMAC-pseudonymized)</span>
           </label>
           <label class="ag-field">
             <span class="ag-label-static">Content to hash (optional — hashed locally, never stored)</span>

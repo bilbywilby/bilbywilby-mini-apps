@@ -234,33 +234,9 @@ const _SHA_K = [
 ];
 function _rotr(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
 export function sha256Hex(input) {
-  const bytes = input instanceof Uint8Array ? input : _utf8(input);
-  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
-  const bitHi = Math.floor((bytes.length * 8) / 4294967296), bitLo = (bytes.length * 8) >>> 0;
-  const paddedLen = (((bytes.length + 9 + 63) >> 6) << 6);
-  const msg = new Uint8Array(paddedLen); msg.set(bytes); msg[bytes.length] = 0x80;
-  const dv = new DataView(msg.buffer); dv.setUint32(paddedLen - 8, bitHi); dv.setUint32(paddedLen - 4, bitLo);
-  const w = new Uint32Array(64);
-  for (let off = 0; off < paddedLen; off += 64) {
-    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
-    for (let i = 16; i < 64; i++) {
-      const s0 = (_rotr(w[i-15],7) ^ _rotr(w[i-15],18) ^ (w[i-15] >>> 3)) >>> 0;
-      const s1 = (_rotr(w[i-2],17) ^ _rotr(w[i-2],19) ^ (w[i-2] >>> 10)) >>> 0;
-      w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
-    }
-    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
-    for (let i = 0; i < 64; i++) {
-      const S1 = (_rotr(e,6) ^ _rotr(e,11) ^ _rotr(e,25)) >>> 0;
-      const ch = ((e & f) ^ (~e & g)) >>> 0;
-      const t1 = (h + S1 + ch + _SHA_K[i] + w[i]) >>> 0;
-      const S0 = (_rotr(a,2) ^ _rotr(a,13) ^ _rotr(a,22)) >>> 0;
-      const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
-      const t2 = (S0 + maj) >>> 0;
-      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
-    }
-    h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0; h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
-  }
-  return [h0,h1,h2,h3,h4,h5,h6,h7].map(v => v.toString(16).padStart(8,'0')).join('');
+  // Single implementation: _sha256Bytes (archive section below; function
+  // declarations hoist, so the forward reference is safe).
+  return [..._sha256Bytes(input)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 export const VAGUE_RATIONALE_TOKENS = new Set(['','OTHER','OTHERS','N/A','NA','NONE','MISC','MISCELLANEOUS','UNKNOWN','TBD','SEE NOTES','GENERAL']);
 export const RISK_TOKENS = ['EXPIRED', 'NON_COVERED', 'WAIVED', 'CARC-50', 'CARC-96'];
@@ -408,50 +384,176 @@ export function applyPublicSuppression(rows, eligible) {
 // pseudonym hashes truncated. The hash column preserves verifiability.
 export const ARCHIVE_SOURCES = ['PID (pa.gov)', 'CMS SBE PUF', 'CMS Rate Review PUF', 'Pennie', 'PA DHS', 'Local seed / dashboard', 'Other'];
 export const ARCHIVE_ACTIONS = ['ping', 'fetch', 'download', 'upload', 'manual'];
-export function anonText(input) {
-  let s = String(input ?? '');
-  s = s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[REDACTED-EMAIL]');
-  s = s.replace(/([?&](?:token|key|auth|secret|password|passwd|signature|sig|api[-_]?key)=)[^&\s]+/gi, '$1***');
-  s = s.replace(/\b(token|api[-_]?key|secret|password|passwd|auth|signature|sig)=[^\s&]+/gi, '$1=***');
-  s = s.replace(/\bBearer\s+\S+/gi, 'Bearer [REDACTED]');
-  s = s.replace(/\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b/g, '[REDACTED-PHONE]');
-  s = s.replace(/(PSEUDO_(?:[A-Z]+_)?)[0-9A-Fa-f]{8,}/g, (m, p1) => p1 + m.slice(p1.length, p1.length + 8) + '…');
-  s = s.replace(/\bCLM-[A-Z0-9][A-Z0-9-]{5,}\b/g, 'CLM-***');
+function _sha256Bytes(input) {
+  const bytes = input instanceof Uint8Array ? input : _utf8(input);
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  const bitHi = Math.floor((bytes.length * 8) / 4294967296), bitLo = (bytes.length * 8) >>> 0;
+  const paddedLen = (((bytes.length + 9 + 63) >> 6) << 6);
+  const msg = new Uint8Array(paddedLen); msg.set(bytes); msg[bytes.length] = 0x80;
+  const dv = new DataView(msg.buffer); dv.setUint32(paddedLen - 8, bitHi); dv.setUint32(paddedLen - 4, bitLo);
+  const w = new Uint32Array(64);
+  for (let off = 0; off < paddedLen; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const s0 = (_rotr(w[i-15],7) ^ _rotr(w[i-15],18) ^ (w[i-15] >>> 3)) >>> 0;
+      const s1 = (_rotr(w[i-2],17) ^ _rotr(w[i-2],19) ^ (w[i-2] >>> 10)) >>> 0;
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+    }
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for (let i = 0; i < 64; i++) {
+      const S1 = (_rotr(e,6) ^ _rotr(e,11) ^ _rotr(e,25)) >>> 0;
+      const ch = ((e & f) ^ (~e & g)) >>> 0;
+      const t1 = (h + S1 + ch + _SHA_K[i] + w[i]) >>> 0;
+      const S0 = (_rotr(a,2) ^ _rotr(a,13) ^ _rotr(a,22)) >>> 0;
+      const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      const t2 = (S0 + maj) >>> 0;
+      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+    }
+    h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0; h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+  }
+  const out = new Uint8Array(32);
+  const odv = new DataView(out.buffer);
+  [h0,h1,h2,h3,h4,h5,h6,h7].forEach((v, i) => odv.setUint32(i * 4, v));
+  return out;
+}
+export function hmacSha256Hex(secret, message) {
+  let key = _utf8(secret ?? '');
+  if (key.length > 64) key = _sha256Bytes(key);
+  const block = new Uint8Array(64); block.set(key);
+  const msgBytes = _utf8(message ?? '');
+  const inner = new Uint8Array(64 + msgBytes.length);
+  const outerPad = new Uint8Array(64);
+  for (let i = 0; i < 64; i++) { inner[i] = block[i] ^ 0x36; outerPad[i] = block[i] ^ 0x5c; }
+  inner.set(msgBytes, 64);
+  const innerHash = _sha256Bytes(inner);
+  const outer = new Uint8Array(96); outer.set(outerPad); outer.set(innerHash, 64);
+  return [..._sha256Bytes(outer)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function _hmacOrMarker(sec, label, value) {
+  if (sec && String(sec).length >= 8) return `${label}_HMAC_` + hmacSha256Hex(sec, String(value)).slice(0, 8).toUpperCase();
+  return `[REDACTED-${label}]`;
+}
+export function anonText(input, hmacSecret) {
+  let s = String(input ?? '').replace(/[\u0000-\u001F\u007F]/g, ' ');
+  // Decode percent-encoding (up to 3 layers, until stable) so single- and
+  // double-encoded secrets/PII match the literal patterns below.
+  for (let i = 0; i < 3; i++) {
+    try {
+      const d = decodeURIComponent(s);
+      if (d === s) break;
+      s = d;
+    } catch (e) { break; }
+  }
+  const sub = (label, value) => _hmacOrMarker(hmacSecret, label, value);
+  s = s.replace(/\b\d{3}-\d{2}-\d{4}\b/g, (m) => sub('SSN', m));
+  s = s.replace(/\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b/g, (m) => sub('DOB', m));
+  s = s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, (m) => sub('EMAIL', m));
+  s = s.replace(/\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/g, (m) => sub('PHONE', m));
+  s = s.replace(/([?&](?:token|access_token|key|auth|secret|password|passwd|signature|sig|api[-_]?key)=)[^&\s]+/gi, '$1***');
+  s = s.replace(/\b(token|access_token|api[-_]?key|secret|password|passwd|auth|signature|sig)=[^\s&]+/gi, '$1=***');
+  s = s.replace(/\bBearer\s+\S+/gi, 'Bearer [REDACTED-TOKEN]');
+  s = s.replace(/(PSEUDO_(?:[A-Za-z0-9_-]+_)?)[0-9A-Fa-f]{8,}/g, (m, p1) => p1 + m.slice(p1.length, p1.length + 8) + '…');
+  s = s.replace(/\bCLM-[A-Z0-9][A-Z0-9-]{5,}\b/g, (m) => sub('CLAIM', m));
+  s = s.replace(/\b(member(?:\s*(?:id|no\.?|number))?[:#\s]+)([A-Z0-9][A-Z0-9-]{5,})/gi, (m, p1, p2) => p1 + sub('MEMBER', p2));
+  s = s.replace(/\b((?:full\s+)?name|patient\s+name|member\s+name)[:=]\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})/g, (m, p1, p2) => `${p1}: ${sub('NAME', p2)}`);
   s = s.replace(/\b[A-Za-z0-9_\-]{32,}\b/g, (m) => m.slice(0, 8) + '…[HASHED]');
   return s;
 }
-export function anonUrl(url) {
-  const raw = String(url ?? '').trim();
+export const GENESIS_HASH = '0'.repeat(64);
+export function anonUrl(url, hmacSecret) {
+  const raw = String(url ?? '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim();
   if (!raw) return '';
   try {
     const u = new URL(raw);
-    return u.origin + u.pathname;
+    if (u.protocol === 'http:' || u.protocol === 'https:') {
+      let path = u.pathname;
+      try { path = decodeURIComponent(path); } catch (e) { /* keep raw path */ }
+      path = anonText(path, hmacSecret).replace(/\/(users?|members?|patients?|people|persons)\/[^/]+/gi, '/$1/[REDACTED-PERSON]');
+      return u.origin + path;
+    }
+    if (u.protocol === 'file:') {
+      let p = u.pathname;
+      try { p = decodeURIComponent(p); } catch (e) { /* keep raw path */ }
+      return 'file://' + anonText(p, hmacSecret).replace(/\/(users?|members?|patients?|people|persons)\/[^/]+/gi, '/$1/[REDACTED-PERSON]');
+    }
+    return u.protocol + '//[REDACTED-HOST]';
   } catch (e) {
-    return anonText(raw.split('?')[0]);
+    return anonText(raw.split(/[?#]/)[0].replace(/([a-zA-Z][a-zA-Z0-9+.-]*:\/\/)[^/@\s]+@/g, '$1'), hmacSecret);
   }
 }
-export function makeArchiveEntry(fields) {
+function entryHashInput(e) {
+  return [e.prev_hash || GENESIS_HASH, e.ts, e.source, e.action, e.url, e.note, e.actor || '', e.content_sha256 || '', e.size === null || e.size === undefined ? '' : String(e.size)].join('|');
+}
+export function makeArchiveEntry(fields, prevHash) {
   const f = fields || {};
   const ts = f.ts || new Date().toISOString();
   const source = String(f.source || 'Other');
   const action = ARCHIVE_ACTIONS.includes(f.action) ? f.action : 'manual';
-  const url = anonUrl(f.url || '');
-  const note = anonText(f.note || '');
-  const content = f.content === undefined || f.content === null ? '' : String(f.content);
-  const hashInput = content ? content : `${source}|${action}|${url}|${ts}`;
-  const sha = sha256Hex(hashInput);
-  return {
-    id: 'arc-' + sha.slice(0, 12) + '-' + ts.replace(/[^0-9]/g, '').slice(0, 10),
-    ts, source, action, url, note,
-    sha256: sha,
-    size: content ? _utf8(content).length : null,
-    has_content_hash: !!content,
+  const url = anonUrl(f.url || '', f.hmacSecret);
+  const note = anonText(f.note || '', f.hmacSecret);
+  const actor = anonText(f.actor || 'local-user', f.hmacSecret);
+  const contentProvided = f.content !== undefined && f.content !== null;
+  const contentSha = contentProvided ? sha256Hex(String(f.content)) : null;
+  const size = contentProvided ? _utf8(String(f.content)).length : null;
+  const entry = {
+    id: '', ts, source, action, url, note, actor,
+    sha256: contentSha || sha256Hex(`${source}|${action}|${url}|${ts}`),
+    content_sha256: contentSha,
+    content_provided: contentProvided,
+    prev_hash: prevHash || GENESIS_HASH,
+    entry_hash: '',
+    size,
+    has_content_hash: contentProvided,
   };
+  entry.entry_hash = sha256Hex(entryHashInput(entry));
+  entry.id = 'arc-' + entry.entry_hash.slice(0, 12) + '-' + ts.replace(/[^0-9]/g, '').slice(0, 10);
+  return entry;
+}
+export function appendArchive(listNewestFirst, fields) {
+  const base = Array.isArray(listNewestFirst) ? listNewestFirst : [];
+  const prev = (base[0] && base[0].entry_hash) || GENESIS_HASH;
+  const entry = makeArchiveEntry(fields, prev);
+  return [entry, ...base].slice(0, 200);
+}
+export function verifyArchiveChain(listNewestFirst) {
+  const list = [...(Array.isArray(listNewestFirst) ? listNewestFirst : [])].reverse();
+  const issues = [];
+  let prev = null;
+  for (let i = 0; i < list.length; i++) {
+    const e = list[i];
+    if (!/^[0-9a-f]{64}$/.test(e.prev_hash || '')) { issues.push(`entry ${i}: bad prev_hash`); break; }
+    if (prev !== null && e.prev_hash !== prev) { issues.push(`entry ${i}: prev_hash link broken`); break; }
+    if (sha256Hex(entryHashInput(e)) !== e.entry_hash) { issues.push(`entry ${i}: entry_hash mismatch (tampered?)`); break; }
+    prev = e.entry_hash;
+  }
+  return { ok: issues.length === 0, count: list.length, issues, tip: list.length ? list[list.length - 1].entry_hash : GENESIS_HASH };
+}
+export function migrateArchives(listNewestFirst) {
+  // One-time upgrade of pre-chain entries: rebuild prev_hash/entry_hash over
+  // the already-sanitized stored fields in chronological order. Original
+  // content digests/sizes are preserved; ids are re-derived from entry_hash.
+  const chrono = [...(Array.isArray(listNewestFirst) ? listNewestFirst : [])].reverse();
+  let prev = GENESIS_HASH;
+  const out = chrono.map(e => {
+    const migrated = {
+      ...e,
+      actor: e.actor || 'local-user',
+      prev_hash: prev,
+      content_sha256: e.content_sha256 !== undefined ? e.content_sha256 : (e.has_content_hash ? e.sha256 : null),
+      content_provided: e.content_provided !== undefined ? !!e.content_provided : !!e.has_content_hash,
+    };
+    migrated.entry_hash = sha256Hex(entryHashInput(migrated));
+    migrated.id = 'arc-' + migrated.entry_hash.slice(0, 12) + '-' + String(migrated.ts || '').replace(/[^0-9]/g, '').slice(0, 10);
+    prev = migrated.entry_hash;
+    return migrated;
+  });
+  return out.reverse();
 }
 export function filterArchives(list, query) {
+  const base = Array.isArray(list) ? list : [];
   const q = String(query ?? '').trim().toLowerCase();
-  if (!q) return [...(list || [])];
-  return (list || []).filter(a => `${a.source} ${a.action} ${a.url} ${a.sha256} ${a.note}`.toLowerCase().includes(q));
+  if (!q) return [...base];
+  return base.filter(a => `${a.source} ${a.action} ${a.url} ${a.sha256} ${a.entry_hash || ''} ${a.actor || ''} ${a.note}`.toLowerCase().includes(q));
 }
 
 // ---------------------------------------------------------------- DOM wiring
@@ -487,6 +589,11 @@ function init() {
   let loudHashes = storage.get('paLoudHashes', []) || [];
   let loudEligible = storage.get('paEligible', {}) || {};
   let archives = storage.get('paArchives', []) || [];
+  if (!Array.isArray(archives)) archives = [];
+  else if (archives.some(a => !a.entry_hash)) {
+    archives = migrateArchives(archives);
+    storage.set('paArchives', archives);
+  }
   let dpHandle = null;
   let liveSeed = null;
   if (typeof window !== 'undefined') {
@@ -713,12 +820,11 @@ function init() {
     saveLoud();
   }
   function recordArchive(fields) {
-    const entry = makeArchiveEntry(fields);
-    archives.unshift(entry);
-    if (archives.length > 200) archives = archives.slice(0, 200);
+    const before = archives[0] || null;
+    archives = appendArchive(archives, fields);
     storage.set('paArchives', archives);
     renderArchives();
-    return entry;
+    return archives[0] && archives[0] !== before ? archives[0] : null;
   }
   function renderArchives() {
     const q = el('archSearch') ? el('archSearch').value : '';
@@ -735,9 +841,9 @@ function init() {
       const nm = document.createElement('span'); nm.className = 'nm';
       nm.textContent = `${a.source} · ${a.action}`;
       const sub = document.createElement('span'); sub.className = 'sub';
-      sub.textContent = `${String(a.ts).slice(0, 19).replace('T', ' ')} · ${a.url || '(no url)'}${a.note ? ' · ' + a.note : ''}`;
+      sub.textContent = `${String(a.ts).slice(0, 19).replace('T', ' ')} · ${a.actor || 'local-user'} · ${a.url || '(no url)'}${a.note ? ' · ' + a.note : ''}`;
       const hashEl = document.createElement('span'); hashEl.className = 'sub arch-hash';
-      hashEl.textContent = `sha256 ${a.sha256}${a.has_content_hash ? ' · content ' + a.size + ' B (hashed, not stored)' : ' · header hash'}`;
+      hashEl.textContent = `sha256 ${a.sha256}${a.has_content_hash ? ' · content ' + a.size + ' B (hashed, not stored)' : ' · header hash'}${a.entry_hash ? ' · chain ' + a.entry_hash.slice(0, 12) + '…' : ''}`;
       txt.append(nm, sub, hashEl);
       row.append(txt);
       wrap.appendChild(row);
@@ -878,14 +984,17 @@ function init() {
     const entry = recordArchive({
       source: el('archSourceSel').value, action: el('archActionSel').value,
       url, note: el('archNote').value, content: content || undefined,
+      actor: el('archActor').value.trim() || undefined,
+      hmacSecret: el('archHmacSecret').value || undefined,
     });
+    el('archHmacSecret').value = '';
     el('archUrl').value = ''; el('archNote').value = ''; el('archContent').value = '';
     msg.textContent = `Archived ${entry.ts.slice(0, 19).replace('T', ' ')} · sha256 ${entry.sha256.slice(0, 16)}…`;
     msg.classList.add('ok');
     AG?.device?.haptic?.('success');
   });
   el('archExportBtn').addEventListener('click', () => {
-    downloadJson('pa_source_archives.json', { exported_at: new Date().toISOString(), archives });
+    downloadJson('pa_source_archives.json', { exported_at: new Date().toISOString(), chain_tip: archives[0] ? archives[0].entry_hash : GENESIS_HASH, count: archives.length, archives });
   });
   el('archClearBtn').addEventListener('click', async () => {
     if (!archives.length) return;
@@ -968,7 +1077,7 @@ function init() {
     detectDarkPatterns, auditStatusForArea, countiesForArea, kpisFor,
     validateCountyLookup, formatCount, formatMoney,
     state: () => ({ counties: GEOGRAPHY.length, area: selectedArea, county: selectedCountyFips || '(area scope)', findings: detectDarkPatterns(DOCUMENTED_CASES).length, live: !!liveSeed, loudRows: Object.keys(loudPrev).length, loudEvents: loudEvents.length, eligibleCells: Object.keys(loudEligible).length, archives: archives.length }),
-    anonText, anonUrl, makeArchiveEntry, filterArchives, storedArchives: () => archives,
+    anonText, anonUrl, makeArchiveEntry, filterArchives, appendArchive: (list, f) => appendArchive(list, f), verifyArchiveChain, migrateArchives, hmacSha256Hex, storedArchives: () => archives,
     auditClaimJs, loudBanner, canonicalRecordHash, madConsensus, safeLinearScan, isVagueReason, cellKeyOf, applyPublicSuppression,
   };
 
