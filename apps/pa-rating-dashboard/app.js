@@ -401,6 +401,59 @@ export function applyPublicSuppression(rows, eligible) {
   return { visible, suppressedCells: suppressed.size, suppressedKeys: suppressed };
 }
 
+// ------------------------------------------------------------ source archives
+// Every ping/fetch/download/upload is timestamped + SHA-256 hashed.
+// Content itself is never stored — only its hash. URLs/notes are anonymized:
+// query strings dropped, emails/phones/token params/long identifiers redacted,
+// pseudonym hashes truncated. The hash column preserves verifiability.
+export const ARCHIVE_SOURCES = ['PID (pa.gov)', 'CMS SBE PUF', 'CMS Rate Review PUF', 'Pennie', 'PA DHS', 'Local seed / dashboard', 'Other'];
+export const ARCHIVE_ACTIONS = ['ping', 'fetch', 'download', 'upload', 'manual'];
+export function anonText(input) {
+  let s = String(input ?? '');
+  s = s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[REDACTED-EMAIL]');
+  s = s.replace(/([?&](?:token|key|auth|secret|password|passwd|signature|sig|api[-_]?key)=)[^&\s]+/gi, '$1***');
+  s = s.replace(/\b(token|api[-_]?key|secret|password|passwd|auth|signature|sig)=[^\s&]+/gi, '$1=***');
+  s = s.replace(/\bBearer\s+\S+/gi, 'Bearer [REDACTED]');
+  s = s.replace(/\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b/g, '[REDACTED-PHONE]');
+  s = s.replace(/(PSEUDO_(?:[A-Z]+_)?)[0-9A-Fa-f]{8,}/g, (m, p1) => p1 + m.slice(p1.length, p1.length + 8) + '…');
+  s = s.replace(/\bCLM-[A-Z0-9][A-Z0-9-]{5,}\b/g, 'CLM-***');
+  s = s.replace(/\b[A-Za-z0-9_\-]{32,}\b/g, (m) => m.slice(0, 8) + '…[HASHED]');
+  return s;
+}
+export function anonUrl(url) {
+  const raw = String(url ?? '').trim();
+  if (!raw) return '';
+  try {
+    const u = new URL(raw);
+    return u.origin + u.pathname;
+  } catch (e) {
+    return anonText(raw.split('?')[0]);
+  }
+}
+export function makeArchiveEntry(fields) {
+  const f = fields || {};
+  const ts = f.ts || new Date().toISOString();
+  const source = String(f.source || 'Other');
+  const action = ARCHIVE_ACTIONS.includes(f.action) ? f.action : 'manual';
+  const url = anonUrl(f.url || '');
+  const note = anonText(f.note || '');
+  const content = f.content === undefined || f.content === null ? '' : String(f.content);
+  const hashInput = content ? content : `${source}|${action}|${url}|${ts}`;
+  const sha = sha256Hex(hashInput);
+  return {
+    id: 'arc-' + sha.slice(0, 12) + '-' + ts.replace(/[^0-9]/g, '').slice(0, 10),
+    ts, source, action, url, note,
+    sha256: sha,
+    size: content ? _utf8(content).length : null,
+    has_content_hash: !!content,
+  };
+}
+export function filterArchives(list, query) {
+  const q = String(query ?? '').trim().toLowerCase();
+  if (!q) return [...(list || [])];
+  return (list || []).filter(a => `${a.source} ${a.action} ${a.url} ${a.sha256} ${a.note}`.toLowerCase().includes(q));
+}
+
 // ---------------------------------------------------------------- DOM wiring
 function el(id) { return document.getElementById(id); }
 function toast(msg) { if (AG?.ui?.toast) AG.ui.toast(msg); else console.log('toast:', msg); }
@@ -432,11 +485,16 @@ function init() {
   let loudEvents = storage.get('paLoudEvents', []) || [];
   let loudHashes = storage.get('paLoudHashes', []) || [];
   let loudEligible = storage.get('paEligible', {}) || {};
+  let archives = storage.get('paArchives', []) || [];
   let dpHandle = null;
   let liveSeed = null;
   if (typeof window !== 'undefined') {
     if (window.__PA_LIVE_RATING_SEED__) liveSeed = window.__PA_LIVE_RATING_SEED__;
-    window.applyLiveRatingSeed = (indexed) => { liveSeed = indexed; renderDashboard(); };
+    window.applyLiveRatingSeed = (indexed) => {
+      liveSeed = indexed;
+      recordArchive({ source: 'Local seed / dashboard', action: 'fetch', url: './data/live_rating_seed.json', content: JSON.stringify(indexed && indexed.byRatingArea ? indexed.byRatingArea : {}) });
+      renderDashboard();
+    };
     window.addEventListener('pa-live-seed-loaded', (e) => { liveSeed = e.detail; renderDashboard(); });
   }
 
@@ -652,6 +710,38 @@ function init() {
     if (loudEvents.length > 100) loudEvents = loudEvents.slice(0, 100);
     saveLoud();
   }
+  function recordArchive(fields) {
+    const entry = makeArchiveEntry(fields);
+    archives.unshift(entry);
+    if (archives.length > 200) archives = archives.slice(0, 200);
+    storage.set('paArchives', archives);
+    renderArchives();
+    return entry;
+  }
+  function renderArchives() {
+    const q = el('archSearch') ? el('archSearch').value : '';
+    const found = filterArchives(archives, q);
+    el('archCount').textContent = archives.length;
+    el('archSources').textContent = new Set(archives.map(a => a.source)).size;
+    el('archLast').textContent = archives.length ? String(archives[0].ts).slice(5, 16).replace('T', ' ') : '—';
+    const wrap = el('archList');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    for (const a of found.slice(0, 60)) {
+      const row = document.createElement('div'); row.className = 'carrier-row';
+      const txt = document.createElement('span'); txt.className = 'txt';
+      const nm = document.createElement('span'); nm.className = 'nm';
+      nm.textContent = `${a.source} · ${a.action}`;
+      const sub = document.createElement('span'); sub.className = 'sub';
+      sub.textContent = `${String(a.ts).slice(0, 19).replace('T', ' ')} · ${a.url || '(no url)'}${a.note ? ' · ' + a.note : ''}`;
+      const hashEl = document.createElement('span'); hashEl.className = 'sub arch-hash';
+      hashEl.textContent = `sha256 ${a.sha256}${a.has_content_hash ? ' · content ' + a.size + ' B (hashed, not stored)' : ' · header hash'}`;
+      txt.append(nm, sub, hashEl);
+      row.append(txt);
+      wrap.appendChild(row);
+    }
+    el('archEmpty').hidden = found.length > 0;
+  }
   function renderLoud(recentHits) {
     const banners = el('loudBanners');
     if (banners) {
@@ -743,6 +833,7 @@ function init() {
   });
   function downloadJson(filename, obj) {
     const text = JSON.stringify(obj, null, 2) + '\n';
+    recordArchive({ source: 'Local seed / dashboard', action: 'download', url: filename, content: text });
     try {
       const blob = new Blob([text], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -777,6 +868,36 @@ function init() {
       events: loudEvents,
     });
   });
+  el('archRecordBtn').addEventListener('click', () => {
+    const url = el('archUrl').value.trim();
+    const content = el('archContent').value;
+    const msg = el('archMsg');
+    if (!url && !content) { msg.textContent = 'Enter a URL/path or paste content to hash first.'; msg.classList.remove('ok'); return; }
+    const entry = recordArchive({
+      source: el('archSourceSel').value, action: el('archActionSel').value,
+      url, note: el('archNote').value, content: content || undefined,
+    });
+    el('archUrl').value = ''; el('archNote').value = ''; el('archContent').value = '';
+    msg.textContent = `Archived ${entry.ts.slice(0, 19).replace('T', ' ')} · sha256 ${entry.sha256.slice(0, 16)}…`;
+    msg.classList.add('ok');
+    AG?.device?.haptic?.('success');
+  });
+  el('archExportBtn').addEventListener('click', () => {
+    downloadJson('pa_source_archives.json', { exported_at: new Date().toISOString(), archives });
+  });
+  el('archClearBtn').addEventListener('click', async () => {
+    if (!archives.length) return;
+    const okClear = AG?.ui?.confirm
+      ? await AG.ui.confirm({ title: 'Clear source archives?', message: archives.length + ' archived event(s) will be removed.', ok: 'Clear', destructive: true })
+      : confirm('Clear source archives?');
+    if (!okClear) return;
+    archives = [];
+    storage.set('paArchives', archives);
+    renderArchives();
+    el('archMsg').textContent = 'Archives cleared.';
+    toast('Archives cleared');
+  });
+  el('archSearch').addEventListener('input', renderArchives);
   el('ldClearBtn').addEventListener('click', async () => {
     const okClear = AG?.ui?.confirm
       ? await AG.ui.confirm({ title: 'Clear the loud ledger?', message: 'Prevalence rows, events and replay hashes will be removed.', ok: 'Clear', destructive: true })
@@ -839,7 +960,8 @@ function init() {
     enrolleeFor, benchmarkFor, documentedFor, planFactsForArea,
     detectDarkPatterns, auditStatusForArea, countiesForArea, kpisFor,
     validateCountyLookup, formatCount, formatMoney,
-    state: () => ({ counties: GEOGRAPHY.length, area: selectedArea, county: selectedCountyFips || '(area scope)', findings: detectDarkPatterns(DOCUMENTED_CASES).length, live: !!liveSeed, loudRows: Object.keys(loudPrev).length, loudEvents: loudEvents.length, eligibleCells: Object.keys(loudEligible).length }),
+    state: () => ({ counties: GEOGRAPHY.length, area: selectedArea, county: selectedCountyFips || '(area scope)', findings: detectDarkPatterns(DOCUMENTED_CASES).length, live: !!liveSeed, loudRows: Object.keys(loudPrev).length, loudEvents: loudEvents.length, eligibleCells: Object.keys(loudEligible).length, archives: archives.length }),
+    anonText, anonUrl, makeArchiveEntry, filterArchives, storedArchives: () => archives,
     auditClaimJs, loudBanner, canonicalRecordHash, madConsensus, safeLinearScan, isVagueReason, cellKeyOf, applyPublicSuppression,
   };
 
@@ -857,6 +979,7 @@ function init() {
   } catch (e) { dpHandle = null; }
   renderAudit();
   renderLoud([]);
+  renderArchives();
 }
 
 if (typeof document !== 'undefined') {

@@ -1104,8 +1104,8 @@
       "files": [
         {
           "path": "app.js",
-          "sha256": "c46195b9a270fe4c4daca37c7ea758745cdcb0b422f484c78567932c9a2b5cc6",
-          "size": 49397
+          "sha256": "0ed3737dd514b373951623c5489b36289a0196ec90601eff34b512788277ae6a",
+          "size": 55659
         },
         {
           "path": "dark_pattern_prevalence.css",
