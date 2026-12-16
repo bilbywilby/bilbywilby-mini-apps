@@ -61,8 +61,8 @@ LOADER_BLOCK = f"""{MARKER_START}
       const indexed = indexLiveRecords(payload);
       window.__PA_LIVE_RATING_SEED__ = indexed;
 
-      // Overlay Silver benchmarks and enrollment onto existing carrier/county state
-      // without mutating documented PY2027 rate-filing records or lookup routing.
+      // Overlay live benchmarks/enrollment without altering documented PY2027
+      // rate-filing deltas or non-destructive ZIP/unmapped lookup routing.
       if (typeof window.applyLiveRatingSeed === "function") {{
         window.applyLiveRatingSeed(indexed);
       }}
@@ -73,7 +73,6 @@ LOADER_BLOCK = f"""{MARKER_START}
       );
       return indexed;
     }} catch (_err) {{
-      // Missing or malformed live_rating_seed.json leaves deterministic SAMPLE seed active.
       document.documentElement.dataset.paDataMode =
         document.documentElement.dataset.paDataMode || "SAMPLE";
       return null;
@@ -115,7 +114,6 @@ def patch_html(html_path: Path) -> bool:
         return False
     original = html_path.read_text(encoding="utf-8")
 
-    # Strip any prior injected block for idempotent re-runs
     cleaned = re.sub(
         rf"\n?{re.escape(MARKER_START)}.*?{re.escape(MARKER_END)}\n?",
         "\n",

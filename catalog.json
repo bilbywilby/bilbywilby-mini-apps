@@ -1119,8 +1119,8 @@
         },
         {
           "path": "index.html",
-          "sha256": "2f429fca4ade0bb1cfbb1d33f01bdab45dc8450ec58332ea0d489abd01d6dece",
-          "size": 10931
+          "sha256": "6ad98d9673fffcbe43f59e7c5ee36ae63d407d3126a613fc06d8530b2c6e7507",
+          "size": 10826
         },
         {
           "path": "manifest.json",
@@ -1138,6 +1138,11 @@
           "size": 8858
         },
         {
+          "path": "tools/bind_live_seed_renderers.py",
+          "sha256": "f6d08501af6882dcd56f2f574d329ba626a0d194d665f67a738d1d0c37bc1e5b",
+          "size": 8761
+        },
+        {
           "path": "tools/ingest_pa_rating_data.py",
           "sha256": "91f8a35a29b74a7814e5888851b59f8c47829df4c2ea7ae12774c85f815b4cce",
           "size": 16213
@@ -1149,8 +1154,8 @@
         },
         {
           "path": "tools/wire_live_seed.py",
-          "sha256": "a638fc277fba80e41e37385fbc30316d047d4522f6aead02df3d20ded13cee67",
-          "size": 4651
+          "sha256": "bba1fc5fb518d15eefecee1667f6ca34f6096715483e87265c2f7e5482cb694f",
+          "size": 4485
         }
       ]
     },
