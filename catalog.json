@@ -1138,6 +1138,11 @@
           "size": 16213
         },
         {
+          "path": "tools/test_ingest_pa_rating_data.py",
+          "sha256": "8a08e22d9966c7c2b7149cb1041f0813be060efa0571d1782ec86d4a5c532415",
+          "size": 7574
+        },
+        {
           "path": "tools/wire_live_seed.py",
           "sha256": "a638fc277fba80e41e37385fbc30316d047d4522f6aead02df3d20ded13cee67",
           "size": 4651
