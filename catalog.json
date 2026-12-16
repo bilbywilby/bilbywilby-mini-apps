@@ -718,6 +718,48 @@
     },
     {
       "kind": "app",
+      "folder": "mobile-policy-deck",
+      "id": "com.mobilepolicy.deck",
+      "name": "Mobile Policy Deck",
+      "version": "1.0.0",
+      "description": "Two-config mobile deck: certificate PinningPolicy builder (SPKI SHA-256 pins, Kotlin + JSON export) from the enterprise secure skeleton, and a Haven Launcher backup inspector (settings explorer, usage-count decoder, workspace grid, import/export) \u2014 offline",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "78f8c733df4b4265c48c12a8221266711000aad5f7aa20336587f12aac5abb15",
+          "size": 25734
+        },
+        {
+          "path": "icon.png",
+          "sha256": "79f44da16c0e96b4a935cfee97317236a411773d7b78683b8947d30cad4bd63b",
+          "size": 18334
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "79fe6f4984960534435b0400e078ba21fc9a44ca61f7a9187dc8dee8c6cabf09",
+          "size": 949
+        },
+        {
+          "path": "index.html",
+          "sha256": "be253ac41b8478cfa69866fb2997643842b5c0d3b87442d7e6ba1bf1bb0cc11c",
+          "size": 9790
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "5073653d32c9b30ab37d7b39827fe543bb5a412bdca12cc5a74434e0e1b4e913",
+          "size": 469
+        },
+        {
+          "path": "style.css",
+          "sha256": "57f7dfb7ff178721d6d52f39f15a678c5d829ae50ad7da8f3f16fcbd7db33461",
+          "size": 3044
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "morning-chess",
       "id": "com.lichess.pocket",
       "name": "Morning Chess",
