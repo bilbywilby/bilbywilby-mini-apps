@@ -1015,6 +1015,48 @@
     },
     {
       "kind": "app",
+      "folder": "power-user-deck",
+      "id": "com.powerdeck.app",
+      "name": "Power User Deck",
+      "version": "1.0.0",
+      "description": "Power-user companion built from three artifacts: searchable index of the 230-app ObtainX export (sources, outdated and duplicate detection), the MCP-reset 401 runbook as a checklist, and the InviZible Pro threat-model/mode guide \u2014 offline",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "bfe8f891d7bf3a19b5e2230979908556e69e0b8ad77774cc21de753d6ed75ddd",
+          "size": 30605
+        },
+        {
+          "path": "icon.png",
+          "sha256": "b1b8869f13ab9d09f0dbfc38cbf5e50e00a01bbc3d37321ff7de31ca55c464d3",
+          "size": 11960
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "b64f43d8f28d4d405d0e597aaa2bcd598a84b0bf4dc967883ec7a43bf8196f9a",
+          "size": 572
+        },
+        {
+          "path": "index.html",
+          "sha256": "0f395bce14c2c550b4d4a5fd03788243b8316a7f44bf0940aec9316197f07aad",
+          "size": 10141
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "68bfc691d875d227ab8fe3629b6e79f936ed60e5ff8a939773f0544db626200e",
+          "size": 444
+        },
+        {
+          "path": "style.css",
+          "sha256": "6b9e270e6e29b01b0963c9da90dd15368a008d6f227c02131f457f783072c06a",
+          "size": 4127
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "quicktile-commands",
       "id": "com.quicktile.commands",
       "name": "QuickTile Commands",
