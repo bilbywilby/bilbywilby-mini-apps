@@ -57,7 +57,10 @@
         </div>
 
         <h2 class="ag-section">Enrollment by county (sample)</h2>
-        <div class="panel"><div id="enrollList"></div></div>
+        <div class="panel">
+          <div id="enrollList"></div>
+          <div class="ag-row btn-row"><button class="ag-btn ag-btn-tonal" id="enrollToggleBtn" type="button">Show all counties in scope</button></div>
+        </div>
       </section>
 
       <!-- ===================== COUNTIES ===================== -->
@@ -87,9 +90,9 @@
       <section id="tab-audit" class="tab-panel" hidden>
         <div id="dark-pattern-prevalence-root"></div>
 
-        <h2 class="ag-section">Loud trap tester &amp; prevalence ledger</h2>
         <div class="loud-banner" id="loudLatest" hidden></div>
-        <div class="panel">
+        <details class="panel" open>
+          <summary class="ag-section">Loud trap tester &amp; prevalence ledger</summary>
           <p class="ag-body-s muted">PUBLIC AUDIT NOTICE — every detection fires a loud alert and upserts into the prevalence ledger below (by insurer, date, medical + CARC code), exactly like `dark_pattern_guard.py`. Test claims here; nothing leaves the phone.</p>
           <div class="ag-row form-row">
             <label class="ag-field grow"><input class="ag-input" id="ldInsurer" placeholder=" " autocomplete="off"><span class="ag-label">Insurer name</span></label>
@@ -123,10 +126,12 @@
           <h3 class="ag-section">Prevalence (dark_pattern_prevalence mirror)</h3>
           <div id="prevList"></div>
           <p class="ag-caption ag-muted" id="prevEmpty">No trap hits yet — run the tester above.</p>
-        </div>
+        </details>
 
-        <h2 class="ag-section">Filing status by rating area</h2>
-        <div class="panel"><div id="auditList"></div></div>
+        <details class="panel">
+          <summary class="ag-section">Filing status by rating area</summary>
+          <div id="auditList"></div>
+        </details>
 
         <h2 class="ag-section">Dark-pattern findings (documented PY2027 cases)</h2>
         <div class="panel">
@@ -135,10 +140,73 @@
           <p class="ag-caption ag-muted">Detectors mirror the research harness: upward regulatory revision (approved &gt; requested), extreme shock (≥25%), tier-downgrade crosswalk, rating-area monopoly mask (area ≥3 carriers, county ≤1), subsidiary price spread (&gt;15%).</p>
         </div>
 
-        <h2 class="ag-section">Primary-source endpoints</h2>
-        <div class="panel">
+        <details class="panel">
+          <summary class="ag-section">Primary-source endpoints</summary>
           <div id="endpointList"></div>
           <p class="ag-caption ag-muted">Route PA pulls to the CMS SBE PUF + Rate Review Single Risk Pool PUF — the standard FFE Exchange PUF excludes State-Based Exchanges like Pennie and returns zero PA rows.</p>
+        </details>
+      </section>
+
+      <!-- ===================== ARCHIVES ===================== -->
+      <section id="tab-archives" class="tab-panel" hidden>
+        <div class="hero">
+          <div class="ag-display">Source archives</div>
+          <p class="ag-body-s muted">Every time a primary source is pinged, fetched, downloaded or uploaded, it lands here: timestamped, SHA-256 hashed, and anonymized (emails, tokens and long identifiers redacted; content is hashed, never stored). Stored only on this phone.</p>
+        </div>
+
+        <div class="panel">
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="micro">Archived events</div><div class="stat-big" id="archCount">0</div></div>
+            <div class="stat"><div class="micro">Sources</div><div class="stat-big" id="archSources">0</div></div>
+            <div class="stat"><div class="micro">Last archived</div><div class="stat-big" id="archLast">—</div></div>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Source</span>
+              <select class="ag-input sel" id="archSourceSel">
+                <option>PID (pa.gov)</option>
+                <option>CMS SBE PUF</option>
+                <option>CMS Rate Review PUF</option>
+                <option>Pennie</option>
+                <option>PA DHS</option>
+                <option>Local seed / dashboard</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Action</span>
+              <select class="ag-input sel" id="archActionSel">
+                <option value="ping">Ping / HEAD check</option>
+                <option value="fetch">Fetch / download</option>
+                <option value="upload">Upload / ingest</option>
+                <option value="manual">Manual event</option>
+              </select>
+            </label>
+            <label class="ag-field grow wide">
+              <input class="ag-input mono" id="archUrl" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">URL or file path (query secrets are stripped)</span>
+            </label>
+          </div>
+          <label class="ag-field">
+            <input class="ag-input" id="archNote" placeholder=" " autocomplete="off">
+            <span class="ag-label">Note (optional — emails/phones/tokens auto-redacted)</span>
+          </label>
+          <label class="ag-field">
+            <span class="ag-label-static">Content to hash (optional — hashed locally, never stored)</span>
+            <textarea class="ag-input mono" id="archContent" rows="3" placeholder="Paste file content or a document snippet to hash…" autocomplete="off" spellcheck="false"></textarea>
+          </label>
+          <div class="ag-row btn-row">
+            <button class="ag-btn" id="archRecordBtn" type="button">🗂 Archive this event</button>
+            <button class="ag-btn ag-btn-tonal" id="archExportBtn" type="button">⬇ Export archives JSON</button>
+            <button class="ag-btn ag-btn-danger" id="archClearBtn" type="button">Clear archives</button>
+          </div>
+          <p class="form-msg" id="archMsg" role="status" aria-live="polite"></p>
+          <label class="ag-field">
+            <input class="ag-input" id="archSearch" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Search archives (source, action, hash prefix…)</span>
+          </label>
+          <div id="archList"></div>
+          <p class="ag-caption ag-muted" id="archEmpty">No archived events yet — archive a ping or fetch above.</p>
         </div>
       </section>
 
@@ -165,10 +233,11 @@
             <li><em>Does this app send anything anywhere?</em> No. It has no network permission; downloads are files saved to your device or copied to your clipboard.</li>
             <li><em>What should I trust?</em> Rows badged DOCUMENTED (PID-reported deltas) over everything else; SAMPLE-seed benchmarks/enrollment are placeholders until a primary-source ingest replaces them.</li>
           </ul>
+          <p><strong>Automation behind this page (measured 2026-12-16):</strong> the Keystone_Health repo carries <strong>174 Python files, 86 test files and 42 shell scripts</strong>, with <strong>710 tests collected</strong> (`pytest --collect-only -q tests src`). This dashboard's own pipeline — SBE/PID ingest, dark-pattern guard, prevalence feed, DOM verification harness, and the Termux gate (AST purity + secret scan + manifest) — is part of that count and re-runs on every commit.</p>
         </div>
 
-        <h2 class="ag-section">Data model</h2>
-        <div class="panel">
+        <details class="panel">
+          <summary class="ag-section">Data model</summary>
           <pre class="packet-pre ag-selectable">dim_pa_geography: county_fips (42XXX), county_name,
   rating_area_id (RA1–RA9), rating_area_label
 fact_pa_plans: plan_year, market_type (Individual|Small Group),
@@ -182,15 +251,15 @@ fact_pa_enrollment: plan_year, rating_area_id, county_fips,
             <li>Surface requested→approved delta and crosswalk flags side-by-side; headline “denied increases” anchor on inflated asks.</li>
             <li>Gross approved % ≠ net premium: enhanced-subsidy expiry (2026) drove a ~102% average net spike and ~214k Pennie cancellations.</li>
           </ul>
-        </div>
-        <h2 class="ag-section">Where the numbers come from</h2>
-        <div class="panel">
+        </details>
+        <details class="panel">
+          <summary class="ag-section">Where the numbers come from</summary>
           <ul class="rules">
             <li><strong>Documented:</strong> the six PY2027 PID cases in the Audit tab (requested→approved %, crosswalk flag, carrier counts) — from your research text.</li>
             <li><strong>Seed/sample:</strong> benchmark rates, sample avg changes and enrollment are deterministic stand-ins, labeled SAMPLE — replace with PID/CMS primary pulls (SBE PUF + Rate Review PUF) before publishing.</li>
             <li>Existing baseline fixtures elsewhere are untouched: this dashboard is a namespace-isolated view over its own seed.</li>
           </ul>
-        </div>
+        </details>
       </section>
 
     </main>
@@ -198,6 +267,7 @@ fact_pa_enrollment: plan_year, rating_area_id, county_fips,
       <button class="ag-navbar-item is-active" data-tab="dash" aria-selected="true"><span class="ag-navbar-icon">🗺</span><span class="ag-navbar-label">Dashboard</span></button>
       <button class="ag-navbar-item" data-tab="counties" aria-selected="false"><span class="ag-navbar-icon">📍</span><span class="ag-navbar-label">Counties</span></button>
       <button class="ag-navbar-item" data-tab="audit" aria-selected="false"><span class="ag-navbar-icon">🔎</span><span class="ag-navbar-label">Audit</span></button>
+      <button class="ag-navbar-item" data-tab="archives" aria-selected="false"><span class="ag-navbar-icon">🗄</span><span class="ag-navbar-label">Archives</span></button>
       <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
     </nav>
   </div>

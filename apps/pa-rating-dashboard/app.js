@@ -480,6 +480,7 @@ function init() {
   let selectedArea = 'RA6';
   let selectedCountyFips = '';
   let selectedYear = '2027';
+  let showAllEnroll = false;
   let currentTab = 'dash';
   let loudPrev = storage.get('paLoudPrev', {}) || {};
   let loudEvents = storage.get('paLoudEvents', []) || [];
@@ -580,7 +581,8 @@ function init() {
       .filter(g => !selectedCountyFips || g.county_fips === selectedCountyFips)
       .sort((a, b) => enrolleeFor(b) - enrolleeFor(a));
     const maxE = Math.max(1, ...scopeCounties.map(c => enrolleeFor(c)));
-    for (const g of scopeCounties.slice(0, 14)) {
+    const enrollLimit = showAllEnroll ? scopeCounties.length : 8;
+    for (const g of scopeCounties.slice(0, enrollLimit)) {
       const row = document.createElement('div'); row.className = 'carrier-row';
       const txt = document.createElement('span'); txt.className = 'txt';
       const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = g.county_name;
@@ -596,9 +598,9 @@ function init() {
       row.appendChild(txt);
       ew.appendChild(row);
     }
-    if (scopeCounties.length > 14) {
+    if (scopeCounties.length > enrollLimit) {
       const note = document.createElement('p'); note.className = 'ag-caption ag-muted';
-      note.textContent = `+ ${scopeCounties.length - 14} more counties in scope (see Counties tab).`;
+      note.textContent = `+ ${scopeCounties.length - enrollLimit} more counties in scope — tap “Show all” below or see the Counties tab.`;
       ew.appendChild(note);
     }
   }
@@ -909,6 +911,11 @@ function init() {
     toast('Ledger cleared');
   });
 
+  el('enrollToggleBtn').addEventListener('click', () => {
+    showAllEnroll = !showAllEnroll;
+    el('enrollToggleBtn').textContent = showAllEnroll ? 'Show fewer counties' : 'Show all counties in scope';
+    renderDashboard();
+  });
   el('areaSel').addEventListener('change', (e) => {
     selectedArea = e.target.value;
     countyOptions();

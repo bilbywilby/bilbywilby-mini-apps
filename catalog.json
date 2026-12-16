@@ -1104,8 +1104,8 @@
       "files": [
         {
           "path": "app.js",
-          "sha256": "0ed3737dd514b373951623c5489b36289a0196ec90601eff34b512788277ae6a",
-          "size": 55659
+          "sha256": "ab23d2fc9ae720cd579fdc7e615b20a6135200469a753e7541bda816ba712f8f",
+          "size": 56048
         },
         {
           "path": "dark_pattern_prevalence.css",
@@ -1144,8 +1144,8 @@
         },
         {
           "path": "index.html",
-          "sha256": "1baac73b40c716a62c7bf3b6bca2443072bb256f0f321e156b72a8cd2cbe4a22",
-          "size": 23489
+          "sha256": "7e38f0eb1c54de64dcd5432256c0a24a0f13f80f4cc40b50d99decdd4016b223",
+          "size": 28244
         },
         {
           "path": "manifest.json",
@@ -1154,8 +1154,8 @@
         },
         {
           "path": "style.css",
-          "sha256": "0280119d93ff4e314e70ff982cd235a125adec1f0e06e664f869797d1d056983",
-          "size": 4731
+          "sha256": "f6e57a3bb6738959ab5e86dca80d09935d4c5c0c731211f758160f1bfa575d4e",
+          "size": 4998
         },
         {
           "path": "tools/PROVENANCE.md",
