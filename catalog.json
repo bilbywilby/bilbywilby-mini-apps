@@ -355,6 +355,48 @@
     },
     {
       "kind": "app",
+      "folder": "keystone-health-beta",
+      "id": "com.keystone.healthbeta",
+      "name": "Keystone Health Beta",
+      "version": "2.0.0",
+      "description": "Offline forensic audit beta: HMAC pseudonymization (session secret only, never stored), PA SOL / FDCPA-FCEUA / NSA / 501(r) / MPFS checks, auto-templated dispute notices A-1 to D, hash-chained manifest log",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "16c23868a2d47d19f1b0c142a99d47908d402b5629bbd9be36fb24c0ecb1928f",
+          "size": 42830
+        },
+        {
+          "path": "icon.png",
+          "sha256": "7e2cd283268d3ff4f91317263be1db46624dc4626d7bb81c73bfcad2e54c6189",
+          "size": 9420
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "30f8ba68cf99155cb264ce3f7c98604d7defb2314eb8fb5e0e49239498584f22",
+          "size": 364
+        },
+        {
+          "path": "index.html",
+          "sha256": "bcb543baf68849cb1c16f8b0a2fe8db6c99449dbe4bace1e99643eaa14fc4629",
+          "size": 16688
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "ae9b94ae165b37c603bf5486b93c50cba1d1a4285d86b96ddbc9400ecbcd8b42",
+          "size": 420
+        },
+        {
+          "path": "style.css",
+          "sha256": "f47b6fc79511df6542f7e53aab6488762cd5139cfe038e823497cd0bc4a6e080",
+          "size": 2993
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "keystone-packet-builder",
       "id": "com.keystone.packetbuilder",
       "name": "Keystone Packet Builder",

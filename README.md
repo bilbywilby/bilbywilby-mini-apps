@@ -9,7 +9,7 @@ only the mini-app/plugin implementations written for this repo.
 
 ```
 bilbywilby-mini-apps/
-├── apps/                  # AntiGem mini apps (13) — folder per app, each runs standalone
+├── apps/                  # AntiGem mini apps (20) — folder per app, each runs standalone
 │   ├── anyapk-picker/         # GitHub-release APK picker (api.github.com)
 │   ├── app-registry/          # Manual app registry + MD/CSV/HTML/JSON export
 │   ├── appflowy/              # Local pages/tasks workspace
@@ -19,6 +19,7 @@ bilbywilby-mini-apps/
 │   ├── connectbot-host-vault/ # SSH host metadata vault (no secrets, by design)
 │   ├── find-my-ip/            # Public IPv4/IPv6 (ipify) + offline IP tools + history
 │   ├── keystone-packet-builder/ # Dispute packets compatible with PacketViewerActivity
+│   ├── keystone-health-beta/    # Offline forensic audit: HMAC pseudonyms, SOL/FDCPA/NSA/501(r)/MPFS, templates, hash chain
 │   ├── md-notes/              # Markdown notes, search, tags, preview, backup/share
 │   ├── mister-download-manager/ # MDM dashboard + install guide + queue planner
 │   ├── octogit/               # Offline GitHub workspace + optional live mode/token
@@ -58,6 +59,7 @@ Design rules shared by every package:
 | apps/connectbot-host-vault | com.connectbot.hostvault | 1.0.0 | — | — |
 | apps/find-my-ip | com.findmyip.workspace | 1.0.0 | network: ipify hosts | — |
 | apps/keystone-packet-builder | com.keystone.packetbuilder | 1.0.0 | — | — |
+| apps/keystone-health-beta | com.keystone.healthbeta | 2.0.0 | — | — |
 | apps/md-notes | com.example.mdnotes | 1.1.0 | — | — |
 | apps/mister-download-manager | com.misterdownloadmanager.dashboard | 1.0.0 | — | — |
 | apps/octogit | com.octogit.workspace | 1.0.0 | network: api.github.com | — |
