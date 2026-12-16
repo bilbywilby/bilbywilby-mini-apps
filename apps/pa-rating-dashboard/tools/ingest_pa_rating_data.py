@@ -238,7 +238,15 @@ def parse_records(raw_bytes: bytes, provenance: str) -> list[NormalizedRow]:
 
     for row in reader:
         fips_raw = pick_field(
-            row, ("county_fips", "fips_county_code", "state_county_fips", "fips", "county_code")
+            row,
+            (
+                "county_fips",
+                "fips_county_code",
+                "state_county_fips",
+                "fips",
+                "county_code",
+                "county",  # SBE Service Area PUF format: "CountyName - 42105"
+            ),
         )
         fips = normalize_fips(fips_raw)
         if not fips:

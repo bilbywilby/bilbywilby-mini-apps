@@ -468,19 +468,21 @@ function init() {
     el('kpiCarriers').textContent = k.carriers;
     let benchmark = k.benchmark;
     let enrollment = k.enrollment;
+    let liveBenchUsed = false;
+    let liveEnrollUsed = false;
     if (liveSeed && liveSeed.byRatingArea) {
       const liveBenches = (k.areas || []).map(ra => liveSeed.byRatingArea[ra] && liveSeed.byRatingArea[ra].avg_silver_benchmark).filter(v => v !== null && v !== undefined && v !== '').map(Number).filter(Number.isFinite);
-      if (liveBenches.length) benchmark = Math.round(liveBenches.reduce((s, v) => s + v, 0) / liveBenches.length);
+      if (liveBenches.length) { benchmark = Math.round(liveBenches.reduce((s, v) => s + v, 0) / liveBenches.length); liveBenchUsed = true; }
       const scopeCounties = selectedCountyFips ? GEOGRAPHY.filter(g => g.county_fips === selectedCountyFips) : countiesForArea(selectedArea);
       const liveEnroll = scopeCounties.reduce((s, g) => s + ((liveSeed.byFips && liveSeed.byFips[g.county_fips]) || []).reduce((a, r) => a + (Number(r.enrollment) || 0), 0), 0);
-      if (liveEnroll > 0) enrollment = liveEnroll;
+      if (liveEnroll > 0) { enrollment = liveEnroll; liveEnrollUsed = true; }
     }
     el('kpiBenchmark').textContent = benchmark !== null && benchmark !== undefined ? formatMoney(benchmark) : '—';
     el('kpiDelta').textContent = k.avgChangePct !== null ? (k.avgChangePct > 0 ? '+' : '') + k.avgChangePct + '%' : '—';
     el('kpiEnroll').textContent = formatCount(enrollment);
     const county = GEOGRAPHY.find(g => g.county_fips === selectedCountyFips);
     el('scopeLine').textContent =
-      `scope = ${county ? `${county.county_name} County (${county.county_fips}) · ${county.rating_area_id}` : selectedArea === 'ALL' ? 'all rating areas' : `${selectedArea} ${RA_LABELS[selectedArea] || ''}`} · plan_year ${selectedYear} · ${k.counties} ${k.counties === 1 ? 'county' : 'counties'} · delta source: ${k.deltaSource} · benchmark/enrollment: ${liveSeed ? 'LIVE_INGESTED' : 'SAMPLE seed'}`;
+      `scope = ${county ? `${county.county_name} County (${county.county_fips}) · ${county.rating_area_id}` : selectedArea === 'ALL' ? 'all rating areas' : `${selectedArea} ${RA_LABELS[selectedArea] || ''}`} · plan_year ${selectedYear} · ${k.counties} ${k.counties === 1 ? 'county' : 'counties'} · delta source: ${k.deltaSource} · benchmark: ${liveBenchUsed ? 'LIVE_INGESTED' : 'SAMPLE seed'} · enrollment: ${liveEnrollUsed ? 'LIVE_INGESTED' : 'SAMPLE seed'}`;
     // carrier matrix
     const wrap = el('carrierList');
     wrap.innerHTML = '';
