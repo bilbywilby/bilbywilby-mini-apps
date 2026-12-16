@@ -1094,6 +1094,48 @@
     },
     {
       "kind": "app",
+      "folder": "rethink-companion",
+      "id": "com.rethink.companion",
+      "name": "Rethink Companion",
+      "version": "1.0.0",
+      "description": "Companion deck for Rethink DNS + Firewall + VPN: three-mode switcher (VPN/DNS/Firewall), per-app firewall rules with categories and event conditions, DoH/ODoH/DoT/DNSCrypt resolver picker with blocklist-tested DNS simulator, WireGuard/SOCKS5/HTTP split-tunnel routing \u2014 offline simulation",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "2f30ec1ad01a186268655cf6e2849288e750e030aff7bbe766833cb744f0e33e",
+          "size": 23042
+        },
+        {
+          "path": "icon.png",
+          "sha256": "da48480aecd6d6674b82bb56657cf333af6fe79d3193e49595ba393863ebab41",
+          "size": 24485
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "16aa24de8b93b5c6146607fd646c2019e0201dfd11014ba3de7820cfe7402b10",
+          "size": 472
+        },
+        {
+          "path": "index.html",
+          "sha256": "398f3969164fc3d9d876f518ddebc10aae0b38ee6c0dbb22b2986dc61cdec312",
+          "size": 13966
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "ef487d15f9df9e2f81cff106b0c0807eb05e48155ee64726e59fc905781f2133",
+          "size": 500
+        },
+        {
+          "path": "style.css",
+          "sha256": "335405667fd470ffcb3d58809d933de10da31c2e9998cb3957aa93bd9adfacf2",
+          "size": 2973
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "rustanything-dashboard",
       "id": "com.rustanything.dashboard",
       "name": "Rust Anything",

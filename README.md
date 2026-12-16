@@ -9,7 +9,7 @@ only the mini-app/plugin implementations written for this repo.
 
 ```
 bilbywilby-mini-apps/
-├── apps/                  # AntiGem mini apps (31) — folder per app, each runs standalone
+├── apps/                  # AntiGem mini apps (32) — folder per app, each runs standalone
 │   ├── adb-captain-deck/     # Wireless ADB/Shizuku command builder, macros, packages, log
 │   ├── anyapk-picker/         # GitHub-release APK picker (api.github.com)
 │   ├── app-registry/          # Manual app registry + MD/CSV/HTML/JSON export
@@ -24,6 +24,7 @@ bilbywilby-mini-apps/
 │   ├── ez-bundle-vault/       # ez_mini_app_v2 bundle inventory + guided restore checklist
 │   ├── ghostex-companion/     # Simulated Ghostex agent companion: sessions/chat, approvals, QR payloads, release guide
 │   ├── keystone-packet-builder/ # Dispute packets compatible with PacketViewerActivity
+│   ├── rethink-companion/     # Rethink DNS/Firewall/VPN simulator: per-app rules, resolver+blocklists, split tunnels
 │   ├── ironfox-companion/     # IronFox browser companion: privacy checklist/score, extensions, launch board
 │   ├── keystone-transcripts/    # Transcript metadata index for the 4 Keystone export .md files (outlines only)
 │   ├── keystone-health-beta/    # Offline forensic audit: HMAC pseudonyms, SOL/FDCPA/NSA/501(r)/MPFS, templates, hash chain
@@ -76,6 +77,7 @@ Design rules shared by every package:
 | apps/keystone-packet-builder | com.keystone.packetbuilder | 1.0.0 | — | — |
 | apps/keystone-health-beta | com.keystone.healthbeta | 2.0.0 | — | — |
 | apps/ironfox-companion | com.ironfox.companion | 1.0.0 | — | — |
+| apps/rethink-companion | com.rethink.companion | 1.0.0 | — | — |
 | apps/keystone-transcripts | com.keystone.transcripts | 1.0.0 | — | — |
 | apps/md-notes | com.example.mdnotes | 1.1.0 | — | — |
 | apps/mister-download-manager | com.misterdownloadmanager.dashboard | 1.0.0 | — | — |
