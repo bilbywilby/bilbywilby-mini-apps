@@ -3,6 +3,48 @@
   "packages": [
     {
       "kind": "app",
+      "folder": "adb-captain-deck",
+      "id": "com.adb.captaindeck",
+      "name": "ADB Captain Deck",
+      "version": "1.0.0",
+      "description": "Wireless ADB / Shizuku command deck inspired by ADB Captain: categorized command dictionary, command builder with package/IP params, saved macros, package list and run log \u2014 builds and logs real adb commands, offline",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "eabc7d0ad98bdc74c7d4f4bfb1d3a55b1e707679d2b6eed98a14bd77d9a271fa",
+          "size": 21762
+        },
+        {
+          "path": "icon.png",
+          "sha256": "871b09c8f29897b69eeb3db82cf7684ccbf2d11bb8bfcc74bedb4bfea48447c9",
+          "size": 13320
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "729460879ae9992ca6274b8e92d93a20e8aeecbf613ef0719d2bfa6231145ae8",
+          "size": 661
+        },
+        {
+          "path": "index.html",
+          "sha256": "028f3c33f97c15af1a76f7017d2970c8852a8e6763786eab3ee8f2f866afb617",
+          "size": 10437
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "b85afdfaefb7b865a562c443ed0ac6b3c3e452f74de12e197bc8adea6596a26c",
+          "size": 425
+        },
+        {
+          "path": "style.css",
+          "sha256": "2b76fca2a16508f3c4e1c4141aa398c9f035dd72051c4c8a70379af660b0150a",
+          "size": 2317
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "anyapk-picker",
       "id": "com.anyapk.picker",
       "name": "AnyAPK Picker",
@@ -41,6 +83,48 @@
           "path": "style.css",
           "sha256": "20777d4ab40b22041beb664c6d9fb4d4ad84c9042b874dade0907e7e7a99ae26",
           "size": 1424
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "apk-explorer",
+      "id": "com.apkexplorer.miniapp",
+      "name": "APK Explorer",
+      "version": "1.0.0",
+      "description": "APK inspector inspired by APK Explorer & Editor: package/revision info, permission risk flags, sample APK file explorer, manifest editor with diff + XML/JSON export, signature fingerprint checker \u2014 offline",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "00b69c76948e01db9811126be89622e61c19dd498244bb170dc72dc615505ae0",
+          "size": 20220
+        },
+        {
+          "path": "icon.png",
+          "sha256": "5bfc416467f34a62243261cb3d1db27f6e0366f5eedba2ca88ae0332e5d85bb6",
+          "size": 12249
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "68e099cdd7ff299f12999cc2a2705a75513a0c47abcf6ecd58631e98c283359a",
+          "size": 696
+        },
+        {
+          "path": "index.html",
+          "sha256": "9e464816080dea3be0195e36a276e415b74ec71e4838b80d1489bf79879c2dc4",
+          "size": 11628
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "a57100ce5b98a25027bec93d5175981578210e416f47eed88b6bf61903ee803d",
+          "size": 414
+        },
+        {
+          "path": "style.css",
+          "sha256": "d83b164162aabb6464e57f31e89ed4f9ce42300fc92f5f3775803f2a8cd36315",
+          "size": 2472
         }
       ]
     },
@@ -305,6 +389,48 @@
           "path": "style.css",
           "sha256": "cb2d24c7f52a773df6d3f2a959690cae222da42491154ddba1311ad164bbdef0",
           "size": 2632
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "docs-desk",
+      "id": "com.docsdesk.miniapp",
+      "name": "Docs Desk",
+      "version": "1.0.0",
+      "description": "Local-first document workspace inspired by Google Docs: create and edit documents offline with templates, search, star/pin, word counts and markdown preview \u2014 copy, share or export as text. No account, no network",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "10075f374bf5773eae14905bfd6430cb85b1b869ec30b9346a0d883984c061c4",
+          "size": 13799
+        },
+        {
+          "path": "icon.png",
+          "sha256": "8342d0e0a6e55f8bf51b4086c731585788fbc5f2222f03f9ec40f3b742728136",
+          "size": 8808
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "3848b7d9a273553a3012c989f080f4dea4c95df93670db4226bf9add475ab34a",
+          "size": 629
+        },
+        {
+          "path": "index.html",
+          "sha256": "35d3337c6ac4d0c8fbba3d9dc1e0cb4a440f2895c063a52392647276ad27f8b1",
+          "size": 8201
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "7e0277070ed87a1df4d06de7086867de961b186d28d6b818327afd90ac80c2f4",
+          "size": 415
+        },
+        {
+          "path": "style.css",
+          "sha256": "b4a68775e5ef129db78bea82794813b6491f1fe8a6ae2949dd5d974f7a48675b",
+          "size": 2279
         }
       ]
     },

@@ -9,14 +9,17 @@ only the mini-app/plugin implementations written for this repo.
 
 ```
 bilbywilby-mini-apps/
-├── apps/                  # AntiGem mini apps (20) — folder per app, each runs standalone
+├── apps/                  # AntiGem mini apps (23) — folder per app, each runs standalone
+│   ├── adb-captain-deck/     # Wireless ADB/Shizuku command builder, macros, packages, log
 │   ├── anyapk-picker/         # GitHub-release APK picker (api.github.com)
 │   ├── app-registry/          # Manual app registry + MD/CSV/HTML/JSON export
 │   ├── appflowy/              # Local pages/tasks workspace
+│   ├── apk-explorer/          # APK info inspector, permission flags, manifest editor, fingerprint checker
 │   ├── autojs-script-box/     # JS script library/editor/runner vs AntiGem APIs
 │   ├── battery-watch/         # Battery sampling, sessions, rates, chart
 │   ├── block-drop/            # Playable falling-block game (canvas/touch/keyboard)
 │   ├── connectbot-host-vault/ # SSH host metadata vault (no secrets, by design)
+│   ├── docs-desk/             # Local-first documents (no account/network), templates, markdown preview
 │   ├── find-my-ip/            # Public IPv4/IPv6 (ipify) + offline IP tools + history
 │   ├── keystone-packet-builder/ # Dispute packets compatible with PacketViewerActivity
 │   ├── keystone-health-beta/    # Offline forensic audit: HMAC pseudonyms, SOL/FDCPA/NSA/501(r)/MPFS, templates, hash chain
@@ -50,13 +53,16 @@ Design rules shared by every package:
 
 | Package | ID | Version | Permissions | MCP tools |
 |---|---|---|---|---|
+| apps/adb-captain-deck | com.adb.captaindeck | 1.0.0 | — | — |
 | apps/anyapk-picker | com.anyapk.picker | 1.0.0 | network: api.github.com | — |
 | apps/app-registry | com.appregistry.miniapp | 1.0.0 | — | — |
 | apps/appflowy | com.appflowy.workspace | 1.0.0 | — | — |
+| apps/apk-explorer | com.apkexplorer.miniapp | 1.0.0 | — | — |
 | apps/autojs-script-box | com.autojs.scriptbox | 1.0.0 | — | — |
 | apps/battery-watch | com.batterywatch.miniapp | 1.0.0 | — | — |
 | apps/block-drop | com.blockdrop.miniapp | 1.0.0 | — | — |
 | apps/connectbot-host-vault | com.connectbot.hostvault | 1.0.0 | — | — |
+| apps/docs-desk | com.docsdesk.miniapp | 1.0.0 | — | — |
 | apps/find-my-ip | com.findmyip.workspace | 1.0.0 | network: ipify hosts | — |
 | apps/keystone-packet-builder | com.keystone.packetbuilder | 1.0.0 | — | — |
 | apps/keystone-health-beta | com.keystone.healthbeta | 2.0.0 | — | — |
