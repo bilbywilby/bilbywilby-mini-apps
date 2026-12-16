@@ -233,6 +233,12 @@ function init() {
   let selectedCountyFips = '';
   let selectedYear = '2027';
   let currentTab = 'dash';
+  let liveSeed = null;
+  if (typeof window !== 'undefined') {
+    if (window.__PA_LIVE_RATING_SEED__) liveSeed = window.__PA_LIVE_RATING_SEED__;
+    window.applyLiveRatingSeed = (indexed) => { liveSeed = indexed; renderDashboard(); };
+    window.addEventListener('pa-live-seed-loaded', (e) => { liveSeed = e.detail; renderDashboard(); });
+  }
 
   function areaOptions() {
     const sel = el('areaSel');
@@ -262,12 +268,21 @@ function init() {
   function renderDashboard() {
     const k = kpisFor({ areaId: selectedArea, countyFips: selectedCountyFips || undefined });
     el('kpiCarriers').textContent = k.carriers;
-    el('kpiBenchmark').textContent = k.benchmark !== null ? formatMoney(k.benchmark) : '—';
+    let benchmark = k.benchmark;
+    let enrollment = k.enrollment;
+    if (liveSeed && liveSeed.byRatingArea) {
+      const liveBenches = (k.areas || []).map(ra => liveSeed.byRatingArea[ra] && liveSeed.byRatingArea[ra].avg_silver_benchmark).filter(v => v !== null && v !== undefined && v !== '').map(Number).filter(Number.isFinite);
+      if (liveBenches.length) benchmark = Math.round(liveBenches.reduce((s, v) => s + v, 0) / liveBenches.length);
+      const scopeCounties = selectedCountyFips ? GEOGRAPHY.filter(g => g.county_fips === selectedCountyFips) : countiesForArea(selectedArea);
+      const liveEnroll = scopeCounties.reduce((s, g) => s + ((liveSeed.byFips && liveSeed.byFips[g.county_fips]) || []).reduce((a, r) => a + (Number(r.enrollment) || 0), 0), 0);
+      if (liveEnroll > 0) enrollment = liveEnroll;
+    }
+    el('kpiBenchmark').textContent = benchmark !== null && benchmark !== undefined ? formatMoney(benchmark) : '—';
     el('kpiDelta').textContent = k.avgChangePct !== null ? (k.avgChangePct > 0 ? '+' : '') + k.avgChangePct + '%' : '—';
-    el('kpiEnroll').textContent = formatCount(k.enrollment);
+    el('kpiEnroll').textContent = formatCount(enrollment);
     const county = GEOGRAPHY.find(g => g.county_fips === selectedCountyFips);
     el('scopeLine').textContent =
-      `scope = ${county ? `${county.county_name} County (${county.county_fips}) · ${county.rating_area_id}` : selectedArea === 'ALL' ? 'all rating areas' : `${selectedArea} ${RA_LABELS[selectedArea] || ''}`} · plan_year ${selectedYear} · ${k.counties} ${k.counties === 1 ? 'county' : 'counties'} · delta source: ${k.deltaSource} · benchmark/enrollment: SAMPLE seed`;
+      `scope = ${county ? `${county.county_name} County (${county.county_fips}) · ${county.rating_area_id}` : selectedArea === 'ALL' ? 'all rating areas' : `${selectedArea} ${RA_LABELS[selectedArea] || ''}`} · plan_year ${selectedYear} · ${k.counties} ${k.counties === 1 ? 'county' : 'counties'} · delta source: ${k.deltaSource} · benchmark/enrollment: ${liveSeed ? 'LIVE_INGESTED' : 'SAMPLE seed'}`;
     // carrier matrix
     const wrap = el('carrierList');
     wrap.innerHTML = '';
@@ -458,7 +473,7 @@ function init() {
     enrolleeFor, benchmarkFor, documentedFor, planFactsForArea,
     detectDarkPatterns, auditStatusForArea, countiesForArea, kpisFor,
     validateCountyLookup, formatCount, formatMoney,
-    state: () => ({ counties: GEOGRAPHY.length, area: selectedArea, county: selectedCountyFips || '(area scope)', findings: detectDarkPatterns(DOCUMENTED_CASES).length }),
+    state: () => ({ counties: GEOGRAPHY.length, area: selectedArea, county: selectedCountyFips || '(area scope)', findings: detectDarkPatterns(DOCUMENTED_CASES).length, live: !!liveSeed }),
   };
 
   areaOptions();

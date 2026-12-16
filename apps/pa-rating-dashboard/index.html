@@ -142,5 +142,82 @@ fact_pa_enrollment: plan_year, rating_area_id, county_fips,
     </nav>
   </div>
   <script type="module" src="app.js"></script>
+
+
+<!-- PA_LIVE_SEED_LOADER_START -->
+<script>
+(function () {
+  "use strict";
+  const LIVE_SEED_URL = "./data/live_rating_seed.json";
+
+  function isValidLivePayload(payload) {
+    return Boolean(
+      payload &&
+      typeof payload === "object" &&
+      payload.data_mode === "LIVE_INGESTED" &&
+      Array.isArray(payload.county_hios_records) &&
+      payload.county_hios_records.length > 0 &&
+      payload.by_rating_area &&
+      typeof payload.by_rating_area === "object"
+    );
+  }
+
+  function indexLiveRecords(payload) {
+    const byCountyHios = Object.create(null);
+    const byFips = Object.create(null);
+    for (const rec of payload.county_hios_records) {
+      if (!rec || !rec.county_fips || !rec.hios_issuer_id) continue;
+      const fips = String(rec.county_fips);
+      const hios = String(rec.hios_issuer_id).toUpperCase();
+      byCountyHios[fips + ":" + hios] = rec;
+      if (!byFips[fips]) byFips[fips] = [];
+      byFips[fips].push(rec);
+    }
+    return {
+      mode: "LIVE_INGESTED",
+      generatedAtUtc: payload.generated_at_utc || null,
+      byCountyHios,
+      byFips,
+      byRatingArea: payload.by_rating_area
+    };
+  }
+
+  async function hydrateLiveRatingSeed() {
+    try {
+      const res = await fetch(LIVE_SEED_URL, { cache: "no-store" });
+      if (!res.ok) return null;
+      const payload = await res.json();
+      if (!isValidLivePayload(payload)) return null;
+
+      const indexed = indexLiveRecords(payload);
+      window.__PA_LIVE_RATING_SEED__ = indexed;
+
+      // Overlay Silver benchmarks and enrollment onto existing carrier/county state
+      // without mutating documented PY2027 rate-filing records or lookup routing.
+      if (typeof window.applyLiveRatingSeed === "function") {
+        window.applyLiveRatingSeed(indexed);
+      }
+
+      document.documentElement.dataset.paDataMode = "LIVE_INGESTED";
+      window.dispatchEvent(
+        new CustomEvent("pa-live-seed-loaded", { detail: indexed })
+      );
+      return indexed;
+    } catch (_err) {
+      // Missing or malformed live_rating_seed.json leaves deterministic SAMPLE seed active.
+      document.documentElement.dataset.paDataMode =
+        document.documentElement.dataset.paDataMode || "SAMPLE";
+      return null;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hydrateLiveRatingSeed, { once: true });
+  } else {
+    hydrateLiveRatingSeed();
+  }
+})();
+</script>
+<!-- PA_LIVE_SEED_LOADER_END -->
 </body>
 </html>
