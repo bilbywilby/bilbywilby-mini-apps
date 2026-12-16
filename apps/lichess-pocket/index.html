@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lichess Pocket</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Lichess Pocket</h1>
+      <div class="ag-appbar-actions">
+        <a class="ag-btn ag-btn-icon" href="https://lichess.org" aria-label="Lichess website in the browser" title="lichess.org">↗</a>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-puzzle" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Puzzle of the day</div>
+          <p class="ag-body-s">Full legal-move solver: tap a piece, tap a highlighted square.
+            Wrong moves bounce with feedback — find the forced line. No account needed.</p>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="fetchPuzzleBtn" type="button">↻ Fetch today's puzzle</button>
+            <button class="ag-btn ag-btn-tonal" id="flipBtn" type="button">⇅ Flip</button>
+          </div>
+          <p class="ag-caption ag-muted" id="puzzleMeta">Not loaded yet.</p>
+          <p class="form-msg" id="puzzleMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="board-wrap">
+          <div id="puzzleBoard" class="chess-board" aria-label="Puzzle board"></div>
+          <div class="promo-row" id="promoRow" hidden>
+            <span class="ag-caption ag-muted">Promote to:</span>
+            <button class="ag-btn ag-btn-tonal promo-btn" data-promo="q" type="button">♛ Queen</button>
+            <button class="ag-btn ag-btn-tonal promo-btn" data-promo="n" type="button">♞ Knight</button>
+            <button class="ag-btn ag-btn-tonal promo-btn" data-promo="b" type="button">♝ Bishop</button>
+            <button class="ag-btn ag-btn-tonal promo-btn" data-promo="r" type="button">♜ Rook</button>
+          </div>
+        </div>
+
+        <div class="ag-row actions-row">
+          <button class="ag-btn ag-btn-tonal" id="hintBtn" type="button">Hint</button>
+          <button class="ag-btn ag-btn-tonal" id="playSolutionBtn" type="button">Play solution</button>
+          <button class="ag-btn ag-btn-tonal" id="resetPuzzleBtn" type="button">Reset position</button>
+        </div>
+        <p class="ag-body-s feedback-line" id="puzzleFeedback" aria-live="polite">Fetch the puzzle to begin.</p>
+        <div class="solution-chips" id="solutionChips"></div>
+        <p class="ag-caption ag-muted" id="solvedLine"></p>
+      </section>
+
+      <section id="tab-players" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Player lookup</div>
+          <div class="ag-row search-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="playerInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Lichess username</span>
+            </label>
+            <button class="ag-btn" id="playerSearchBtn" type="button">Look up</button>
+          </div>
+          <p class="form-msg" id="playerMsg" role="status" aria-live="polite"></p>
+          <div id="playerCard"></div>
+          <div class="ag-row chart-row">
+            <div class="ag-chips" id="perfChips" role="group" aria-label="Rating chart time control">
+              <button type="button" class="ag-chip" data-perf="bullet" aria-pressed="false">Bullet</button>
+              <button type="button" class="ag-chip is-selected" data-perf="blitz" aria-pressed="true">Blitz</button>
+              <button type="button" class="ag-chip" data-perf="rapid" aria-pressed="false">Rapid</button>
+              <button type="button" class="ag-chip" data-perf="classical" aria-pressed="false">Classical</button>
+            </div>
+          </div>
+          <canvas id="ratingChart" class="chart-canvas" aria-label="Rating history chart"></canvas>
+        </div>
+
+        <h2 class="ag-section">Leaderboards (top 10)</h2>
+        <div class="ag-chips" id="lbChips" role="group" aria-label="Leaderboard time control">
+          <button type="button" class="ag-chip" data-lb="bullet" aria-pressed="false">Bullet</button>
+          <button type="button" class="ag-chip is-selected" data-lb="blitz" aria-pressed="true">Blitz</button>
+          <button type="button" class="ag-chip" data-lb="rapid" aria-pressed="false">Rapid</button>
+          <button type="button" class="ag-chip" data-lb="classical" aria-pressed="false">Classical</button>
+        </div>
+        <button class="ag-btn ag-btn-tonal ag-btn-block lb-fetch" id="lbFetchBtn" type="button">↻ Fetch leaderboard</button>
+        <p class="form-msg" id="lbMsg" role="status" aria-live="polite"></p>
+        <div id="lbList" class="ag-stack"></div>
+
+        <h2 class="ag-section">Saved players ★</h2>
+        <div id="favList" class="ag-stack"></div>
+        <p class="ag-caption ag-muted" id="favEmpty">Star a player from lookup or a leaderboard to pin them here.</p>
+      </section>
+
+      <section id="tab-trainer" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Coordinate training</div>
+          <p class="ag-body-s">Tap the named square as fast as you can — 30 seconds per round.
+            Like the original's Coordinate Training: squares first, names second.</p>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Score</div><div class="ag-title stat-val" id="trScore">0</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Streak</div><div class="ag-title stat-val" id="trStreak">0</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Time</div><div class="ag-title stat-val" id="trTime">30s</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Best</div><div class="ag-title stat-val" id="trBest">—</div></div>
+          </div>
+          <div class="ag-display prompt-square" id="trPrompt">—</div>
+          <p class="ag-body-s center-msg" id="trMsg" aria-live="polite">Tap Start, then tap the square.</p>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="trStartBtn" type="button">▶ Start round</button>
+            <button class="ag-btn ag-btn-tonal" id="trFlipBtn" type="button">⇅ Flip board</button>
+          </div>
+        </div>
+        <div id="trainerBoard" class="chess-board" aria-label="Coordinate training board"></div>
+        <p class="ag-caption ag-muted center-note">Board flips with your playing colour — coordinates stay true to the squares.</p>
+      </section>
+
+      <section id="tab-guide" class="tab-panel" hidden>
+        <h2 class="ag-section">About the original</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s"><strong>Lichess Mobile</strong> (<code class="ag-mono">org.lichess.mobile</code>) is the official open-source Lichess app:
+            play online, puzzles, Stockfish/Maia analysis, opening explorer, studies, broadcasts and coordinate training.
+            This unofficial mini app covers the slice that works without accounts or native engines:
+            the daily puzzle (played with a built-in legal-move engine), public player profiles/ratings, leaderboards, and coordinate training.</p>
+        </div>
+        <h2 class="ag-section">Data sources</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>lichess.org/api/puzzle/daily</strong> — puzzle of the day (FEN, setup moves, solution, themes).</li>
+            <li><strong>lichess.org/api/user/&lt;username&gt;</strong> — public profile + perf ratings.</li>
+            <li><strong>lichess.org/api/user/&lt;username&gt;/rating-history</strong> — rating graph data per time control.</li>
+            <li><strong>lichess.org/api/player/top/200/&lt;speed&gt;</strong> — leaderboards.</li>
+          </ul>
+          <p class="ag-caption ag-muted">Those endpoints are public and need no login. The only network host this app may contact is lichess.org.
+            Puzzle ratings/themes are Lichess's; solving here doesn't sync back to your Lichess account.</p>
+        </div>
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">⚠ Unofficial</div>
+          <p class="ag-body-s">Not affiliated with Lichess. For rated play against humans/engines, analysis boards with Stockfish,
+            studies and broadcasts, use the official Lichess app or lichess.org.</p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="puzzle" aria-selected="true"><span class="ag-navbar-icon">🧩</span><span class="ag-navbar-label">Puzzle</span></button>
+      <button class="ag-navbar-item" data-tab="players" aria-selected="false"><span class="ag-navbar-icon">👤</span><span class="ag-navbar-label">Players</span></button>
+      <button class="ag-navbar-item" data-tab="trainer" aria-selected="false"><span class="ag-navbar-icon">🎯</span><span class="ag-navbar-label">Trainer</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
