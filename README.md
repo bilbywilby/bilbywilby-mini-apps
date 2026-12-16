@@ -9,7 +9,7 @@ only the mini-app/plugin implementations written for this repo.
 
 ```
 bilbywilby-mini-apps/
-├── apps/                  # AntiGem mini apps (25) — folder per app, each runs standalone
+├── apps/                  # AntiGem mini apps (26) — folder per app, each runs standalone
 │   ├── adb-captain-deck/     # Wireless ADB/Shizuku command builder, macros, packages, log
 │   ├── anyapk-picker/         # GitHub-release APK picker (api.github.com)
 │   ├── app-registry/          # Manual app registry + MD/CSV/HTML/JSON export
@@ -28,6 +28,7 @@ bilbywilby-mini-apps/
 │   ├── mister-download-manager/ # MDM dashboard + install guide + queue planner
 │   ├── nicotind-deck/         # Simulated NicotinD media acquisition: catalog search, transfers, library, playlists
 │   ├── octogit/               # Offline GitHub workspace + optional live mode/token
+│   ├── rclone-deck/           # Rclone command builder: subcommands, remote paths, connection strings, history
 │   └── rustanything-dashboard/  # Rust Anything migration dashboard + checklist
 ├── plugins/               # Custom AntiGem plugins (MCP tools + skills) (3)
 │   ├── aio-sideloading/       # AiO iOS sideloading guide as structured tools
@@ -73,6 +74,7 @@ Design rules shared by every package:
 | apps/mister-download-manager | com.misterdownloadmanager.dashboard | 1.0.0 | — | — |
 | apps/nicotind-deck | com.nicotind.deck | 1.0.0 | — | — |
 | apps/octogit | com.octogit.workspace | 1.0.0 | network: api.github.com | — |
+| apps/rclone-deck | com.rclone.deck | 1.0.0 | — | — |
 | apps/rustanything-dashboard | com.rustanything.dashboard | 1.0.0 | — | — |
 | plugins/aio-sideloading | aio-sideloading | 1.0.0 | — | 6 |
 | plugins/keystone-audit-guard | keystone-audit-guard | 1.0.1 | storage | 5 |
