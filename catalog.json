@@ -45,6 +45,55 @@
     },
     {
       "kind": "app",
+      "folder": "adminforge-deck",
+      "id": "com.adminforge.deck",
+      "name": "adminForge Deck",
+      "version": "1.0.0",
+      "description": "adminForge companion deck: live service status from status.adminforge.de, searchable catalog of adminForge services (DNSForge, MollySocket, Linkding, Send, Lingva and more), news feed from adminforge.de, and a guide \u2014 network limited to adminForge hosts",
+      "permissions": {
+        "network": {
+          "hosts": [
+            "status.adminforge.de",
+            "adminforge.de"
+          ]
+        }
+      },
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "f27315bbaf43cc460edd7224cc21c1a9712341581ab8a7e0dec0075265c759c2",
+          "size": 20370
+        },
+        {
+          "path": "icon.png",
+          "sha256": "6e5cfac803ecb6976188e655e1d014a3dc03b8b7410c81b71abab3970561731d",
+          "size": 16718
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "63692781107c60e082928700edcd20723c4b356d64c160629e740a4f4c4d4ec9",
+          "size": 449
+        },
+        {
+          "path": "index.html",
+          "sha256": "99cd358070849e01dae1ce0f51d67264a77211b71e10c8d0971686ab89b35ede",
+          "size": 7122
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "cb86cb59b9a3f2e4e5032d5849b2ae2ec41a2efdcdbe7f26dc777a45ad461859",
+          "size": 555
+        },
+        {
+          "path": "style.css",
+          "sha256": "284fb00b76d5d2c2c9b3858d4c2eccefcd4f83fe50cc7ed105a587bd9d673508",
+          "size": 2471
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "anyapk-picker",
       "id": "com.anyapk.picker",
       "name": "AnyAPK Picker",
