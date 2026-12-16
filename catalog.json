@@ -1138,6 +1138,11 @@
           "size": 4570
         },
         {
+          "path": "tools/audit_prevalence_runner.py",
+          "sha256": "36a25afcf359c1c879d471560c87bde2dc9b3450aac586d1cc9c49f81c8cdeeb",
+          "size": 5606
+        },
+        {
           "path": "tools/bind_live_renderers.py",
           "sha256": "3df34b768b229bd8fcad4a42ea3ec1a8bf0697b164fb1bb6e4230005cad8a581",
           "size": 8858
@@ -1148,6 +1153,11 @@
           "size": 8905
         },
         {
+          "path": "tools/conftest.py",
+          "sha256": "f0e6d977065c2c4e6cc96f0d2e3e3e49b0377465ae26c721817fe3a9fd99ead5",
+          "size": 1015
+        },
+        {
           "path": "tools/dark_pattern_guard.py",
           "sha256": "3ecd7a8e05deae34e5d19717f3985e0efabf373fbdcb6d503b96929e8bba72ea",
           "size": 20209
@@ -1156,6 +1166,11 @@
           "path": "tools/ingest_pa_rating_data.py",
           "sha256": "91f8a35a29b74a7814e5888851b59f8c47829df4c2ea7ae12774c85f815b4cce",
           "size": 16213
+        },
+        {
+          "path": "tools/stage_and_enforce.sh",
+          "sha256": "9512ab6d70da1f6d39f49a51401d6881a31271a4a6b2673ba6467d27cf8196af",
+          "size": 1701
         },
         {
           "path": "tools/test_dark_pattern_guard.py",
