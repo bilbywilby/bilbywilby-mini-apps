@@ -713,6 +713,48 @@
     },
     {
       "kind": "app",
+      "folder": "nicotind-deck",
+      "id": "com.nicotind.deck",
+      "name": "NicotinD Deck",
+      "version": "1.0.0",
+      "description": "Media acquisition deck inspired by NicotinD: search a fictional catalog across Soulseek/YouTube/Spotify/SoundCloud/Bandcamp/Internet Archive sources, queue simulated transfers with progress, and collect a local library with playlists \u2014 offline simulation, no server connection",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "ea2fb6961e4340230793cb25b89c855eb498cae13a85cbbd01ded29815ec2075",
+          "size": 20112
+        },
+        {
+          "path": "icon.png",
+          "sha256": "74c6fddd4b372c3e3c0fd87646f9618eb962420a5bf41df7291a6511f3767d69",
+          "size": 24953
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "b97edb51520366f1850bd829dcac701e5fcd4c27102ff95e67227cf360f42889",
+          "size": 482
+        },
+        {
+          "path": "index.html",
+          "sha256": "16f984b6df436072124c91f0a486d2557e6054ad774bb5bde24b78ac6e2eaed2",
+          "size": 7161
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "2244109ce695c854bab96b6c638801fcdfa0ce9179e9bde44975a3e1af7fba07",
+          "size": 480
+        },
+        {
+          "path": "style.css",
+          "sha256": "90745fb88bdd985c8cd59a1233b8b52a57d930f8c3a0a3ce5758a95aed236948",
+          "size": 2315
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "octogit",
       "id": "com.octogit.workspace",
       "name": "OctoGit",

@@ -9,7 +9,7 @@ only the mini-app/plugin implementations written for this repo.
 
 ```
 bilbywilby-mini-apps/
-├── apps/                  # AntiGem mini apps (24) — folder per app, each runs standalone
+├── apps/                  # AntiGem mini apps (25) — folder per app, each runs standalone
 │   ├── adb-captain-deck/     # Wireless ADB/Shizuku command builder, macros, packages, log
 │   ├── anyapk-picker/         # GitHub-release APK picker (api.github.com)
 │   ├── app-registry/          # Manual app registry + MD/CSV/HTML/JSON export
@@ -26,6 +26,7 @@ bilbywilby-mini-apps/
 │   ├── keystone-health-beta/    # Offline forensic audit: HMAC pseudonyms, SOL/FDCPA/NSA/501(r)/MPFS, templates, hash chain
 │   ├── md-notes/              # Markdown notes, search, tags, preview, backup/share
 │   ├── mister-download-manager/ # MDM dashboard + install guide + queue planner
+│   ├── nicotind-deck/         # Simulated NicotinD media acquisition: catalog search, transfers, library, playlists
 │   ├── octogit/               # Offline GitHub workspace + optional live mode/token
 │   └── rustanything-dashboard/  # Rust Anything migration dashboard + checklist
 ├── plugins/               # Custom AntiGem plugins (MCP tools + skills) (3)
@@ -70,6 +71,7 @@ Design rules shared by every package:
 | apps/keystone-health-beta | com.keystone.healthbeta | 2.0.0 | — | — |
 | apps/md-notes | com.example.mdnotes | 1.1.0 | — | — |
 | apps/mister-download-manager | com.misterdownloadmanager.dashboard | 1.0.0 | — | — |
+| apps/nicotind-deck | com.nicotind.deck | 1.0.0 | — | — |
 | apps/octogit | com.octogit.workspace | 1.0.0 | network: api.github.com | — |
 | apps/rustanything-dashboard | com.rustanything.dashboard | 1.0.0 | — | — |
 | plugins/aio-sideloading | aio-sideloading | 1.0.0 | — | 6 |
