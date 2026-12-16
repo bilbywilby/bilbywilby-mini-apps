@@ -65,3 +65,16 @@
 .group-title { margin: 14px 0 2px; font-weight: 700; }
 .lib-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .lib-actions .ag-btn { min-height: 42px; }
+.loud-banner {
+  border: 2px solid var(--ag-error); border-radius: 14px; padding: 12px 16px; margin: 0 0 14px;
+  font-weight: 700; font-size: 13px; line-height: 1.55; letter-spacing: .02em;
+  text-transform: uppercase; overflow-wrap: anywhere;
+  background: var(--ag-surface-container-high); color: var(--ag-error);
+}
+.loud-banner + .loud-banner { margin-top: -6px; }
+.prev-row {
+  display: flex; align-items: flex-start; gap: 12px; padding: 11px 2px;
+}
+.prev-row + .prev-row { border-top: 1px solid var(--pd-line); }
+.prev-row .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.prev-row .sub { display: block; font-size: 12px; color: var(--ag-on-surface-variant); overflow-wrap: anywhere; margin-top: 2px; }

@@ -206,6 +206,150 @@ export function formatMoney(n) {
   return '$' + formatCount(Math.round(Number(n) || 0));
 }
 
+// ------------------------------------------------- dark-pattern guard (JS mirror of dark_pattern_guard.py)
+// Pure-JS SHA-256 (same implementation family as Keystone Health Beta) for canonical record hashes.
+function _utf8(str) {
+  const s = String(str ?? '');
+  if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(s);
+  const enc = unescape(encodeURIComponent(s));
+  const out = new Uint8Array(enc.length);
+  for (let i = 0; i < enc.length; i++) out[i] = enc.charCodeAt(i);
+  return out;
+}
+const _SHA_K = [
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2,
+];
+function _rotr(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
+export function sha256Hex(input) {
+  const bytes = input instanceof Uint8Array ? input : _utf8(input);
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  const bitHi = Math.floor((bytes.length * 8) / 4294967296), bitLo = (bytes.length * 8) >>> 0;
+  const paddedLen = (((bytes.length + 9 + 63) >> 6) << 6);
+  const msg = new Uint8Array(paddedLen); msg.set(bytes); msg[bytes.length] = 0x80;
+  const dv = new DataView(msg.buffer); dv.setUint32(paddedLen - 8, bitHi); dv.setUint32(paddedLen - 4, bitLo);
+  const w = new Uint32Array(64);
+  for (let off = 0; off < paddedLen; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const s0 = (_rotr(w[i-15],7) ^ _rotr(w[i-15],18) ^ (w[i-15] >>> 3)) >>> 0;
+      const s1 = (_rotr(w[i-2],17) ^ _rotr(w[i-2],19) ^ (w[i-2] >>> 10)) >>> 0;
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+    }
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for (let i = 0; i < 64; i++) {
+      const S1 = (_rotr(e,6) ^ _rotr(e,11) ^ _rotr(e,25)) >>> 0;
+      const ch = ((e & f) ^ (~e & g)) >>> 0;
+      const t1 = (h + S1 + ch + _SHA_K[i] + w[i]) >>> 0;
+      const S0 = (_rotr(a,2) ^ _rotr(a,13) ^ _rotr(a,22)) >>> 0;
+      const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      const t2 = (S0 + maj) >>> 0;
+      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+    }
+    h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0; h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+  }
+  return [h0,h1,h2,h3,h4,h5,h6,h7].map(v => v.toString(16).padStart(8,'0')).join('');
+}
+export const VAGUE_RATIONALE_TOKENS = new Set(['','OTHER','OTHERS','N/A','NA','NONE','MISC','MISCELLANEOUS','UNKNOWN','TBD','SEE NOTES','GENERAL']);
+export const RISK_TOKENS = ['EXPIRED', 'NON_COVERED', 'WAIVED', 'CARC-50', 'CARC-96'];
+export function isVagueReason(reason) {
+  const norm = String(reason ?? '').trim().toUpperCase();
+  return norm.length <= 5 || VAGUE_RATIONALE_TOKENS.has(norm);
+}
+export function canonicalRecordHash(rec) {
+  const payload = [
+    String(rec.claim_id || '').trim(),
+    String(rec.insurer_name || '').trim().toUpperCase(),
+    String(rec.service_date || '').trim(),
+    String(rec.medical_code || '').trim().toUpperCase(),
+    Number(rec.billed_amount || 0).toFixed(2),
+    Number(rec.allowed_amount || 0).toFixed(2),
+    Number(rec.paid_amount || 0).toFixed(2),
+    String(rec.carc_code || '').trim().toUpperCase(),
+    String(rec.rules_version || 'PY2027-v1').trim(),
+  ].join('|');
+  return sha256Hex(payload);
+}
+export function safeLinearScan(text, tokens, maxInputChars) {
+  const t = String(text ?? '');
+  const limit = Math.trunc(Number(maxInputChars) || 16384);
+  if (t.length > limit) return { timedOrOversized: true, matched: [], redosTriggered: true };
+  const upper = t.toUpperCase();
+  const matched = [];
+  for (const raw of tokens || []) {
+    const tok = String(raw || '').trim().toUpperCase();
+    if (tok && upper.includes(tok)) matched.push(tok);
+  }
+  return { timedOrOversized: false, matched, redosTriggered: false };
+}
+export function madConsensus(values, target) {
+  const vals = (values || []).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+  if (vals.length < 4) return { flagged: false, votes: 0, reason: 'insufficient_sample' };
+  const n = vals.length, mid = Math.floor(n / 2);
+  const median = n % 2 === 1 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+  const devs = vals.map(v => Math.abs(v - median)).sort((a, b) => a - b);
+  const mad = n % 2 === 1 ? devs[mid] : (devs[mid - 1] + devs[mid]) / 2;
+  const q1 = vals[Math.floor(n / 4)];
+  const q3 = vals[Math.floor((3 * n) / 4)];
+  const upperFence = q3 + 1.5 * (q3 - q1);
+  const p95 = vals[Math.min(n - 1, Math.ceil(0.95 * n) - 1)];
+  const tgt = Number(target) || 0;
+  let votes = 0;
+  if (mad > 0 && Math.abs((0.6745 * (tgt - median)) / mad) > 3.5) votes++;
+  if (upperFence > 0 && tgt > upperFence) votes++;
+  if (p95 > 0 && tgt > p95 * 2.5) votes++;
+  return { flagged: votes >= 2, votes, median, mad, iqrUpper: upperFence, p95 };
+}
+export function auditClaimJs(rec, peerBilled, seenHashes) {
+  const hits = [];
+  const carc = String(rec.carc_code || '').trim().toUpperCase();
+  const base = { insurer_name: rec.insurer_name, service_date: rec.service_date, medical_code: String(rec.medical_code || '').toUpperCase(), carc_code: carc };
+    const add = (trap_category, signal_code, message, redos_flag, metadata) => hits.push({ trap_category, signal_code, ...base, redos_flag: !!redos_flag, message, metadata: metadata || {} });
+  const hash = canonicalRecordHash(rec);
+  const seen = seenHashes instanceof Set ? seenHashes : new Set(seenHashes || []);
+  if (seen.has(hash)) add('REPLAY_DUP', 'REPLAY_DUPLICATE_PAYLOAD', `Duplicate record hash ${hash.slice(0, 12)} re-submitted`, false, { claim_id: rec.claim_id, hash });
+  else seen.add(hash);
+  const billed = Number(rec.billed_amount) || 0, allowed = Number(rec.allowed_amount) || 0, paid = Number(rec.paid_amount) || 0;
+  if (billed < 0 || allowed < 0 || paid < 0) add('OUTLIER_FLOOD', 'NEGATIVE_MONETARY_FIELD', `Negative amount detected: billed=${billed}, allowed=${allowed}, paid=${paid}`, false);
+  else if (!(paid <= allowed && allowed <= billed)) add('OUTLIER_FLOOD', 'MONETARY_ORDER_VIOLATION', `Order violation paid(${paid}) <= allowed(${allowed}) <= billed(${billed}) failed`, false);
+  const vague = isVagueReason(rec.denial_reason || '');
+  if (allowed > 0 && paid === 0 && (!carc || vague)) {
+    add('ZERO_PAYMENT', 'PA_ZERO_PAYMENT_UNCLASSIFIED', !carc ? 'Allowed amount > 0 with paid == 0 and missing formal CARC denial code' : 'Allowed amount > 0 with paid == 0 behind a vague/short rationale despite a CARC code (masking)', false);
+  }
+  const normReason = String(rec.denial_reason || '').trim().toUpperCase();
+  if ((carc || normReason) && vague) {
+    add('CARC_MASKING', 'VAGUE_DENIAL_RATIONALE', `Denial rationale too short or vague: ${JSON.stringify(rec.denial_reason || '')}`, false);
+    if (!carc) hits[hits.length - 1].carc_code = 'UNSPECIFIED';
+  }
+  const scan = safeLinearScan(rec.raw_narrative || '', RISK_TOKENS);
+  if (scan.redosTriggered || scan.timedOrOversized) {
+    add('REDOS', 'REDOS_BACKTRACK_GUARD', `Narrative guard triggered on claim ${rec.claim_id} (len=${String(rec.raw_narrative || '').length}, matched=${JSON.stringify(scan.matched)})`, true);
+  }
+  const svcOk = /^\d{4}-\d{2}-\d{2}$/.test(String(rec.service_date || ''));
+  const eff = String(rec.rule_effective_date || '2026-01-01');
+  const exp = String(rec.rule_expiration_date || '2026-12-31');
+  if (!svcOk || !/^\d{4}-\d{2}-\d{2}$/.test(eff) || !/^\d{4}-\d{2}-\d{2}$/.test(exp)) {
+    add('TEMPORAL_MISMATCH', 'INVALID_SERVICE_DATE', `Unparseable ISO date: ${JSON.stringify(rec.service_date || '')}`, false);
+  } else if (!(eff <= String(rec.service_date) && String(rec.service_date) <= exp)) {
+    add('TEMPORAL_MISMATCH', 'RULE_WINDOW_MISMATCH', `Service date ${rec.service_date} outside rule window [${eff}, ${exp}] (${rec.rules_version || 'PY2027-v1'})`, false);
+  }
+  if (Array.isArray(peerBilled) && peerBilled.length) {
+    const cons = madConsensus(peerBilled, billed);
+    if (cons.flagged) add('OUTLIER_FLOOD', 'CONSENSUS_OUTLIER_FLAG', `Multi-method consensus flagged billed=${billed}`, false, cons);
+  }
+  return { hits, hash, seen };
+}
+export function loudBanner(hit) {
+  const prefix = (hit.redos_flag || hit.carc_code) ? 'REDOS/CARC' : hit.trap_category;
+  return `[LOUD_TRAP_ALERT][${prefix}][${hit.signal_code}] insurer=${JSON.stringify(hit.insurer_name)} date=${hit.service_date} code=${hit.medical_code} carc=${hit.carc_code || 'NONE'} :: ${hit.message}`;
+}
+
 // ---------------------------------------------------------------- DOM wiring
 function el(id) { return document.getElementById(id); }
 function toast(msg) { if (AG?.ui?.toast) AG.ui.toast(msg); else console.log('toast:', msg); }
@@ -233,6 +377,9 @@ function init() {
   let selectedCountyFips = '';
   let selectedYear = '2027';
   let currentTab = 'dash';
+  let loudPrev = storage.get('paLoudPrev', {}) || {};
+  let loudEvents = storage.get('paLoudEvents', []) || [];
+  let loudHashes = storage.get('paLoudHashes', []) || [];
   let liveSeed = null;
   if (typeof window !== 'undefined') {
     if (window.__PA_LIVE_RATING_SEED__) liveSeed = window.__PA_LIVE_RATING_SEED__;
@@ -424,6 +571,112 @@ function init() {
     }
   }
 
+  function saveLoud() {
+    storage.set('paLoudPrev', loudPrev);
+    storage.set('paLoudEvents', loudEvents.slice(0, 100));
+    storage.set('paLoudHashes', loudHashes.slice(0, 500));
+  }
+  function recordLoudHits(hits) {
+    const now = new Date().toISOString();
+    for (const h of hits) {
+      const key = [h.trap_category, h.signal_code, h.insurer_name, h.service_date, h.medical_code, h.carc_code || ''].join('|');
+      const prev = loudPrev[key] || {
+        trap_category: h.trap_category, signal_code: h.signal_code, insurer_name: h.insurer_name,
+        service_date: h.service_date, medical_code: h.medical_code, carc_code: h.carc_code || '',
+        hit_count: 0, redos_hit_count: 0, carc_hit_count: 0, first_seen: now, last_seen: now, last_detail: '',
+      };
+      prev.hit_count += 1;
+      if (h.redos_flag) prev.redos_hit_count += 1;
+      if (h.carc_code) prev.carc_hit_count += 1;
+      prev.last_seen = now;
+      prev.last_detail = h.message;
+      loudPrev[key] = prev;
+      loudEvents.unshift({ ts: now, hit: h });
+    }
+    if (loudEvents.length > 100) loudEvents = loudEvents.slice(0, 100);
+    saveLoud();
+  }
+  function renderLoud(recentHits) {
+    const banners = el('loudBanners');
+    if (banners) {
+      banners.innerHTML = '';
+      for (const h of recentHits || []) {
+        const d = document.createElement('div'); d.className = 'loud-banner'; d.textContent = loudBanner(h);
+        banners.appendChild(d);
+      }
+    }
+    const latest = el('loudLatest');
+    if (latest) {
+      if (recentHits && recentHits.length) { latest.hidden = false; latest.textContent = '⚠ ' + loudBanner(recentHits[0]) + ' ⚠'; }
+      else latest.hidden = true;
+    }
+    const wrap = el('prevList');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    const rows = Object.values(loudPrev).sort((a, b) => b.hit_count - a.hit_count || String(a.insurer_name).localeCompare(String(b.insurer_name)));
+    for (const r of rows) {
+      const row = document.createElement('div'); row.className = 'prev-row';
+      const txt = document.createElement('span'); txt.className = 'txt';
+      const nm = document.createElement('span'); nm.className = 'nm';
+      nm.textContent = `${r.trap_category} · ${r.signal_code}`;
+      const sub = document.createElement('span'); sub.className = 'sub';
+      sub.textContent = `${r.insurer_name} · ${r.service_date} · ${r.medical_code}${r.carc_code ? ' · ' + r.carc_code : ''} · hits ${r.hit_count} (ReDoS ${r.redos_hit_count}, CARC ${r.carc_hit_count}) · last: ${r.last_detail}`;
+      txt.append(nm, sub);
+      row.append(txt, badge('×' + r.hit_count, 'badge-flag'));
+      wrap.appendChild(row);
+    }
+    el('prevEmpty').hidden = rows.length > 0;
+  }
+  function loudNum(id) {
+    const v = Number(String(el(id).value || '').replace(/[$,%]/g, '').trim());
+    return Number.isFinite(v) ? v : 0;
+  }
+  el('ldRunBtn').addEventListener('click', () => {
+    const rec = {
+      claim_id: el('ldClaimId').value.trim() || 'CLM-DEMO-' + Date.now().toString(36),
+      insurer_name: el('ldInsurer').value.trim() || '(no insurer)',
+      service_date: el('ldDate').value || new Date().toISOString().slice(0, 10),
+      medical_code: el('ldCode').value.trim().toUpperCase() || 'UNSPECIFIED',
+      billed_amount: loudNum('ldBilled'), allowed_amount: loudNum('ldAllowed'), paid_amount: loudNum('ldPaid'),
+      carc_code: el('ldCarc').value.trim().toUpperCase(),
+      denial_reason: el('ldReason').value,
+      raw_narrative: el('ldNarrative').value,
+      rules_version: 'PY2027-v1',
+    };
+    const peers = el('ldPeers').value.split(',').map(x => Number(String(x).replace(/[$,%]/g, '').trim())).filter(Number.isFinite);
+    const seen = new Set(loudHashes);
+    const { hits, hash } = auditClaimJs(rec, peers.length ? peers : null, seen);
+    if (!loudHashes.includes(hash)) loudHashes.unshift(hash);
+    recordLoudHits(hits);
+    renderLoud(hits);
+    el('ldMsg').textContent = hits.length
+      ? `⚠ ${hits.length} trap hit(s) logged loudly — see banners + prevalence below.`
+      : 'No traps detected — claim passed all loud checks (simulation).';
+    el('ldMsg').classList.toggle('ok', hits.length === 0);
+    if (hits.length) AG?.device?.haptic?.('error'); else AG?.device?.haptic?.('success');
+  });
+  el('ldSampleBtn').addEventListener('click', () => {
+    el('ldInsurer').value = 'Keystone Shield Health';
+    el('ldClaimId').value = 'CLM-001';
+    el('ldDate').value = '2026-04-15';
+    el('ldCode').value = '99214';
+    el('ldBilled').value = '250.00'; el('ldAllowed').value = '180.00'; el('ldPaid').value = '0.00';
+    el('ldCarc').value = 'CARC-50'; el('ldReason').value = 'OTHER';
+    el('ldPeers').value = '150,160,155,158,162';
+    el('ldNarrative').value = '';
+    el('ldMsg').textContent = 'Bad-claim sample loaded — tap Run loud audit (run it twice to see the replay trap fire).';
+  });
+  el('ldClearBtn').addEventListener('click', async () => {
+    const okClear = AG?.ui?.confirm
+      ? await AG.ui.confirm({ title: 'Clear the loud ledger?', message: 'Prevalence rows, events and replay hashes will be removed.', ok: 'Clear', destructive: true })
+      : confirm('Clear the loud ledger?');
+    if (!okClear) return;
+    loudPrev = {}; loudEvents = []; loudHashes = [];
+    saveLoud(); renderLoud([]);
+    el('ldMsg').textContent = 'Ledger cleared.';
+    toast('Ledger cleared');
+  });
+
   el('areaSel').addEventListener('change', (e) => {
     selectedArea = e.target.value;
     countyOptions();
@@ -475,7 +728,8 @@ function init() {
     enrolleeFor, benchmarkFor, documentedFor, planFactsForArea,
     detectDarkPatterns, auditStatusForArea, countiesForArea, kpisFor,
     validateCountyLookup, formatCount, formatMoney,
-    state: () => ({ counties: GEOGRAPHY.length, area: selectedArea, county: selectedCountyFips || '(area scope)', findings: detectDarkPatterns(DOCUMENTED_CASES).length, live: !!liveSeed }),
+    state: () => ({ counties: GEOGRAPHY.length, area: selectedArea, county: selectedCountyFips || '(area scope)', findings: detectDarkPatterns(DOCUMENTED_CASES).length, live: !!liveSeed, loudRows: Object.keys(loudPrev).length, loudEvents: loudEvents.length }),
+    auditClaimJs, loudBanner, canonicalRecordHash, madConsensus, safeLinearScan, isVagueReason,
   };
 
   areaOptions();
@@ -483,6 +737,7 @@ function init() {
   renderDashboard();
   renderCounties();
   renderAudit();
+  renderLoud([]);
 }
 
 if (typeof document !== 'undefined') {

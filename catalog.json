@@ -1104,8 +1104,8 @@
       "files": [
         {
           "path": "app.js",
-          "sha256": "584147907f2f9aebf5a083667132b5365d83e4ad9946d172d51b916d33d1530b",
-          "size": 28454
+          "sha256": "e2e2d10542767297c3e7535920fd41aaeb4621307cd5893951351bf1a697a8f6",
+          "size": 43246
         },
         {
           "path": "docs/PA_PY2027_Rating_Dashboard_Report_APA.md",
@@ -1124,8 +1124,8 @@
         },
         {
           "path": "index.html",
-          "sha256": "7fb731d22e2d1c3566a8ac1b6f28ef2e6be59c6c56662679a651e7e290f9df4b",
-          "size": 17368
+          "sha256": "44e10a87d83940bb28eb6973280bc537f75fb92e34f17ad9d6b2fb26ff001f8a",
+          "size": 20776
         },
         {
           "path": "manifest.json",
@@ -1134,8 +1134,8 @@
         },
         {
           "path": "style.css",
-          "sha256": "56eac48c2d64df6c12ae000e7fc80f7f81d4fc47dad293d185e3beada53894cb",
-          "size": 3854
+          "sha256": "41b7dbcc26e1b5c66989db5a9abea869dbb57cc9b450bd29cb582aab90415f9a",
+          "size": 4570
         },
         {
           "path": "tools/bind_live_renderers.py",
@@ -1148,9 +1148,19 @@
           "size": 8905
         },
         {
+          "path": "tools/dark_pattern_guard.py",
+          "sha256": "3ecd7a8e05deae34e5d19717f3985e0efabf373fbdcb6d503b96929e8bba72ea",
+          "size": 20209
+        },
+        {
           "path": "tools/ingest_pa_rating_data.py",
           "sha256": "91f8a35a29b74a7814e5888851b59f8c47829df4c2ea7ae12774c85f815b4cce",
           "size": 16213
+        },
+        {
+          "path": "tools/test_dark_pattern_guard.py",
+          "sha256": "b6c49bdf7c35dd3f7d5f9c77ddc2f96557cf425c49466176e52e19d12096faa3",
+          "size": 3191
         },
         {
           "path": "tools/test_ingest_pa_rating_data.py",

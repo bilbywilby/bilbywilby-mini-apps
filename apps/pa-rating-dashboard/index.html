@@ -84,6 +84,42 @@
 
       <!-- ===================== AUDIT ===================== -->
       <section id="tab-audit" class="tab-panel" hidden>
+        <h2 class="ag-section">Loud trap tester &amp; prevalence ledger</h2>
+        <div class="loud-banner" id="loudLatest" hidden></div>
+        <div class="panel">
+          <p class="ag-body-s muted">PUBLIC AUDIT NOTICE — every detection fires a loud alert and upserts into the prevalence ledger below (by insurer, date, medical + CARC code), exactly like `dark_pattern_guard.py`. Test claims here; nothing leaves the phone.</p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow"><input class="ag-input" id="ldInsurer" placeholder=" " autocomplete="off"><span class="ag-label">Insurer name</span></label>
+            <label class="ag-field grow"><input class="ag-input" id="ldClaimId" placeholder=" " autocomplete="off"><span class="ag-label">Claim ID</span></label>
+            <label class="ag-field grow"><input class="ag-input" id="ldDate" type="date" placeholder=" "></label>
+            <label class="ag-field grow"><input class="ag-input mono" id="ldCode" placeholder=" " autocomplete="off" autocapitalize="characters"><span class="ag-label">Medical code (CPT/HCPCS/ICD)</span></label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow"><input class="ag-input" id="ldBilled" inputmode="decimal" placeholder=" " autocomplete="off"><span class="ag-label">Billed $</span></label>
+            <label class="ag-field grow"><input class="ag-input" id="ldAllowed" inputmode="decimal" placeholder=" " autocomplete="off"><span class="ag-label">Allowed $</span></label>
+            <label class="ag-field grow"><input class="ag-input" id="ldPaid" inputmode="decimal" placeholder=" " autocomplete="off"><span class="ag-label">Paid $</span></label>
+            <label class="ag-field grow"><input class="ag-input mono" id="ldCarc" placeholder=" " autocomplete="off" autocapitalize="characters"><span class="ag-label">CARC code</span></label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide"><input class="ag-input" id="ldReason" placeholder=" " autocomplete="off"><span class="ag-label">Denial reason</span></label>
+            <label class="ag-field grow wide"><input class="ag-input mono" id="ldPeers" placeholder=" " autocomplete="off"><span class="ag-label">Peer billed $ (comma list, optional)</span></label>
+          </div>
+          <label class="ag-field">
+            <span class="ag-label-static">Raw narrative (linear scan; >16,384 chars trips the ReDoS guard)</span>
+            <textarea class="ag-input mono" id="ldNarrative" rows="3" placeholder="Optional claim narrative…" autocomplete="off" spellcheck="false"></textarea>
+          </label>
+          <div class="ag-row btn-row">
+            <button class="ag-btn" id="ldRunBtn" type="button">🔊 Run loud audit</button>
+            <button class="ag-btn ag-btn-tonal" id="ldSampleBtn" type="button">Load bad-claim sample</button>
+            <button class="ag-btn ag-btn-danger" id="ldClearBtn" type="button">Clear ledger</button>
+          </div>
+          <p class="form-msg" id="ldMsg" role="status" aria-live="polite"></p>
+          <div id="loudBanners"></div>
+          <h3 class="ag-section">Prevalence (dark_pattern_prevalence mirror)</h3>
+          <div id="prevList"></div>
+          <p class="ag-caption ag-muted" id="prevEmpty">No trap hits yet — run the tester above.</p>
+        </div>
+
         <h2 class="ag-section">Filing status by rating area</h2>
         <div class="panel"><div id="auditList"></div></div>
 
