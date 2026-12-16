@@ -9,7 +9,7 @@ only the mini-app/plugin implementations written for this repo.
 
 ```
 bilbywilby-mini-apps/
-├── apps/                  # AntiGem mini apps (26) — folder per app, each runs standalone
+├── apps/                  # AntiGem mini apps (27) — folder per app, each runs standalone
 │   ├── adb-captain-deck/     # Wireless ADB/Shizuku command builder, macros, packages, log
 │   ├── anyapk-picker/         # GitHub-release APK picker (api.github.com)
 │   ├── app-registry/          # Manual app registry + MD/CSV/HTML/JSON export
@@ -21,6 +21,7 @@ bilbywilby-mini-apps/
 │   ├── connectbot-host-vault/ # SSH host metadata vault (no secrets, by design)
 │   ├── docs-desk/             # Local-first documents (no account/network), templates, markdown preview
 │   ├── find-my-ip/            # Public IPv4/IPv6 (ipify) + offline IP tools + history
+│   ├── ez-bundle-vault/       # ez_mini_app_v2 bundle inventory + guided restore checklist
 │   ├── ghostex-companion/     # Simulated Ghostex agent companion: sessions/chat, approvals, QR payloads, release guide
 │   ├── keystone-packet-builder/ # Dispute packets compatible with PacketViewerActivity
 │   ├── keystone-health-beta/    # Offline forensic audit: HMAC pseudonyms, SOL/FDCPA/NSA/501(r)/MPFS, templates, hash chain
@@ -74,6 +75,7 @@ Design rules shared by every package:
 | apps/mister-download-manager | com.misterdownloadmanager.dashboard | 1.0.0 | — | — |
 | apps/nicotind-deck | com.nicotind.deck | 1.0.0 | — | — |
 | apps/octogit | com.octogit.workspace | 1.0.0 | network: api.github.com | — |
+| apps/ez-bundle-vault | com.ezbundle.vault | 1.0.0 | — | — |
 | apps/rclone-deck | com.rclone.deck | 1.0.0 | — | — |
 | apps/rustanything-dashboard | com.rustanything.dashboard | 1.0.0 | — | — |
 | plugins/aio-sideloading | aio-sideloading | 1.0.0 | — | 6 |

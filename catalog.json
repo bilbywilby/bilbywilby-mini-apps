@@ -436,6 +436,48 @@
     },
     {
       "kind": "app",
+      "folder": "ez-bundle-vault",
+      "id": "com.ezbundle.vault",
+      "name": "EZ Bundle Vault",
+      "version": "1.0.0",
+      "description": "Inventory and restore companion for the ez_mini_app_v2 git bundle: bundle facts, commit history, file-type breakdown, searchable index of the 52 blazify Active_Projects, and a guided restore checklist with copyable git commands \u2014 offline",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "34dcee7414534c3bcc6531888d12f6e3fd73a290fb5ba730d080bdc6b5aa07a9",
+          "size": 15412
+        },
+        {
+          "path": "icon.png",
+          "sha256": "9c4e6fd2b836ac1b6be1301b1c8007812938fb50bab5da3e06dd182cf0ea3b83",
+          "size": 12024
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "9ce0a5e8a0825cd7fc9df7e9ad09b44b28e85d588588df0bf2fb6f99ee6fce14",
+          "size": 736
+        },
+        {
+          "path": "index.html",
+          "sha256": "5cac00eb88dd7cfd285f79af8423d6d148b414dbc0eac82fe2b95fb8e3aaa1f8",
+          "size": 8899
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "d7881d5db5bdde411f8c11648e17efb4c66877362991b6800a13421c40506cfe",
+          "size": 444
+        },
+        {
+          "path": "style.css",
+          "sha256": "66782bbcc59d3bed969536afcd352d26cb70b5cbf73246adc88acb63434522f8",
+          "size": 3450
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "find-my-ip",
       "id": "com.findmyip.workspace",
       "name": "Find My IP",
