@@ -69,12 +69,14 @@ export const ISSUERS_BY_RA = {
 };
 // Documented PY2027 cases from the research text (PID-reported).
 export const DOCUMENTED_CASES = [
-  { issuer_name: 'Health Partners Plans Inc.', rating_area_id: 'RA8', requested_pct: 15.9, approved_pct: 18.3, crosswalk_tier_downgrade: false, area_issuer_count: 6, county_issuer_count: 6 },
-  { issuer_name: 'Keystone Health Plan East', rating_area_id: 'RA8', requested_pct: 14.7, approved_pct: 16.0, crosswalk_tier_downgrade: false, area_issuer_count: 6, county_issuer_count: 6 },
-  { issuer_name: 'QCC Insurance Company', rating_area_id: 'RA8', requested_pct: 19.9, approved_pct: 21.3, crosswalk_tier_downgrade: false, area_issuer_count: 6, county_issuer_count: 6 },
-  { issuer_name: 'Ambetter Health of Pennsylvania Inc.', rating_area_id: 'RA6', requested_pct: 40.9, approved_pct: 35.1, crosswalk_tier_downgrade: false, area_issuer_count: 6, county_issuer_count: 3 },
-  { issuer_name: 'Keystone Health Plan Central', rating_area_id: 'RA9', requested_pct: 33.8, approved_pct: 33.4, crosswalk_tier_downgrade: false, area_issuer_count: 5, county_issuer_count: 2 },
-  { issuer_name: 'UnitedHealthcare of PA (Small Group Crosswalk)', rating_area_id: 'RA1', requested_pct: 8.0, approved_pct: 8.0, crosswalk_tier_downgrade: true, area_issuer_count: 4, county_issuer_count: 1 },
+  // Precise values parsed from the PID PY2027 HTML table (2026-12-16 snapshot);
+  // full 31-row parse in tools/pid_py2027_table.csv.
+  { issuer_name: 'Health Partners Plans Inc.', rating_area_id: 'RA8', requested_pct: 15.90, approved_pct: 18.35, crosswalk_tier_downgrade: false, area_issuer_count: 6, county_issuer_count: 6 },
+  { issuer_name: 'Keystone Health Plan East', rating_area_id: 'RA8', requested_pct: 14.68, approved_pct: 15.98, crosswalk_tier_downgrade: false, area_issuer_count: 6, county_issuer_count: 6 },
+  { issuer_name: 'QCC Insurance Company', rating_area_id: 'RA8', requested_pct: 19.88, approved_pct: 21.31, crosswalk_tier_downgrade: false, area_issuer_count: 6, county_issuer_count: 6 },
+  { issuer_name: 'Ambetter Health of Pennsylvania Inc.', rating_area_id: 'RA6', requested_pct: 40.90, approved_pct: 35.13, crosswalk_tier_downgrade: false, area_issuer_count: 6, county_issuer_count: 3 },
+  { issuer_name: 'Keystone Health Plan Central', rating_area_id: 'RA9', requested_pct: 33.83, approved_pct: 33.39, crosswalk_tier_downgrade: false, area_issuer_count: 5, county_issuer_count: 2 },
+  { issuer_name: 'UnitedHealthcare of PA (Small Group Crosswalk)', rating_area_id: 'RA1', requested_pct: 8.00, approved_pct: 1.84, crosswalk_tier_downgrade: true, area_issuer_count: 4, county_issuer_count: 1 },
 ];
 export const ENDPOINTS = [
   { name: 'PID ACA Health Rate Filings (PY2027)', url: 'https://www.pa.gov/agencies/insurance/posted-filings-reports-company-orders/posted-product-and-rate-filings/aca-health-rate-filings', note: 'Requested vs approved %, coverage maps, SERFF/PDF memoranda. Unstructured HTML — expect fragile scraping.' },

@@ -1104,8 +1104,8 @@
       "files": [
         {
           "path": "app.js",
-          "sha256": "e5e3b09b48ae5ca50c4d8413ba3e47be97abe5f922ae1551ba8f7324c28d95de",
-          "size": 49250
+          "sha256": "c46195b9a270fe4c4daca37c7ea758745cdcb0b422f484c78567932c9a2b5cc6",
+          "size": 49397
         },
         {
           "path": "dark_pattern_prevalence.css",
@@ -1221,6 +1221,11 @@
           "path": "tools/ingest_pa_rating_data.py",
           "sha256": "ad2a251ea2beae2c8ba88966109dd301ea29807c08a45d044c3c169748d60f8f",
           "size": 16400
+        },
+        {
+          "path": "tools/pid_py2027_table.csv",
+          "sha256": "e034408e2fadc63c616df78834cc57f139adde21fbcddcf8d7321995a19535da",
+          "size": 2285
         },
         {
           "path": "tools/prevalence_ui_feed.py",
