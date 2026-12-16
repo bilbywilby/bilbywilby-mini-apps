@@ -656,6 +656,43 @@
     },
     {
       "kind": "app",
+      "folder": "keystone-health",
+      "id": "com.keystonehealth.dashboard",
+      "name": "Keystone Health",
+      "version": "1.0.0",
+      "description": "PA health plans by rating area & county, plus offline forensic claim audit intake \u2014 no network, on-device only",
+      "permissions": {},
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "485cdd3a187af55a61d1fc44d01f8b5735fa3c23a525dd0d166b00b801d831b7",
+          "size": 30800
+        },
+        {
+          "path": "icon.png",
+          "sha256": "ce462c13435af6cdb5b5acaf834a4ba1c3ce84c3aa3b9d5f92b6808e63929fc3",
+          "size": 3015
+        },
+        {
+          "path": "index.html",
+          "sha256": "dd5b7f975116b4194f208de772b4380825f429f6f388ed72a6e4ff1f056d418e",
+          "size": 14803
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "7cd026683921107e89c3b82e6f559bfef1e56928d3ce89d3076b4313f6a4a4a4",
+          "size": 348
+        },
+        {
+          "path": "style.css",
+          "sha256": "8394eb0f8b19bf6974904db23e88514d5c3be3d46b3f194f59781ee97099f4bc",
+          "size": 2749
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "keystone-health-beta",
       "id": "com.keystone.healthbeta",
       "name": "Keystone Health Beta",

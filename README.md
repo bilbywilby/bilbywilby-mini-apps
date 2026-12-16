@@ -9,7 +9,7 @@ only the mini-app/plugin implementations written for this repo.
 
 ```
 bilbywilby-mini-apps/
-├── apps/                  # AntiGem mini apps (36) — folder per app, each runs standalone
+├── apps/                  # AntiGem mini apps (37) — folder per app, each runs standalone
 │   ├── adb-captain-deck/     # Wireless ADB/Shizuku command builder, macros, packages, log
 │   ├── anyapk-picker/         # GitHub-release APK picker (api.github.com)
 │   ├── app-registry/          # Manual app registry + MD/CSV/HTML/JSON export
@@ -31,6 +31,7 @@ bilbywilby-mini-apps/
 │   ├── rethink-companion/     # Rethink DNS/Firewall/VPN simulator: per-app rules, resolver+blocklists, split tunnels
 │   ├── ironfox-companion/     # IronFox browser companion: privacy checklist/score, extensions, launch board
 │   ├── keystone-transcripts/    # Transcript metadata index for the 4 Keystone export .md files (outlines only)
+│   ├── keystone-health/       # PA plans by rating area/county + offline forensic claim intake
 │   ├── keystone-health-beta/    # Offline forensic audit: HMAC pseudonyms, SOL/FDCPA/NSA/501(r)/MPFS, templates, hash chain
 │   ├── md-notes/              # Markdown notes, search, tags, preview, backup/share
 │   ├── mister-download-manager/ # MDM dashboard + install guide + queue planner
@@ -79,6 +80,7 @@ Design rules shared by every package:
 | apps/find-my-ip | com.findmyip.workspace | 1.0.0 | network: ipify hosts | — |
 | apps/ghostex-companion | com.ghostex.companion | 1.0.0 | — | — |
 | apps/keystone-packet-builder | com.keystone.packetbuilder | 1.0.0 | — | — |
+| apps/keystone-health | com.keystonehealth.dashboard | 1.0.0 | — | — |
 | apps/keystone-health-beta | com.keystone.healthbeta | 2.0.0 | — | — |
 | apps/ironfox-companion | com.ironfox.companion | 1.0.0 | — | — |
 | apps/orbot-companion | com.orbot.companion | 1.0.0 | — | — |
