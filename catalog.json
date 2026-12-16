@@ -620,6 +620,52 @@
     },
     {
       "kind": "app",
+      "folder": "world-monitor",
+      "id": "com.worldmonitor.panels",
+      "name": "World Monitor",
+      "version": "1.0.0",
+      "description": "Live situation panels: USGS earthquakes, ISS tracking with mini-map, Bitcoin mempool fees, and World Monitor release watch \u2014 unofficial companion, no account needed",
+      "permissions": {
+        "network": {
+          "hosts": [
+            "earthquake.usgs.gov",
+            "api.wheretheiss.at",
+            "mempool.space",
+            "api.github.com"
+          ]
+        }
+      },
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "a035b147f7a6f839efee5462737e89995e0df99dbebe5f500acf8f76a0c04ab5",
+          "size": 19982
+        },
+        {
+          "path": "icon.png",
+          "sha256": "9de83cb7f96c684da338f87ebf9bc4bfcbdb1aa6e329fe26c7bbb7136b7f9fda",
+          "size": 31874
+        },
+        {
+          "path": "index.html",
+          "sha256": "f7970a13ad362bf48b93377454db78fc591c50a6dc884bae755f07c6f38f9454",
+          "size": 10269
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "de702938624eb4359ee9938eda7b65bd2e4dcf6f2abe3a7855e92fd0c9edf41f",
+          "size": 557
+        },
+        {
+          "path": "style.css",
+          "sha256": "e8ae5c517e8a922abd0762022b7968eefb90aa0900711b7206d9c73b975c1daf",
+          "size": 2388
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "zip-manager",
       "id": "com.zipmanager.miniapp",
       "name": "Zip & RAR Manager",
