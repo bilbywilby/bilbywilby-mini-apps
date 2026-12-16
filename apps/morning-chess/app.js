@@ -1,6 +1,8 @@
-// Lichess Pocket — daily puzzle solver (legal-move engine), player lookup,
-// leaderboards, and coordinate training. Data: public lichess.org API
-// (no account). Unofficial companion; not affiliated with Lichess.
+// Morning Chess — offline chess puzzles from a seeded generator.
+// No network, no accounts: a 2000-puzzle pool is dealt deterministically
+// (today's puzzle derives from the date; Random deals any pool index).
+// Puzzle positions come from weighted-random games searched for a forcing
+// tactic (winning capture/check line verified by shallow minimax).
 
 const AG = globalThis.AntiGem || null;
 const memStore = {};
@@ -12,7 +14,28 @@ const storage = AG && AG.storage ? AG.storage : {
 };
 
 export const COLS = 8;
+export const POOL_SIZE = 2000;
+export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 export const GLYPHS = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+const VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
+
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+export function poolIndexForDate(dateStr) {
+  let h = 2166136261;
+  for (const ch of String(dateStr)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return (h >>> 0) % POOL_SIZE;
+}
+export function seedForIndex(index) {
+  return (Math.imul(index + 1, 7919) + 1013904223) >>> 0;
+}
 
 // --------------------------------------------------------------------- FEN
 export function squareToXY(sq) {
@@ -20,9 +43,7 @@ export function squareToXY(sq) {
   if (!/^[a-h][1-8]$/.test(s)) return null;
   return { x: s.charCodeAt(0) - 97, y: 8 - Number(s[1]) };
 }
-export function xyToSquare(x, y) {
-  return String.fromCharCode(97 + x) + (8 - y);
-}
+export function xyToSquare(x, y) { return String.fromCharCode(97 + x) + (8 - y); }
 export function parseFen(fen) {
   const parts = String(fen || '').trim().split(/\s+/);
   const rows = (parts[0] || '').split('/');
@@ -37,10 +58,25 @@ export function parseFen(fen) {
     if (out.length !== 8) throw new Error('Invalid FEN rank width: ' + row);
     return out;
   });
-  const turn = parts[1] === 'b' ? 'b' : 'w';
-  const castling = !parts[2] || parts[2] === '-' ? '' : parts[2];
-  const ep = parts[3] && parts[3] !== '-' ? squareToXY(parts[3]) : null;
-  return { board, turn, castling, ep };
+  return {
+    board,
+    turn: parts[1] === 'b' ? 'b' : 'w',
+    castling: !parts[2] || parts[2] === '-' ? '' : parts[2],
+    ep: parts[3] && parts[3] !== '-' ? squareToXY(parts[3]) : null,
+  };
+}
+export function toFen(state) {
+  const rows = state.board.map(function (row) {
+    let s = '', empty = 0;
+    for (const p of row) {
+      if (!p) empty++;
+      else { if (empty) { s += empty; empty = 0; } s += p; }
+    }
+    if (empty) s += empty;
+    return s;
+  });
+  return rows.join('/') + ' ' + state.turn + ' ' + (state.castling || '-') + ' ' +
+    (state.ep ? xyToSquare(state.ep.x, state.ep.y) : '-') + ' 0 1';
 }
 export function cloneState(st) {
   return {
@@ -56,27 +92,23 @@ export function kingPos(board, white) {
   return null;
 }
 export function isSquareAttacked(board, x, y, byWhite) {
-  // pawns
   const pawnY = byWhite ? y + 1 : y - 1;
   const pawn = byWhite ? 'P' : 'p';
   for (const dx of [-1, 1]) {
     const px = x + dx;
     if (px >= 0 && px < 8 && pawnY >= 0 && pawnY < 8 && board[pawnY][px] === pawn) return true;
   }
-  // knights
   const knight = byWhite ? 'N' : 'n';
   for (const [dx, dy] of [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]]) {
     const nx = x + dx, ny = y + dy;
     if (nx >= 0 && nx < 8 && ny >= 0 && ny < 8 && board[ny][nx] === knight) return true;
   }
-  // king
   const king = byWhite ? 'K' : 'k';
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
     if (!dx && !dy) continue;
     const nx = x + dx, ny = y + dy;
     if (nx >= 0 && nx < 8 && ny >= 0 && ny < 8 && board[ny][nx] === king) return true;
   }
-  // sliders
   const rookLike = byWhite ? 'RQ' : 'rq';
   const bishopLike = byWhite ? 'BQ' : 'bq';
   const dirs = [
@@ -138,28 +170,11 @@ function pseudoMoves(state, white) {
         const tx = x + dx, ty = y + dy;
         if (inB(tx, ty) && !own(board[ty][tx])) push(x, y, tx, ty);
       }
-      // castling
       const row = white ? 7 : 0;
       if (x === 4 && y === row) {
-        const enemy = !white;
-        const safe = function (sx) { return !isSquareAttacked(board, sx, row, enemy); };
-        const tryCastle = function (side) {
-          const rights = side === 'K' || side === 'Q' ? (white ? 'KQ' : 'kq') : side;
-          const has = side === 'K' ? state.castling.includes(white ? 'K' : 'k')
-            : side === 'Q' ? state.castling.includes(white ? 'Q' : 'q')
-            : false;
-          if (!has) return;
-          if (side === (white ? 'K' : 'K') || side === 'K') { /* handled below */ }
-          return;
-        };
-        void tryCastle;
-        // kingside
-        const kRight = white ? 'K' : 'k';
-        const qRight = white ? 'Q' : 'q';
-        if (state.castling.includes(kRight) && !board[row][5] && !board[row][6] && (board[row][7] === (white ? 'R' : 'r')) &&
-            safe(4) && safe(5) && safe(6)) push(x, y, 6, row, { castle: 'K' });
-        if (state.castling.includes(qRight) && !board[row][3] && !board[row][2] && !board[row][1] && (board[row][0] === (white ? 'R' : 'r')) &&
-            safe(4) && safe(3) && safe(2)) push(x, y, 2, row, { castle: 'Q' });
+        const safe = function (sx) { return !isSquareAttacked(board, sx, row, !white); };
+        if (state.castling.includes(white ? 'K' : 'k') && !board[row][5] && !board[row][6] && board[row][7] === (white ? 'R' : 'r') && safe(4) && safe(5) && safe(6)) push(x, y, 6, row, { castle: 'K' });
+        if (state.castling.includes(white ? 'Q' : 'q') && !board[row][3] && !board[row][2] && !board[row][1] && board[row][0] === (white ? 'R' : 'r') && safe(4) && safe(3) && safe(2)) push(x, y, 2, row, { castle: 'Q' });
       }
     } else {
       const dirs = [];
@@ -197,10 +212,8 @@ export function applyMove(stateIn, move) {
   if (piece === 'K') { dropRight('K'); dropRight('Q'); }
   if (piece === 'k') { dropRight('k'); dropRight('q'); }
   const rookHomes = { '7,7': 'K', '0,7': 'Q', '7,0': 'k', '0,0': 'q' };
-  const fromKey = move.from.x + ',' + move.from.y;
-  const toKey = move.to.x + ',' + move.to.y;
-  if (rookHomes[fromKey]) dropRight(rookHomes[fromKey]);
-  if (rookHomes[toKey]) dropRight(rookHomes[toKey]);
+  if (rookHomes[move.from.x + ',' + move.from.y]) dropRight(rookHomes[move.from.x + ',' + move.from.y]);
+  if (rookHomes[move.to.x + ',' + move.to.y]) dropRight(rookHomes[move.to.x + ',' + move.to.y]);
   st.castling = cast;
   st.ep = move.double ? { x: move.from.x, y: (move.from.y + move.to.y) / 2 } : null;
   st.turn = st.turn === 'w' ? 'b' : 'w';
@@ -211,13 +224,10 @@ export function legalMoves(state) {
   return pseudoMoves(state, white).filter(function (m) {
     const next = applyMove(state, m);
     const kp = kingPos(next.board, white);
-    if (!kp) return false;
-    return !isSquareAttacked(next.board, kp.x, kp.y, !white);
+    return kp && !isSquareAttacked(next.board, kp.x, kp.y, !white);
   });
 }
-export function moveToUci(m) {
-  return xyToSquare(m.from.x, m.from.y) + xyToSquare(m.to.x, m.to.y) + (m.promo || '');
-}
+export function moveToUci(m) { return xyToSquare(m.from.x, m.from.y) + xyToSquare(m.to.x, m.to.y) + (m.promo || ''); }
 export function parseUci(uci) {
   const s = String(uci || '').trim().toLowerCase();
   const from = squareToXY(s.slice(0, 2));
@@ -242,75 +252,160 @@ export function applyUciSequence(stateIn, ucis) {
   }
   return { state: st, applied: ucis.length, failedUci: null };
 }
-
-// ------------------------------------------------------------------ lichess
-export function normalizePuzzle(j) {
-  const game = (j && j.game) || {};
-  const puzzle = (j && j.puzzle) || {};
-  return {
-    id: puzzle.id || game.id || '',
-    rating: puzzle.rating ?? null,
-    plays: puzzle.plays ?? 0,
-    themes: Array.isArray(puzzle.themes) ? puzzle.themes : [],
-    initialPly: puzzle.initialPly ?? null,
-    fen: puzzle.fen || game.fen || '',
-    perf: typeof game.perf === 'string' ? game.perf : ((game.perf && (game.perf.key || game.perf.name)) || ''),
-    setupMoves: String(game.moves || '').trim() ? String(game.moves).trim().split(/\s+/) : [],
-    solution: Array.isArray(puzzle.solution) ? puzzle.solution : [],
-  };
+export function inCheck(state, white) {
+  const kp = kingPos(state.board, white);
+  return kp ? isSquareAttacked(state.board, kp.x, kp.y, !white) : false;
 }
-// Daily-puzzle semantics (auto-detected): either solution[0] is the user's
-// first move after all setup moves, or it is the opponent move that creates
-// the puzzle position (user starts at solution[1]).
-export function resolvePuzzleStart(puz) {
-  const start = parseFen(puz.fen);
-  const seqA = applyUciSequence(start, puz.setupMoves);
-  if (seqA.failedUci === null && puz.solution.length && findMoveByUci(seqA.state, puz.solution[0])) {
-    return { state: seqA.state, index: 0, mode: 'after-setup' };
+
+// ------------------------------------------------------------- puzzle search
+export function evaluateWhite(state) {
+  let score = 0;
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const p = state.board[y][x];
+    if (!p) continue;
+    const v = VALUES[p.toLowerCase()] || 0;
+    score += p === p.toUpperCase() ? v : -v;
   }
-  if (puz.setupMoves.length >= 1 && puz.solution.length >= 2) {
-    const seqB = applyUciSequence(start, puz.setupMoves.slice(0, -1));
-    if (seqB.failedUci === null && findMoveByUci(seqB.state, puz.solution[0])) {
-      const after = applyMove(seqB.state, findMoveByUci(seqB.state, puz.solution[0]));
-      return { state: after, index: 1, mode: 'opponent-first' };
+  return score;
+}
+function captureValue(state, m) {
+  if (m.epCapture) return VALUES.p;
+  const t = state.board[m.to.y][m.to.x];
+  return t ? VALUES[t.toLowerCase()] : 0;
+}
+function orderedMoves(state, moves, limit) {
+  const scored = moves.map(function (m) {
+    let s = captureValue(state, m) * 10;
+    if (m.promo) s += 800;
+    if (m.castle) s += 100;
+    try {
+      const next = applyMove(state, m);
+      if (inCheck(next, next.turn === 'w')) s += 60;
+    } catch (e) { /* ignore */ }
+    return { m, s };
+  });
+  scored.sort(function (a, b) { return b.s - a.s; });
+  return scored.slice(0, limit).map(function (x) { return x.m; });
+}
+function searchBest(state, depth, alpha, beta) {
+  const moves = legalMoves(state);
+  const whiteTurn = state.turn === 'w';
+  if (!moves.length) {
+    const mated = inCheck(state, whiteTurn);
+    return { score: mated ? (whiteTurn ? -100000 : 100000) : 0, line: [], mate: mated };
+  }
+  if (depth === 0) return { score: evaluateWhite(state), line: [], mate: false };
+  const ordered = orderedMoves(state, moves, 12);
+  let best = null;
+  if (whiteTurn) {
+    let bestScore = -Infinity;
+    for (const m of ordered) {
+      const sub = searchBest(applyMove(state, m), depth - 1, alpha, beta);
+      if (sub.score > bestScore) { bestScore = sub.score; best = { score: sub.score, line: [m, ...sub.line], mate: sub.mate }; }
+      alpha = Math.max(alpha, bestScore);
+      if (beta <= alpha) break;
+    }
+  } else {
+    let bestScore = Infinity;
+    for (const m of ordered) {
+      const sub = searchBest(applyMove(state, m), depth - 1, alpha, beta);
+      if (sub.score < bestScore) { bestScore = sub.score; best = { score: sub.score, line: [m, ...sub.line], mate: sub.mate }; }
+      beta = Math.min(beta, bestScore);
+      if (beta <= alpha) break;
     }
   }
-  return { state: seqA.state, index: 0, mode: 'fallback' };
+  return best;
 }
-export function normalizePlayer(j) {
-  if (!j || !j.username) return null;
-  const perfs = {};
-  for (const k of ['bullet', 'blitz', 'rapid', 'classical', 'correspondence', 'chess960', 'threeCheck', 'antichess', 'atomic', 'horde', 'racingKings', 'kingOfTheHill', 'crazyhouse']) {
-    const p = j.perfs && j.perfs[k];
-    if (p) perfs[k] = { rating: p.rating ?? null, games: p.nb ?? 0, rd: p.rd ?? null };
+export function findTactic(pos) {
+  const base = evaluateWhite(pos);
+  const white = pos.turn === 'w';
+  const candidates = orderedMoves(pos, legalMoves(pos), 8);
+  for (const first of candidates) {
+    const s1 = applyMove(pos, first);
+    const reply = searchBest(s1, 2, -Infinity, Infinity);
+    const fullLine = [first, ...reply.line];
+    const gain = white ? reply.score - base : base - reply.score;
+    const endsMate = reply.mate || legalMoves(s1).length === 0;
+    if (gain >= 180 || endsMate) {
+      return { line: fullLine, gain, mate: endsMate, firstCapture: captureValue(pos, first), firstValue: VALUES[(pos.board[first.from.y][first.from.x] || 'p').toLowerCase()] || 0 };
+    }
   }
-  return {
-    id: j.id || j.username.toLowerCase(), username: j.username, title: j.title || null,
-    online: !!j.online, createdAt: j.createdAt || null, seenAt: j.seenAt || null,
-    countAll: (j.count && j.count.all) || 0, perfs,
-    profileUrl: 'https://lichess.org/@/' + encodeURIComponent(j.username),
-  };
+  return null;
 }
-export function normalizeLeaderboard(j, perf) {
-  const users = (j && j.users) || [];
-  return users.slice(0, 10).map(function (u, i) {
-    const p = (u.perfs && u.perfs[perf]) || {};
-    return { rank: i + 1, username: u.username, title: u.title || null, rating: p.rating ?? null, games: p.nb ?? 0, online: !!u.online };
+function weightedRandomMove(state, rng) {
+  const moves = legalMoves(state);
+  if (!moves.length) return null;
+  const weights = moves.map(function (m) {
+    let w = 2;
+    w += captureValue(state, m) / 50;
+    if (m.promo) w += 6;
+    if (m.castle) w += 3;
+    const piece = state.board[m.from.y][m.from.x];
+    if (piece && piece.toLowerCase() === 'p') w += 1;
+    return w;
   });
+  const total = weights.reduce(function (a, b) { return a + b; }, 0);
+  let pick = rng() * total;
+  for (let i = 0; i < moves.length; i++) {
+    pick -= weights[i];
+    if (pick <= 0) return moves[i];
+  }
+  return moves[moves.length - 1];
 }
-export function extractRatingPoints(data, perf) {
-  const entry = data && data[perf];
-  if (!entry) return [];
-  let pts = [];
-  if (Array.isArray(entry)) pts = (entry[0] && entry[0].points) || entry;
-  else pts = entry.points || [];
-  const out = [];
-  pts.forEach(function (p, i) {
-    if (Array.isArray(p)) { const t = Number(p[0]), v = Number(p[1]); if (Number.isFinite(v)) out.push({ t: Number.isFinite(t) ? t : i, v }); }
-    else if (typeof p === 'number') out.push({ t: i, v: p });
-    else if (p && typeof p.rating === 'number') out.push({ t: i, v: p.rating });
-  });
-  return out;
+export function generatePuzzle(poolIndex) {
+  const idx = ((Math.floor(Number(poolIndex) || 0) % POOL_SIZE) + POOL_SIZE) % POOL_SIZE;
+  const rng = mulberry32(seedForIndex(idx));
+  let fallbackState = null;
+  let fallbackLine = null;
+  for (let attempt = 0; attempt < 80; attempt++) {
+    let st = parseFen(START_FEN);
+    const plies = 6 + Math.floor(rng() * 26);
+    let ok = true;
+    for (let i = 0; i < plies; i++) {
+      const m = weightedRandomMove(st, rng);
+      if (!m) { ok = false; break; }
+      st = applyMove(st, m);
+    }
+    if (!ok || !legalMoves(st).length) continue;
+    fallbackState = st;
+    const tac = findTactic(st);
+    if (tac) {
+      const solution = tac.line.map(moveToUci);
+      const themes = ['tactic'];
+      if (tac.mate) themes.push('mate');
+      if (tac.firstCapture > 0) themes.push('capture');
+      if (tac.firstValue > tac.firstCapture && tac.gain >= 180) themes.push('sacrifice');
+      return {
+        index: idx, id: 'M2000-' + idx, fen: toFen(st), solution,
+        rating: Math.min(2400, 1100 + Math.max(0, Math.round(tac.gain))),
+        themes, generatedBy: 'search', gain: tac.gain,
+      };
+    }
+    // remember a fallback line from this position (random legal continuation)
+    if (!fallbackLine || solutionLen(fallbackLine) < 1) {
+      let fs = st;
+      const line = [];
+      for (let i = 0; i < 3; i++) {
+        const m = weightedRandomMove(fs, rng);
+        if (!m) break;
+        line.push(moveToUci(m));
+        fs = applyMove(fs, m);
+      }
+      if (line.length) fallbackLine = { state: st, line };
+    }
+  }
+  function solutionLen(x) { return x && x.line ? x.line.length : 0; }
+  if (fallbackLine) {
+    return {
+      index: idx, id: 'M2000-' + idx, fen: toFen(fallbackLine.state), solution: fallbackLine.line,
+      rating: 900, themes: ['random-line'], generatedBy: 'fallback', gain: 0,
+    };
+  }
+  if (fallbackState) {
+    const m = legalMoves(fallbackState)[0];
+    return { index: idx, id: 'M2000-' + idx, fen: toFen(fallbackState), solution: m ? [moveToUci(m)] : [], rating: 900, themes: ['random-line'], generatedBy: 'fallback', gain: 0 };
+  }
+  throw new Error('Could not generate puzzle for index ' + idx);
 }
 export function randomSquare(rng) {
   const r = typeof rng === 'function' ? rng : Math.random;
@@ -322,29 +417,22 @@ export function randomSquare(rng) {
 // ---------------------------------------------------------------- DOM wiring
 function el(id) { return document.getElementById(id); }
 function toast(msg) { if (AG && AG.ui && AG.ui.toast) AG.ui.toast(msg); else console.log('toast:', msg); }
-async function copyText(text, what) {
-  try {
-    if (AG && AG.device && AG.device.copy) await AG.device.copy(text);
-    else if (navigator.clipboard) await navigator.clipboard.writeText(text);
-    else throw new Error('no clipboard');
-    toast(what || 'Copied');
-  } catch (e) { toast('Copy failed — long-press to select and copy manually'); }
-}
-function fmtDate(ts) { return ts ? new Date(ts).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) : '—'; }
-function fmtTime(ts) { return ts ? new Date(ts).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—'; }
 function elem(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (text !== undefined) e.textContent = text;
   return e;
 }
+function todayStrLocal() {
+  const d = new Date();
+  const p = function (n) { return String(n).padStart(2, '0'); };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
 
 function init() {
   let currentTab = 'puzzle';
-  // puzzle state
   let puzzle = null;
   let startState = null;
-  let startIndex = 0;
   let pos = null;
   let solIndex = 0;
   let orientation = 'w';
@@ -357,29 +445,9 @@ function init() {
   let solved = false;
   let playingSolution = false;
   let pendingPromo = null;
-  // players
-  let currentPlayer = null;
-  let ratingHistory = null;
-  let chartPerf = 'blitz';
-  let lbPerf = 'blitz';
-  let favPlayers = storage.get('lichess.favPlayers', {}) || {};
-  // trainer
   let trainer = { active: false, endsAt: 0, timer: null, score: 0, streak: 0, correct: 0, attempts: 0, target: null, flipped: false };
-  let trainerBest = storage.get('lichess.trainerBest', null);
+  let trainerBest = storage.get('morningchess.trainerBest', null);
 
-  function saveFavs() { storage.set('lichess.favPlayers', favPlayers); }
-  async function ensureNetwork() {
-    if (!AG || !AG.permissions) return true;
-    try {
-      if (AG.permissions.query('network') === 'granted') return true;
-      return (await AG.permissions.request('network')) === 'granted';
-    } catch (e) { return false; }
-  }
-  async function fetchJson(url) {
-    const res = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'omit' });
-    if (!res.ok) throw new Error('HTTP ' + res.status + ' from lichess.org');
-    return await res.json();
-  }
   function puzzleMsg(text, ok) {
     const m = el('puzzleMsg');
     m.textContent = text;
@@ -391,7 +459,6 @@ function init() {
     f.className = 'ag-body-s feedback-line' + (cls ? ' ' + cls : '');
   }
 
-  // ---- board rendering (shared by puzzle + trainer) ----
   function renderBoardInto(container, state, opts) {
     opts = opts || {};
     container.innerHTML = '';
@@ -406,8 +473,7 @@ function init() {
         const piece = state && state.board ? state.board[y][x] : null;
         if (piece) {
           const glyph = GLYPHS[piece.toLowerCase()] || '';
-          const span = elem('span', piece === piece.toUpperCase() ? 'pc-w' : 'pc-b', glyph);
-          cell.appendChild(span);
+          cell.appendChild(elem('span', piece === piece.toUpperCase() ? 'pc-w' : 'pc-b', glyph));
         }
         if (dc === 0) cell.appendChild(elem('span', 'coord-r', String(8 - y)));
         if (dr === 7) cell.appendChild(elem('span', 'coord-f', String.fromCharCode(97 + x)));
@@ -426,36 +492,26 @@ function init() {
     }
   }
 
-  // ---- puzzle flow ----
-  function clonePos() { return pos ? cloneState(pos) : null; }
   function renderPuzzleMeta() {
-    if (!puzzle) { el('puzzleMeta').textContent = 'Not loaded yet.'; return; }
+    if (!puzzle) { el('puzzleMeta').textContent = 'No puzzle loaded.'; return; }
     const themes = (puzzle.themes || []).join(', ') || '—';
-    el('puzzleMeta').textContent = 'Puzzle #' + puzzle.id + (puzzle.rating ? ' · rating ' + puzzle.rating : '') +
-      (puzzle.perf ? ' · ' + puzzle.perf : '') + ' · themes: ' + themes + ' · plays ' + Number(puzzle.plays || 0).toLocaleString();
+    el('puzzleMeta').textContent = 'Puzzle #' + (puzzle.index + 1) + ' of ' + POOL_SIZE + ' · ' + puzzle.id +
+      ' · ~' + puzzle.rating + ' · themes: ' + themes + ' · ' + puzzle.generatedBy;
     const wrap = el('solutionChips');
     wrap.innerHTML = '';
     puzzle.solution.forEach(function (uci, i) {
-      const chip = elem('span', 'sol-chip' + (i < solIndex ? ' done' : i === solIndex ? ' current' : ''), uci);
-      wrap.appendChild(chip);
+      wrap.appendChild(elem('span', 'sol-chip' + (i < solIndex ? ' done' : i === solIndex ? ' current' : ''), uci));
     });
   }
   function renderPuzzle() {
-    renderBoardInto(el('puzzleBoard'), pos, {
-      orientation,
-      selected,
-      targets: legalTargets,
-      lastMove,
-      wrong: wrongSquare,
-      hint: hintSquare,
-    });
+    renderBoardInto(el('puzzleBoard'), pos, { orientation, selected, targets: legalTargets, lastMove, wrong: wrongSquare, hint: hintSquare });
     renderPuzzleMeta();
   }
   function markSolved() {
     solved = true;
     feedback('Solved! 🎉' + (mistakes ? ' (' + mistakes + ' mistake' + (mistakes === 1 ? '' : 's') + ')' : ' — clean solve!'), 'good');
     el('solvedLine').textContent = puzzle ? 'Puzzle ' + puzzle.id + ' solved · ' + new Date().toLocaleString() : '';
-    try { storage.set('lichess.solved.' + (puzzle ? puzzle.id : 'daily'), { at: Date.now(), mistakes }); } catch (e) { /* best effort */ }
+    try { storage.set('morningchess.solved.' + (puzzle ? puzzle.id : 'daily'), { at: Date.now(), mistakes }); } catch (e) { /* best effort */ }
     if (AG && AG.device && AG.device.haptic) AG.device.haptic('success');
   }
   function afterUserMove() {
@@ -464,7 +520,6 @@ function init() {
     wrongSquare = null;
     renderPuzzle();
     if (solIndex >= puzzle.solution.length) { markSolved(); return; }
-    // opponent replies after a short beat
     setTimeout(function () {
       if (solIndex >= puzzle.solution.length) return;
       const oppUci = puzzle.solution[solIndex];
@@ -482,8 +537,7 @@ function init() {
     if (!puzzle || solved) return;
     const expected = puzzle.solution[solIndex];
     if (!expected) return;
-    const got = moveToUci(move);
-    if (got !== String(expected).toLowerCase()) {
+    if (moveToUci(move) !== String(expected).toLowerCase()) {
       mistakes++;
       wrongSquare = { x: move.to.x, y: move.to.y };
       feedback('✗ Not the solution — try again.', 'bad');
@@ -501,7 +555,7 @@ function init() {
     if (!puzzle || !pos || solved || playingSolution) return;
     const target = squareToXY(sq);
     if (!target) return;
-    if (pendingPromo) return; // choose promotion first
+    if (pendingPromo) return;
     if (selected) {
       const candidates = legalTargets.filter(function (m) { return m.to.x === target.x && m.to.y === target.y; });
       if (candidates.length > 1) {
@@ -547,7 +601,7 @@ function init() {
   el('resetPuzzleBtn').addEventListener('click', function () {
     if (!startState) return;
     pos = cloneState(startState);
-    solIndex = startIndex;
+    solIndex = 0;
     selected = null; legalTargets = []; lastMove = null; wrongSquare = null; hintSquare = null;
     mistakes = 0; solved = false; pendingPromo = null;
     el('promoRow').hidden = true;
@@ -578,229 +632,27 @@ function init() {
     renderPuzzle();
   });
 
-  async function fetchDailyPuzzle() {
-    puzzleMsg('Fetching today’s puzzle…', false);
-    if (!(await ensureNetwork())) { puzzleMsg('Network permission needed for lichess.org.', false); return; }
-    try {
-      const j = await fetchJson('https://lichess.org/api/puzzle/daily');
-      const puz = normalizePuzzle(j);
-      if (!puz.fen || !puz.solution.length) throw new Error('Unexpected puzzle response');
-      puzzle = puz;
-      const resolved = resolvePuzzleStart(puz);
-      startState = resolved.state;
-      startIndex = resolved.index;
-      pos = cloneState(resolved.state);
-      solIndex = resolved.index;
-      orientation = pos.turn;
-      selected = null; legalTargets = []; lastMove = null; wrongSquare = null; hintSquare = null;
-      mistakes = 0; solved = false; pendingPromo = null;
-      el('promoRow').hidden = true;
-      storage.set('lichess.lastPuzzle', puz);
-      feedback('Find the best move — you play ' + (pos.turn === 'w' ? 'White' : 'Black') + '.', '');
-      el('solvedLine').textContent = resolved.mode === 'opponent-first' ? 'Setup: opponent’s last move applied automatically.' : '';
-      renderPuzzle();
-      puzzleMsg('Loaded puzzle #' + puz.id + '.', true);
-    } catch (e) {
-      puzzleMsg('Puzzle fetch failed: ' + (e && e.message ? e.message : e), false);
-    }
+  function loadPuzzleByIndex(index) {
+    const puz = generatePuzzle(index);
+    puzzle = puz;
+    startState = parseFen(puz.fen);
+    pos = cloneState(startState);
+    solIndex = 0;
+    orientation = pos.turn;
+    selected = null; legalTargets = []; lastMove = null; wrongSquare = null; hintSquare = null;
+    mistakes = 0; solved = false; pendingPromo = null; playingSolution = false;
+    el('promoRow').hidden = true;
+    el('solvedLine').textContent = '';
+    feedback('Find the best move — you play ' + (pos.turn === 'w' ? 'White' : 'Black') + '.', '');
+    renderPuzzle();
+    puzzleMsg('Loaded ' + puz.id + ' (#' + (puz.index + 1) + ' of ' + POOL_SIZE + ').', true);
+    return puz;
   }
-  el('fetchPuzzleBtn').addEventListener('click', fetchDailyPuzzle);
-
-  // ---- players ----
-  function playerMsg(text, ok) {
-    const m = el('playerMsg');
-    m.textContent = text;
-    m.classList.toggle('ok', !!ok);
-  }
-  function renderPlayerCard(p) {
-    const wrap = el('playerCard');
-    wrap.innerHTML = '';
-    if (!p) return;
-    const card = elem('div', 'ag-card ag-card-outlined player-card');
-    const head = elem('div', 'lb-head');
-    const name = elem('span', 'lb-name', (p.title ? '[' + p.title + '] ' : '') + p.username + (p.online ? ' ●' : ''));
-    const favBtn = elem('button', 'ag-btn ag-btn-tonal', favPlayers[p.username.toLowerCase()] ? '★ Saved' : '☆ Save');
-    favBtn.type = 'button';
-    favBtn.addEventListener('click', function () {
-      const key = p.username.toLowerCase();
-      if (favPlayers[key]) delete favPlayers[key]; else favPlayers[key] = p.username;
-      saveFavs(); renderPlayerCard(p); renderFavs();
-    });
-    head.append(name, favBtn);
-    const meta = elem('p', 'ag-caption ag-muted lb-meta',
-      'member since ' + (p.createdAt ? fmtDate(p.createdAt) : '—') + ' · last seen ' + (p.seenAt ? fmtTime(p.seenAt) : '—') + ' · ' + p.countAll.toLocaleString() + ' games');
-    const grid = elem('div', 'ag-row stats-grid');
-    for (const perf of ['bullet', 'blitz', 'rapid', 'classical']) {
-      const pf = p.perfs[perf];
-      const stat = elem('div', 'stat');
-      stat.append(
-        elem('div', 'ag-caption ag-muted', perf),
-        elem('div', 'ag-title stat-val', pf && pf.rating !== null ? String(pf.rating) : '—'),
-        elem('div', 'ag-caption ag-muted', pf ? pf.games.toLocaleString() + ' games' : ''),
-      );
-      grid.appendChild(stat);
-    }
-    const link = elem('a', 'ag-btn ag-btn-tonal ag-btn-block', 'Open on Lichess ↗');
-    link.href = p.profileUrl; link.target = '_blank'; link.rel = 'noopener';
-    card.append(head, meta, grid, link);
-    wrap.appendChild(card);
-  }
-  function drawRatingChart() {
-    const cv = el('ratingChart');
-    if (!cv) return;
-    const dpr = Math.min(3, window.devicePixelRatio || 1);
-    const wCss = cv.clientWidth || 320, hCss = cv.clientHeight || 160;
-    cv.width = Math.round(wCss * dpr); cv.height = Math.round(hCss * dpr);
-    const ctx = cv.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const cs = getComputedStyle(document.documentElement);
-    const grid = cs.getPropertyValue('--ag-outline-variant').trim() || '#888';
-    const ink = cs.getPropertyValue('--ag-on-surface-variant').trim() || '#888';
-    const primary = cs.getPropertyValue('--ag-primary').trim() || '#12924A';
-    ctx.clearRect(0, 0, wCss, hCss);
-    ctx.strokeStyle = grid; ctx.fillStyle = ink; ctx.font = '10px system-ui, sans-serif'; ctx.lineWidth = 1;
-    for (let i = 0; i <= 3; i++) {
-      const y = 10 + (hCss - 26) * i / 3;
-      ctx.beginPath(); ctx.moveTo(34, y); ctx.lineTo(wCss - 8, y); ctx.stroke();
-    }
-    const pts = ratingHistory ? extractRatingPoints(ratingHistory, chartPerf) : [];
-    if (pts.length < 2) {
-      ctx.fillText(pts.length ? 'Only one rating point so far.' : 'Look up a player to draw their rating graph.', 38, hCss / 2);
-      return;
-    }
-    const vals = pts.map(function (p) { return p.v; });
-    let lo = Math.min(...vals), hi = Math.max(...vals);
-    if (hi === lo) { hi += 1; lo -= 1; }
-    const padV = (hi - lo) * 0.08;
-    lo -= padV; hi += padV;
-    const xFor = function (i) { return 36 + (i / (pts.length - 1)) * (wCss - 46); };
-    const yFor = function (v) { return 10 + (1 - (v - lo) / (hi - lo)) * (hCss - 26); };
-    ctx.fillText(String(Math.round(hi)), 2, 14);
-    ctx.fillText(String(Math.round(lo)), 2, hCss - 12);
-    ctx.strokeStyle = primary; ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    pts.forEach(function (p, i) { const x = xFor(i), y = yFor(p.v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
-    ctx.stroke();
-    const last = pts[pts.length - 1];
-    ctx.fillStyle = primary;
-    ctx.beginPath(); ctx.arc(xFor(pts.length - 1), yFor(last.v), 3.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = ink;
-    ctx.fillText('now ' + last.v, Math.min(wCss - 52, xFor(pts.length - 1) - 40), Math.max(12, yFor(last.v) - 6));
-  }
-  async function lookupPlayer(username) {
-    const u = String(username || '').trim();
-    if (!/^[A-Za-z0-9_-]{1,30}$/.test(u)) { playerMsg('Enter a valid Lichess username.', false); return; }
-    if (!(await ensureNetwork())) { playerMsg('Network permission needed for lichess.org.', false); return; }
-    playerMsg('Looking up ' + u + '…', false);
-    try {
-      const enc = encodeURIComponent(u);
-      const pj = await fetchJson('https://lichess.org/api/user/' + enc);
-      const p = normalizePlayer(pj);
-      if (!p) throw new Error('Unexpected profile response');
-      currentPlayer = p;
-      renderPlayerCard(p);
-      playerMsg('', true);
-      try {
-        ratingHistory = await fetchJson('https://lichess.org/api/user/' + enc + '/rating-history');
-      } catch (e) { ratingHistory = null; }
-      drawRatingChart();
-    } catch (e) {
-      const is404 = String(e.message || '').includes('404');
-      playerMsg(is404 ? 'No such Lichess user: ' + u : 'Lookup failed: ' + (e && e.message ? e.message : e), false);
-    }
-  }
-  el('playerSearchBtn').addEventListener('click', function () { lookupPlayer(el('playerInput').value); });
-  el('playerInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') lookupPlayer(el('playerInput').value); });
-  document.querySelectorAll('#perfChips .ag-chip').forEach(function (b) {
-    b.addEventListener('click', function () {
-      chartPerf = b.dataset.perf;
-      document.querySelectorAll('#perfChips .ag-chip').forEach(function (x) {
-        const on = x.dataset.perf === chartPerf;
-        x.classList.toggle('is-selected', on);
-        x.setAttribute('aria-pressed', String(on));
-      });
-      drawRatingChart();
-    });
+  el('todayBtn').addEventListener('click', function () {
+    loadPuzzleByIndex(poolIndexForDate(todayStrLocal()));
   });
-
-  // leaderboards + favorites
-  function saveFavs() { storage.set('lichess.favPlayers', favPlayers); }
-  function renderFavs() {
-    const wrap = el('favList');
-    wrap.innerHTML = '';
-    const names = Object.values(favPlayers);
-    el('favEmpty').hidden = names.length > 0;
-    for (const name of names) {
-      const card = elem('div', 'ag-card ag-card-outlined fav-card');
-      const head = elem('div', 'lb-head');
-      const t = elem('span', 'lb-name', '★ ' + name);
-      head.appendChild(t);
-      const actions = elem('div', 'fav-actions');
-      const look = elem('button', 'ag-btn ag-btn-tonal', 'Look up');
-      look.type = 'button';
-      look.addEventListener('click', function () { el('playerInput').value = name; lookupPlayer(name); });
-      const del = elem('button', 'ag-btn ag-btn-danger', 'Remove');
-      del.type = 'button';
-      del.addEventListener('click', function () {
-        delete favPlayers[String(name).toLowerCase()];
-        saveFavs(); renderFavs();
-        if (currentPlayer && currentPlayer.username.toLowerCase() === String(name).toLowerCase()) renderPlayerCard(currentPlayer);
-      });
-      actions.append(look, del);
-      card.append(head, actions);
-      wrap.appendChild(card);
-    }
-  }
-  async function fetchLeaderboard() {
-    const m = el('lbMsg');
-    if (!(await ensureNetwork())) { m.textContent = 'Network permission needed for lichess.org.'; m.classList.remove('ok'); return; }
-    m.textContent = 'Fetching ' + lbPerf + ' top 10…';
-    m.classList.remove('ok');
-    try {
-      const j = await fetchJson('https://lichess.org/api/player/top/200/' + encodeURIComponent(lbPerf));
-      const rows = normalizeLeaderboard(j, lbPerf);
-      const wrap = el('lbList');
-      wrap.innerHTML = '';
-      for (const r of rows) {
-        const card = elem('div', 'ag-card ag-card-outlined lb-card');
-        const head = elem('div', 'lb-head');
-        head.append(
-          elem('span', 'lb-rank', '#' + r.rank),
-          elem('span', 'lb-name', (r.title ? '[' + r.title + '] ' : '') + r.username + (r.online ? ' ●' : '')),
-        );
-        const meta = elem('p', 'ag-caption ag-muted lb-meta', r.rating !== null ? 'rating ' + r.rating : 'unrated' + ' · ' + r.games.toLocaleString() + ' games');
-        const actions = elem('div', 'lb-actions');
-        const view = elem('button', 'ag-btn ag-btn-tonal', 'View');
-        view.type = 'button';
-        view.addEventListener('click', function () { el('playerInput').value = r.username; lookupPlayer(r.username); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-        const fav = elem('button', 'ag-btn ag-btn-tonal', favPlayers[r.username.toLowerCase()] ? '★ Saved' : '☆ Save');
-        fav.type = 'button';
-        fav.addEventListener('click', function () {
-          const key = r.username.toLowerCase();
-          if (favPlayers[key]) delete favPlayers[key]; else favPlayers[key] = r.username;
-          saveFavs(); renderFavs(); fetchLeaderboardRefreshStarOnly();
-        });
-        actions.append(view, fav);
-        card.append(head, meta, actions);
-        wrap.appendChild(card);
-      }
-      m.textContent = 'Top ' + lbPerf + ' loaded.';
-      m.classList.add('ok');
-    } catch (e) {
-      m.textContent = 'Leaderboard fetch failed: ' + (e && e.message ? e.message : e);
-    }
-  }
-  function fetchLeaderboardRefreshStarOnly() { fetchLeaderboard(); }
-  el('lbFetchBtn').addEventListener('click', fetchLeaderboard);
-  document.querySelectorAll('#lbChips .ag-chip').forEach(function (b) {
-    b.addEventListener('click', function () {
-      lbPerf = b.dataset.lb;
-      document.querySelectorAll('#lbChips .ag-chip').forEach(function (x) {
-        const on = x.dataset.lb === lbPerf;
-        x.classList.toggle('is-selected', on);
-        x.setAttribute('aria-pressed', String(on));
-      });
-    });
+  el('randomBtn').addEventListener('click', function () {
+    loadPuzzleByIndex(Math.floor(Math.random() * POOL_SIZE));
   });
 
   // ---- coordinate trainer ----
@@ -829,7 +681,7 @@ function init() {
     const isBest = !trainerBest || trainer.score > trainerBest.score;
     if (isBest && trainer.attempts > 0) {
       trainerBest = { score: trainer.score, streak: trainer.streak, correct: trainer.correct, attempts: trainer.attempts, accuracy: acc, at: Date.now() };
-      storage.set('lichess.trainerBest', trainerBest);
+      storage.set('morningchess.trainerBest', trainerBest);
     }
     el('trMsg').textContent = 'Round over: ' + trainer.score + ' pts · ' + trainer.correct + '/' + trainer.attempts + ' correct (' + acc + '%)' + (isBest && trainer.attempts ? ' — new best! 🏆' : '');
     updateTrainerStats();
@@ -876,7 +728,6 @@ function init() {
     updateTrainerStats();
   });
 
-  // ---- tabs ----
   function showTab(tab) {
     currentTab = tab;
     document.querySelectorAll('.tab-panel').forEach(function (p) { p.hidden = p.id !== 'tab-' + tab; });
@@ -897,37 +748,22 @@ function init() {
     });
   }
 
-  globalThis.__lichess = {
+  globalThis.__morningchess = {
     state: function () {
       return {
-        puzzleId: puzzle ? puzzle.id : null,
+        puzzleId: puzzle ? puzzle.id : null, puzzleIndex: puzzle ? puzzle.index : null,
         solIndex, solLen: puzzle ? puzzle.solution.length : 0,
         solved, mistakes, orientation,
         trainerScore: trainer.score, trainerActive: trainer.active,
       };
     },
-    fetchDailyPuzzle,
+    debugPuzzle: function () { return puzzle; },
+    loadIndex: function (i) { return loadPuzzleByIndex(i); },
   };
 
-  // init: restore cached puzzle if present, else fetch
-  const cachedPuzzle = storage.get('lichess.lastPuzzle', null);
-  if (cachedPuzzle && cachedPuzzle.fen && cachedPuzzle.solution && cachedPuzzle.solution.length) {
-    try {
-      puzzle = cachedPuzzle;
-      const resolved = resolvePuzzleStart(puzzle);
-      startState = resolved.state;
-      startIndex = resolved.index;
-      pos = cloneState(resolved.state);
-      solIndex = resolved.index;
-      orientation = pos.turn;
-      feedback('Cached puzzle loaded — tap Fetch for today’s.', '');
-      renderPuzzle();
-    } catch (e) { /* fall through to fetch */ }
-  }
   updateTrainerStats();
   renderTrainerBoard(null);
-  renderFavs();
-  fetchDailyPuzzle();
+  loadPuzzleByIndex(poolIndexForDate(todayStrLocal()));
 }
 
 if (typeof document !== 'undefined') {

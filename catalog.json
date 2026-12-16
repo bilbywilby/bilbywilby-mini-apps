@@ -392,49 +392,6 @@
     },
     {
       "kind": "app",
-      "folder": "lichess-pocket",
-      "id": "com.lichess.pocket",
-      "name": "Lichess Pocket",
-      "version": "1.0.0",
-      "description": "Daily Lichess puzzle solver with legal-move engine, player lookup and rating chart, leaderboards, and coordinate training \u2014 via the public lichess.org API, no account",
-      "permissions": {
-        "network": {
-          "hosts": [
-            "lichess.org"
-          ]
-        }
-      },
-      "tools": [],
-      "files": [
-        {
-          "path": "app.js",
-          "sha256": "69d7dbd5a22f3bf53c3a03395aad5898e2186c64141c25757fc461c5aeed830f",
-          "size": 40978
-        },
-        {
-          "path": "icon.png",
-          "sha256": "a83e0a2e0beb281a87db772924783d2d99e539f688dcfaa78686125a206557b2",
-          "size": 9804
-        },
-        {
-          "path": "index.html",
-          "sha256": "f02fef6f20a44fa639a047e2839244e73aeb7db929647b96680374d2412a296b",
-          "size": 9534
-        },
-        {
-          "path": "manifest.json",
-          "sha256": "33acf5f7efc6a0e34355cdd99403f5dc9722adbe57ea94c5164c19c6ba6a6c19",
-          "size": 466
-        },
-        {
-          "path": "style.css",
-          "sha256": "9fd6c07cfdf181cac2f0185e323044cda382299c2bdb5b1d3cfff8b639d93617",
-          "size": 4443
-        }
-      ]
-    },
-    {
-      "kind": "app",
       "folder": "md-notes",
       "id": "com.example.mdnotes",
       "name": "MD Notes",
@@ -504,6 +461,43 @@
           "path": "style.css",
           "sha256": "ec662fb6148cd0c5591eba10a83d87384f8b76bcb39db4333bcddcc6181d300f",
           "size": 3126
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "folder": "morning-chess",
+      "id": "com.lichess.pocket",
+      "name": "Morning Chess",
+      "version": "2.0.0",
+      "description": "Offline chess puzzles: a seeded 2000-puzzle generator deals a new daily puzzle every morning, with a full legal-move solver and coordinate trainer \u2014 no network, no accounts",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "a7e8e727f0e40109e61589352ade4122f1f8efd6a7180105118ae04d90669c6a",
+          "size": 31787
+        },
+        {
+          "path": "icon.png",
+          "sha256": "a83e0a2e0beb281a87db772924783d2d99e539f688dcfaa78686125a206557b2",
+          "size": 9804
+        },
+        {
+          "path": "index.html",
+          "sha256": "0bc1f04b70e4464e74f4af79052e7f86eff5de2b00813367783b38b6bf92f59d",
+          "size": 6277
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "22e4a2b208b141f72549fb29dfdbac11715bdeb5c06125f2189536e8eddf11f3",
+          "size": 377
+        },
+        {
+          "path": "style.css",
+          "sha256": "9fd6c07cfdf181cac2f0185e323044cda382299c2bdb5b1d3cfff8b639d93617",
+          "size": 4443
         }
       ]
     },
