@@ -614,6 +614,48 @@
     },
     {
       "kind": "app",
+      "folder": "ironfox-companion",
+      "id": "com.ironfox.companion",
+      "name": "IronFox Companion",
+      "version": "1.0.0",
+      "description": "Companion deck for the IronFox browser (org.ironfoxoss.ironfox, Firefox/GeckoView fork): privacy-settings checklist with a live score, bundled-extension catalog and quick links, region search engines \u2014 offline, links open in your system browser",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "9d21068215326642945f5a01a9d141ee696853813b4b89313e7ea50bf53235db",
+          "size": 13340
+        },
+        {
+          "path": "icon.png",
+          "sha256": "690b51812eeed7b0ce0a6f3f4c8ccda760e3b705a6fefa2da258be6c2b54aee8",
+          "size": 18605
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "cb6d9da9d25b3a28ab85a10014fce3bf9c73f6c4a2cd4ba6463790378d81dee9",
+          "size": 588
+        },
+        {
+          "path": "index.html",
+          "sha256": "004f7877127729114054b84131397316b9138a225dd8d9c4b31b911d7b07c96a",
+          "size": 6850
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "bcfc06f9cf75f5d6ffabe98725b302b814114f31db0ff8661873dd4046536400",
+          "size": 456
+        },
+        {
+          "path": "style.css",
+          "sha256": "8225e6d08f14b41813d22c21e2b2f8fc51c51aa867883dcfd57d7ffff14277c7",
+          "size": 2493
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "keystone-health-beta",
       "id": "com.keystone.healthbeta",
       "name": "Keystone Health Beta",
