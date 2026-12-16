@@ -1224,8 +1224,8 @@
         },
         {
           "path": "tools/pid_py2027_table.csv",
-          "sha256": "e034408e2fadc63c616df78834cc57f139adde21fbcddcf8d7321995a19535da",
-          "size": 2285
+          "sha256": "17900c57f6a60630a19d8d790ce4ac3e4174910de7d54af7a2438076732d2d2a",
+          "size": 13757
         },
         {
           "path": "tools/prevalence_ui_feed.py",
