@@ -366,6 +366,37 @@ export function loudBanner(hit) {
   return `[LOUD_TRAP_ALERT][${prefix}][${hit.signal_code}] insurer=${JSON.stringify(hit.insurer_name)} date=${hit.service_date} code=${hit.medical_code} carc=${hit.carc_code || 'NONE'} :: ${hit.message}`;
 }
 
+export function cellKeyOf(insurer, serviceDate, code) {
+  return `${insurer}|${String(serviceDate || '').slice(0, 7)}|${code}`;
+}
+export function applyPublicSuppression(rows, eligible) {
+  const elig = eligible || {};
+  const list = rows || [];
+  const nFor = (r) => Math.trunc(Number(elig[cellKeyOf(r.insurer_name, r.service_date, r.medical_code)]) || 0);
+  const suppressed = new Set(list.filter(r => nFor(r) < 11).map(r => cellKeyOf(r.insurer_name, r.service_date, r.medical_code)));
+  const groups = new Map();
+  for (const r of list) {
+    const gk = `${r.insurer_name}|${String(r.service_date || '').slice(0, 7)}`;
+    if (!groups.has(gk)) groups.set(gk, []);
+    groups.get(gk).push(r);
+  }
+  for (const groupItems of groups.values()) {
+    const supCells = new Set(groupItems.filter(r => suppressed.has(cellKeyOf(r.insurer_name, r.service_date, r.medical_code))).map(r => cellKeyOf(r.insurer_name, r.service_date, r.medical_code)));
+    const visItems = groupItems.filter(r => !suppressed.has(cellKeyOf(r.insurer_name, r.service_date, r.medical_code)));
+    const visCells = new Set(visItems.map(r => cellKeyOf(r.insurer_name, r.service_date, r.medical_code)));
+    if (supCells.size === 1 && visCells.size >= 2) {
+      const smallest = visItems.reduce((a, b) => (nFor(a) <= nFor(b) ? a : b));
+      suppressed.add(cellKeyOf(smallest.insurer_name, smallest.service_date, smallest.medical_code));
+    }
+  }
+  const visible = list.filter(r => !suppressed.has(cellKeyOf(r.insurer_name, r.service_date, r.medical_code)))
+    .map(r => {
+      const n = nFor(r);
+      return { ...r, eligible_claims: n, prevalence_rate: n >= 11 ? Math.round((r.hit_count / n) * 10000) / 10000 : null };
+    });
+  return { visible, suppressedCells: suppressed.size, suppressedKeys: suppressed };
+}
+
 // ---------------------------------------------------------------- DOM wiring
 function el(id) { return document.getElementById(id); }
 function toast(msg) { if (AG?.ui?.toast) AG.ui.toast(msg); else console.log('toast:', msg); }
@@ -396,6 +427,7 @@ function init() {
   let loudPrev = storage.get('paLoudPrev', {}) || {};
   let loudEvents = storage.get('paLoudEvents', []) || [];
   let loudHashes = storage.get('paLoudHashes', []) || [];
+  let loudEligible = storage.get('paEligible', {}) || {};
   let dpHandle = null;
   let liveSeed = null;
   if (typeof window !== 'undefined') {
@@ -592,6 +624,7 @@ function init() {
     storage.set('paLoudPrev', loudPrev);
     storage.set('paLoudEvents', loudEvents.slice(0, 100));
     storage.set('paLoudHashes', loudHashes.slice(0, 500));
+    storage.set('paEligible', loudEligible);
   }
   function recordLoudHits(hits) {
     const now = new Date().toISOString();
@@ -631,13 +664,18 @@ function init() {
     if (!wrap) return;
     wrap.innerHTML = '';
     const rows = Object.values(loudPrev).sort((a, b) => b.hit_count - a.hit_count || String(a.insurer_name).localeCompare(String(b.insurer_name)));
+    const pub = applyPublicSuppression(rows, loudEligible);
     for (const r of rows) {
       const row = document.createElement('div'); row.className = 'prev-row';
       const txt = document.createElement('span'); txt.className = 'txt';
       const nm = document.createElement('span'); nm.className = 'nm';
       nm.textContent = `${r.trap_category} · ${r.signal_code}`;
       const sub = document.createElement('span'); sub.className = 'sub';
-      sub.textContent = `${r.insurer_name} · ${r.service_date} · ${r.medical_code}${r.carc_code ? ' · ' + r.carc_code : ''} · hits ${r.hit_count} (ReDoS ${r.redos_hit_count}, CARC ${r.carc_hit_count}) · last: ${r.last_detail}`;
+      const nElig = Math.trunc(Number(loudEligible[cellKeyOf(r.insurer_name, r.service_date, r.medical_code)]) || 0);
+      const rateTxt = pub.suppressedKeys.has(cellKeyOf(r.insurer_name, r.service_date, r.medical_code))
+        ? (nElig < 11 ? ` · suppressed (n=${nElig}<11)` : ' · suppressed (complementary)')
+        : ` · rate ${Math.round((r.hit_count / Math.max(1, nElig)) * 1000) / 10}% (${r.hit_count}/${nElig})`;
+      sub.textContent = `${r.insurer_name} · ${r.service_date} · ${r.medical_code}${r.carc_code ? ' · ' + r.carc_code : ''} · hits ${r.hit_count} (ReDoS ${r.redos_hit_count}, CARC ${r.carc_hit_count})${rateTxt} · last: ${r.last_detail}`;
       txt.append(nm, sub);
       row.append(txt, badge('×' + r.hit_count, 'badge-flag'));
       wrap.appendChild(row);
@@ -645,10 +683,10 @@ function init() {
     el('prevEmpty').hidden = rows.length > 0;
     try {
       if (typeof window !== 'undefined') {
-        window.__DARK_PATTERN_PREVALENCE__ = { rows };
+        window.__DARK_PATTERN_PREVALENCE__ = { rows: pub.visible };
       }
       if (dpHandle && typeof dpHandle.updatePayload === 'function') {
-        dpHandle.updatePayload({ rows });
+        dpHandle.updatePayload({ rows: pub.visible });
       }
     } catch (e) { /* prevalence view is progressive enhancement over the ledger */ }
   }
@@ -671,7 +709,13 @@ function init() {
     const peers = el('ldPeers').value.split(',').map(x => Number(String(x).replace(/[$,%]/g, '').trim())).filter(Number.isFinite);
     const seen = new Set(loudHashes);
     const { hits, hash } = auditClaimJs(rec, peers.length ? peers : null, seen);
-    if (!loudHashes.includes(hash)) loudHashes.unshift(hash);
+    if (!loudHashes.includes(hash)) {
+      loudHashes.unshift(hash);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(rec.service_date)) {
+        const ck = cellKeyOf(rec.insurer_name, rec.service_date, rec.medical_code);
+        loudEligible[ck] = (loudEligible[ck] || 0) + 1;
+      }
+    }
     recordLoudHits(hits);
     renderLoud(hits);
     el('ldMsg').textContent = hits.length
@@ -753,8 +797,8 @@ function init() {
     enrolleeFor, benchmarkFor, documentedFor, planFactsForArea,
     detectDarkPatterns, auditStatusForArea, countiesForArea, kpisFor,
     validateCountyLookup, formatCount, formatMoney,
-    state: () => ({ counties: GEOGRAPHY.length, area: selectedArea, county: selectedCountyFips || '(area scope)', findings: detectDarkPatterns(DOCUMENTED_CASES).length, live: !!liveSeed, loudRows: Object.keys(loudPrev).length, loudEvents: loudEvents.length }),
-    auditClaimJs, loudBanner, canonicalRecordHash, madConsensus, safeLinearScan, isVagueReason,
+    state: () => ({ counties: GEOGRAPHY.length, area: selectedArea, county: selectedCountyFips || '(area scope)', findings: detectDarkPatterns(DOCUMENTED_CASES).length, live: !!liveSeed, loudRows: Object.keys(loudPrev).length, loudEvents: loudEvents.length, eligibleCells: Object.keys(loudEligible).length }),
+    auditClaimJs, loudBanner, canonicalRecordHash, madConsensus, safeLinearScan, isVagueReason, cellKeyOf, applyPublicSuppression,
   };
 
   areaOptions();

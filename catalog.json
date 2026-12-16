@@ -1104,8 +1104,8 @@
       "files": [
         {
           "path": "app.js",
-          "sha256": "75d4ba1e66d7ca8df54e73dbc9f37d042b12cb98a89d5d7f9d40f4563aa551d0",
-          "size": 44730
+          "sha256": "e37b268cf52dd6a0381ce14972e8bb2803d1605b8079fd35bffcc2d829d2330f",
+          "size": 47445
         },
         {
           "path": "dark_pattern_prevalence.css",
@@ -1204,8 +1204,8 @@
         },
         {
           "path": "tools/prevalence_ui_feed.py",
-          "sha256": "465484c7e1ef17bd1e3c128609b21db4b421ec0c579f11da7c062bef157401cf",
-          "size": 3450
+          "sha256": "4ea80d68e212bf781d8e3d269786ff51b84c1f42489884c8867e3f5c93cb7952",
+          "size": 6810
         },
         {
           "path": "tools/stage_and_enforce.sh",
@@ -1229,8 +1229,8 @@
         },
         {
           "path": "tools/test_prevalence_ui_feed.py",
-          "sha256": "27eeb127c91e56388f47f1a977894151a60dacf8c757f3505d65f502071aafcb",
-          "size": 2246
+          "sha256": "c198f406a793bec51823d0d0649ec2b20898d6c7f07f5ea7331e751708d54702",
+          "size": 4122
         },
         {
           "path": "tools/verify_dark_pattern_ui.mjs",
