@@ -115,6 +115,8 @@
             <button class="ag-btn" id="ldRunBtn" type="button">🔊 Run loud audit</button>
             <button class="ag-btn ag-btn-tonal" id="ldSampleBtn" type="button">Load bad-claim sample</button>
             <button class="ag-btn ag-btn-danger" id="ldClearBtn" type="button">Clear ledger</button>
+            <button class="ag-btn ag-btn-tonal" id="ldDlPrevBtn" type="button">⬇ Prevalence JSON</button>
+            <button class="ag-btn ag-btn-tonal" id="ldDlEventsBtn" type="button">⬇ Events JSON</button>
           </div>
           <p class="form-msg" id="ldMsg" role="status" aria-live="polite"></p>
           <div id="loudBanners"></div>
@@ -146,6 +148,25 @@
           <div class="ag-display">Keys first, averages second</div>
           <p class="ag-body-s muted">Every metric binds to <code class="ag-mono">(rating_area_id, county_fips)</code> before any rating-area average — partial-county service areas must not inflate carrier counts.</p>
         </div>
+        <h2 class="ag-section">Help &amp; downloads</h2>
+        <div class="panel">
+          <p><strong>What this app does, in one breath:</strong> it shows Pennsylvania health-plan rates by rating area (RA1–RA9) and county, and stress-tests claim-like records for dark patterns — vague denials, zero payments with no denial code, replayed uploads, oversized narratives, and outlier flooding — logging every hit loudly by insurer, date, and medical code.</p>
+          <p><strong>Download your data (Audit tab):</strong></p>
+          <ol class="steps">
+            <li>Run claims through the loud tester (or load the bad-claim sample and run it).</li>
+            <li>Tap <strong>⬇ Prevalence JSON</strong> for the by-insurer/date/code ledger, or <strong>⬇ Events JSON</strong> for every individual trap event. If your browser blocks file downloads, the same JSON is copied to your clipboard instead — paste it into any text editor to save it.</li>
+            <li>Share either file with an auditor/regulator exactly as-is; it is self-describing plain JSON.</li>
+          </ol>
+          <p><strong>Getting live data instead of SAMPLE:</strong> the dashboard reads `data/live_rating_seed.json` next to the app when present (SBE-PUF/PID ingest). Without it you see deterministic SAMPLE seed figures, always labeled — never silently dressed up as live.</p>
+          <p><strong>FAQ</strong></p>
+          <ul class="rules">
+            <li><em>Why is my cell missing from the public panel?</em> Cells with fewer than 11 eligible claims are suppressed (and a complementary cell may be suppressed too) so hidden values can't be recovered by subtraction. The auditor ledger below still lists them internally with the reason.</li>
+            <li><em>Why did my ZIP code warn instead of choosing a county?</em> PA ZIPs cross county lines. The lookup warns explicitly rather than guessing an area — pick the county name or its 42XXX FIPS instead.</li>
+            <li><em>Does this app send anything anywhere?</em> No. It has no network permission; downloads are files saved to your device or copied to your clipboard.</li>
+            <li><em>What should I trust?</em> Rows badged DOCUMENTED (PID-reported deltas) over everything else; SAMPLE-seed benchmarks/enrollment are placeholders until a primary-source ingest replaces them.</li>
+          </ul>
+        </div>
+
         <h2 class="ag-section">Data model</h2>
         <div class="panel">
           <pre class="packet-pre ag-selectable">dim_pa_geography: county_fips (42XXX), county_name,

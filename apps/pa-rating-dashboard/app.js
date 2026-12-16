@@ -28,10 +28,12 @@ export const RA_MEMBERSHIP = {
   RA9: ['Cumberland', 'Dauphin', 'Franklin', 'Fulton', 'Juniata', 'Lebanon', 'Perry'],
 };
 export const RA_LABELS = {
-  RA1: 'Northwest', RA2: 'Northcentral Tier', RA3: 'Northeast',
-  RA4: 'Pittsburgh Metro / Southwest', RA5: 'Southcentral Mountains',
-  RA6: 'Central / Lehigh Valley', RA7: 'Southcentral',
-  RA8: 'Philadelphia Metro / Southeast', RA9: 'Capital / Southcentral',
+  // Editorial labels aligned to Keystone_Health data/reference/rating_area_counties.csv
+  // (except RA6, which keeps the brief's canonical label).
+  RA1: 'Northwest', RA2: 'North Central', RA3: 'Northeast / Poconos',
+  RA4: 'Pittsburgh metro / Western PA', RA5: 'Alleghenies / Central West',
+  RA6: 'Central / Lehigh Valley', RA7: 'South Central (Adams, Berks, Lancaster, York)',
+  RA8: 'Philadelphia metro', RA9: 'Cumberland Valley / Capital region',
 };
 const COUNTIES_ALPHA = [
   'Adams', 'Allegheny', 'Armstrong', 'Beaver', 'Bedford', 'Berks', 'Blair', 'Bradford', 'Bucks', 'Butler',
@@ -734,6 +736,42 @@ function init() {
     el('ldPeers').value = '150,160,155,158,162';
     el('ldNarrative').value = '';
     el('ldMsg').textContent = 'Bad-claim sample loaded — tap Run loud audit (run it twice to see the replay trap fire).';
+  });
+  function downloadJson(filename, obj) {
+    const text = JSON.stringify(obj, null, 2) + '\n';
+    try {
+      const blob = new Blob([text], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      el('ldMsg').textContent = 'Downloaded ' + filename + ' to your device.';
+      el('ldMsg').classList.add('ok');
+      AG?.device?.haptic?.('success');
+    } catch (e) {
+      copyText(text, filename + ' copied (download unavailable here)');
+    }
+  }
+  el('ldDlPrevBtn').addEventListener('click', () => {
+    const rows = Object.values(loudPrev);
+    downloadJson('dark_pattern_prevalence.json', {
+      exported_at: new Date().toISOString(),
+      data_mode: liveSeed ? 'LIVE_INGESTED' : 'SAMPLE',
+      totals: {
+        total_hits: rows.reduce((s, r) => s + r.hit_count, 0),
+        total_redos_hits: rows.reduce((s, r) => s + r.redos_hit_count, 0),
+        total_carc_hits: rows.reduce((s, r) => s + r.carc_hit_count, 0),
+      },
+      eligible_by_cell: loudEligible,
+      by_insurer_date_code: rows,
+    });
+  });
+  el('ldDlEventsBtn').addEventListener('click', () => {
+    downloadJson('dark_pattern_events.json', {
+      exported_at: new Date().toISOString(),
+      events: loudEvents,
+    });
   });
   el('ldClearBtn').addEventListener('click', async () => {
     const okClear = AG?.ui?.confirm

@@ -1104,8 +1104,8 @@
       "files": [
         {
           "path": "app.js",
-          "sha256": "e37b268cf52dd6a0381ce14972e8bb2803d1605b8079fd35bffcc2d829d2330f",
-          "size": 47445
+          "sha256": "d6b4c35cfd1faddc6114c993bebde7905b2ef839b73242cf37d79716bb5cd62b",
+          "size": 49073
         },
         {
           "path": "dark_pattern_prevalence.css",
@@ -1139,8 +1139,8 @@
         },
         {
           "path": "index.html",
-          "sha256": "f0b8ba45af7c0b9008ec77de99ddf5d6a9c2bb11ef9233b94ed0d9e7ccac198e",
-          "size": 20892
+          "sha256": "1baac73b40c716a62c7bf3b6bca2443072bb256f0f321e156b72a8cd2cbe4a22",
+          "size": 23489
         },
         {
           "path": "manifest.json",
@@ -1149,8 +1149,8 @@
         },
         {
           "path": "style.css",
-          "sha256": "41b7dbcc26e1b5c66989db5a9abea869dbb57cc9b450bd29cb582aab90415f9a",
-          "size": 4570
+          "sha256": "0280119d93ff4e314e70ff982cd235a125adec1f0e06e664f869797d1d056983",
+          "size": 4731
         },
         {
           "path": "tools/audit_prevalence_runner.py",
@@ -1166,6 +1166,16 @@
           "path": "tools/bind_live_seed_renderers.py",
           "sha256": "6d90687dc0dc35fd788397cac5d8ce5dce92099d2f4b529bb7a2731148c57225",
           "size": 8905
+        },
+        {
+          "path": "tools/chaos_js.mjs",
+          "sha256": "dc6e15548cb20f7047a156b0746fe86afbd13ac083ae9f66f81219808b706396",
+          "size": 3270
+        },
+        {
+          "path": "tools/chaos_test_guard_ingest.py",
+          "sha256": "7fa0ec4c7114a4ce9b6fb0f3e55d6a4fb695c10ddd3a56a41c03ce0a3324523b",
+          "size": 4588
         },
         {
           "path": "tools/conftest.py",
