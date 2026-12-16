@@ -1057,6 +1057,48 @@
     },
     {
       "kind": "app",
+      "folder": "pa-rating-dashboard",
+      "id": "com.pa.ratingdashboard",
+      "name": "PA Rating Dashboard",
+      "version": "1.0.0",
+      "description": "Pennsylvania ACA dashboard keyed to RA1-RA9 and all 67 counties (42XXX FIPS): synchronized area/county selector, KPI tiles, issuer comparison matrix, enrollment bars, audit/filing status with documented PY2027 dark-pattern detectors \u2014 offline seed data, clearly labeled",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "1ce490f8b22d33de72673dbf1015341feff48ca6bf5d711aa1283a81c34714eb",
+          "size": 27059
+        },
+        {
+          "path": "icon.png",
+          "sha256": "ce07d3473163a1bcd30f0cd448aba74af7143ab7723438f11a63c9042331e45e",
+          "size": 12826
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "b2ee3589895f35d4a153d38f31536dfc8b8c2a4481394ae0bd1eff5b177138f1",
+          "size": 605
+        },
+        {
+          "path": "index.html",
+          "sha256": "cb5b0f5f3611b4877e2f50e1af4d342637041ad089cb706264acbb2f546b5f58",
+          "size": 8384
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "dc62805cc7c045432f0f195a716ecbe48d710b4ea5576bf18ab20bdc1ec016cb",
+          "size": 484
+        },
+        {
+          "path": "style.css",
+          "sha256": "56eac48c2d64df6c12ae000e7fc80f7f81d4fc47dad293d185e3beada53894cb",
+          "size": 3854
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "power-user-deck",
       "id": "com.powerdeck.app",
       "name": "Power User Deck",

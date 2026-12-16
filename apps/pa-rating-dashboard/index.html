@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PA Rating Dashboard</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">PA Rating Dashboard</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <section id="tab-dash" class="tab-panel">
+        <div class="hero">
+          <div class="ag-display">Pennsylvania rating areas</div>
+          <p class="ag-body-s muted">RA1–RA9 · 67 counties · canonical <code class="ag-mono">rating_area_id</code> + <code class="ag-mono">county_fips</code> keys. Seed/sample rates are labeled; documented PY2027 cases are flagged.</p>
+        </div>
+
+        <div class="panel">
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Rating area</span>
+              <select class="ag-input sel" id="areaSel"></select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">County</span>
+              <select class="ag-input sel" id="countySel"></select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Plan year</span>
+              <select class="ag-input sel" id="yearSel">
+                <option value="2027">2027</option>
+                <option value="2026">2026 (documented)</option>
+              </select>
+            </label>
+          </div>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="micro">Active carriers</div><div class="stat-big" id="kpiCarriers">—</div></div>
+            <div class="stat"><div class="micro">Benchmark Silver (avg)</div><div class="stat-big" id="kpiBenchmark">—</div></div>
+            <div class="stat"><div class="micro">Avg rate change</div><div class="stat-big" id="kpiDelta">—</div></div>
+            <div class="stat"><div class="micro">Enrollment (sample)</div><div class="stat-big" id="kpiEnroll">—</div></div>
+          </div>
+          <p class="ag-caption ag-muted" id="scopeLine"></p>
+        </div>
+
+        <h2 class="ag-section">Carrier comparison</h2>
+        <div class="panel">
+          <div id="carrierList"></div>
+          <p class="ag-caption ag-muted" id="carrierEmpty" hidden>No carriers in scope.</p>
+          <p class="ag-caption ag-muted">Benchmark/avg-change figures are deterministic sample seeds per issuer+area; DOCUMENTED rows carry PID-reported requested→approved deltas.</p>
+        </div>
+
+        <h2 class="ag-section">Enrollment by county (sample)</h2>
+        <div class="panel"><div id="enrollList"></div></div>
+      </section>
+
+      <!-- ===================== COUNTIES ===================== -->
+      <section id="tab-counties" class="tab-panel" hidden>
+        <h2 class="ag-section">All 67 counties</h2>
+        <div class="panel">
+          <label class="ag-field">
+            <input class="ag-input" id="countySearch" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Search county / FIPS / area</span>
+          </label>
+          <div id="countyList"></div>
+          <p class="ag-caption ag-muted" id="countyEmpty" hidden>No counties match.</p>
+        </div>
+
+        <h2 class="ag-section">County / ZIP lookup check</h2>
+        <div class="panel">
+          <label class="ag-field">
+            <input class="ag-input mono" id="lookupInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">County name, 42XXX FIPS, or ZIP (e.g. Lehigh · 42077 · 18001)</span>
+          </label>
+          <button class="ag-btn" id="lookupBtn" type="button">Validate lookup</button>
+          <pre class="packet-pre ag-selectable" id="lookupOut">Unmapped or ambiguous lookups warn explicitly — never silently default to an area.</pre>
+        </div>
+      </section>
+
+      <!-- ===================== AUDIT ===================== -->
+      <section id="tab-audit" class="tab-panel" hidden>
+        <h2 class="ag-section">Filing status by rating area</h2>
+        <div class="panel"><div id="auditList"></div></div>
+
+        <h2 class="ag-section">Dark-pattern findings (documented PY2027 cases)</h2>
+        <div class="panel">
+          <div id="findingList"></div>
+          <p class="ag-caption ag-muted" id="findingEmpty" hidden>No findings.</p>
+          <p class="ag-caption ag-muted">Detectors mirror the research harness: upward regulatory revision (approved &gt; requested), extreme shock (≥25%), tier-downgrade crosswalk, rating-area monopoly mask (area ≥3 carriers, county ≤1), subsidiary price spread (&gt;15%).</p>
+        </div>
+
+        <h2 class="ag-section">Primary-source endpoints</h2>
+        <div class="panel">
+          <div id="endpointList"></div>
+          <p class="ag-caption ag-muted">Route PA pulls to the CMS SBE PUF + Rate Review Single Risk Pool PUF — the standard FFE Exchange PUF excludes State-Based Exchanges like Pennie and returns zero PA rows.</p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="hero">
+          <div class="ag-display">Keys first, averages second</div>
+          <p class="ag-body-s muted">Every metric binds to <code class="ag-mono">(rating_area_id, county_fips)</code> before any rating-area average — partial-county service areas must not inflate carrier counts.</p>
+        </div>
+        <h2 class="ag-section">Data model</h2>
+        <div class="panel">
+          <pre class="packet-pre ag-selectable">dim_pa_geography: county_fips (42XXX), county_name,
+  rating_area_id (RA1–RA9), rating_area_label
+fact_pa_plans: plan_year, market_type (Individual|Small Group),
+  rating_area_id, issuer_name, metal_level,
+  benchmark_silver_rate, avg_rate_change_pct
+fact_pa_enrollment: plan_year, rating_area_id, county_fips,
+  enrollee_count, net_premium_avg, audit_status
+  (Verified | Pending | Flagged)</pre>
+          <ul class="rules">
+            <li>Join issuers on HIOS IDs in real ingestion — legal-entity names fragment across subsidiaries (Highmark×4, Geisinger×2, Keystone East/QCC…).</li>
+            <li>Surface requested→approved delta and crosswalk flags side-by-side; headline “denied increases” anchor on inflated asks.</li>
+            <li>Gross approved % ≠ net premium: enhanced-subsidy expiry (2026) drove a ~102% average net spike and ~214k Pennie cancellations.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Where the numbers come from</h2>
+        <div class="panel">
+          <ul class="rules">
+            <li><strong>Documented:</strong> the six PY2027 PID cases in the Audit tab (requested→approved %, crosswalk flag, carrier counts) — from your research text.</li>
+            <li><strong>Seed/sample:</strong> benchmark rates, sample avg changes and enrollment are deterministic stand-ins, labeled SAMPLE — replace with PID/CMS primary pulls (SBE PUF + Rate Review PUF) before publishing.</li>
+            <li>Existing baseline fixtures elsewhere are untouched: this dashboard is a namespace-isolated view over its own seed.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="dash" aria-selected="true"><span class="ag-navbar-icon">🗺</span><span class="ag-navbar-label">Dashboard</span></button>
+      <button class="ag-navbar-item" data-tab="counties" aria-selected="false"><span class="ag-navbar-icon">📍</span><span class="ag-navbar-label">Counties</span></button>
+      <button class="ag-navbar-item" data-tab="audit" aria-selected="false"><span class="ag-navbar-icon">🔎</span><span class="ag-navbar-label">Audit</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

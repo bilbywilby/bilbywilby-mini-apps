@@ -9,7 +9,7 @@ only the mini-app/plugin implementations written for this repo.
 
 ```
 bilbywilby-mini-apps/
-├── apps/                  # AntiGem mini apps (35) — folder per app, each runs standalone
+├── apps/                  # AntiGem mini apps (36) — folder per app, each runs standalone
 │   ├── adb-captain-deck/     # Wireless ADB/Shizuku command builder, macros, packages, log
 │   ├── anyapk-picker/         # GitHub-release APK picker (api.github.com)
 │   ├── app-registry/          # Manual app registry + MD/CSV/HTML/JSON export
@@ -24,6 +24,7 @@ bilbywilby-mini-apps/
 │   ├── ez-bundle-vault/       # ez_mini_app_v2 bundle inventory + guided restore checklist
 │   ├── ghostex-companion/     # Simulated Ghostex agent companion: sessions/chat, approvals, QR payloads, release guide
 │   ├── keystone-packet-builder/ # Dispute packets compatible with PacketViewerActivity
+│   ├── pa-rating-dashboard/   # PA ACA RA1-RA9 x 67 counties dashboard (FIPS-keyed, dark-pattern audit)
 │   ├── utility-trio-deck/     # Android Monitor sim + Fire TV remote sim + AiO sideloading recommender
 │   ├── orbot-companion/       # Orbot/Tor companion: simulated bootstrap, bridge parser, torrc builder, routing
 │   ├── power-user-deck/       # ObtainX 230-app index + MCP-reset runbook + InviZible guide
@@ -83,6 +84,7 @@ Design rules shared by every package:
 | apps/orbot-companion | com.orbot.companion | 1.0.0 | — | — |
 | apps/power-user-deck | com.powerdeck.app | 1.0.0 | — | — |
 | apps/rethink-companion | com.rethink.companion | 1.0.0 | — | — |
+| apps/pa-rating-dashboard | com.pa.ratingdashboard | 1.0.0 | — | — |
 | apps/utility-trio-deck | com.utilitytrio.deck | 1.0.0 | — | — |
 | apps/keystone-transcripts | com.keystone.transcripts | 1.0.0 | — | — |
 | apps/md-notes | com.example.mdnotes | 1.1.0 | — | — |
