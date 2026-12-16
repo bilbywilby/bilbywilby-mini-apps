@@ -1294,6 +1294,48 @@
     },
     {
       "kind": "app",
+      "folder": "utility-trio-deck",
+      "id": "com.utilitytrio.deck",
+      "name": "Utility Trio Deck",
+      "version": "1.0.0",
+      "description": "Three utilities in one quiet deck: Android Monitor companion (simulated device/data-usage/accessibility dashboard), Fire TV remote simulator (D-pad, SSDP-style discovery, app grid), and an AiO Sideloading recommender implementing the guide matrix (TrollStore/Enterprise/SideStore/Sideloadly/paid) \u2014 offline simulation",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "acde69fb60d715481f64ae468fd5fe9235d599b16351d2cc9ac8f4da5248a370",
+          "size": 19281
+        },
+        {
+          "path": "icon.png",
+          "sha256": "cfa0d222430a9d70056f407052b64589b7e7c83bad97293824c395b178bbfc6a",
+          "size": 12625
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "0c8b7e94339a2e96e088fe9af54df60c4627e7db476e83f4993d6cc9e9113550",
+          "size": 658
+        },
+        {
+          "path": "index.html",
+          "sha256": "fe511b6c44ad4a63e940b06e87220e425c7f7c1501f60c8f7b1e6fcde7ed12bf",
+          "size": 10370
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "0dfd769c989fd1a1d6e742625ca2af00b016e72251bc1e4af74a5f7412c72db3",
+          "size": 528
+        },
+        {
+          "path": "style.css",
+          "sha256": "188ecb174471c3b2d38dbc2ce97a4d6dd04f39b8af1073d93875dbd8f3bac115",
+          "size": 4106
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "world-monitor",
       "id": "com.worldmonitor.panels",
       "name": "World Monitor",
