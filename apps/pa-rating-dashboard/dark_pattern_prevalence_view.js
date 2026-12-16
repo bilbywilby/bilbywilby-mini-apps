@@ -1,211 +1,285 @@
-(function () {
-  "use strict";
+export const DEFAULT_PUBLIC_BANNER = Object.freeze({
+  headline:
+    "PUBLIC AUDIT ALERT: DATA POISONING, DARK PATTERNS & REDOS DETECTION ACTIVE",
+  body:
+    "THIS PUBLIC AUDIT INTERFACE MONITORS BILLING AND CLAIMS DATA FOR STATISTICAL " +
+    "BASELINE POISONING, RATIONALE MASKING, REPLAY INGESTION, PATH TRAVERSAL, " +
+    "REGEX BACKTRACKING (REDOS), AND TEMPORAL VERSION MISMATCHES. EVERY DETECTED " +
+    "PATTERN OR NON-ANOMALY TRAP IS LOGGED LOUDLY AND RECORDED IN " +
+    "DARK_PATTERN_PREVALENCE BY INSURER, DATE, MEDICAL CODE, AND REDOS/CARC COUNTS.",
+  active: true,
+});
 
-  const PUBLIC_BANNER_TEXT =
-    "PUBLIC AUDIT ALERT: DATA POISONING, DARK PATTERNS & REDOS DETECTION ACTIVE — " +
-    "NON-ANOMALIES AND TRAPS ARE LOGGED LOUDLY AND TRACKED BY INSURER, DATE, MEDICAL CODE, AND REDOS/CARC PREVALENCE.";
+export function summarizePrevalenceRows(rows = []) {
+  let totalHits = 0;
+  let totalRedosHits = 0;
+  let totalCarcHits = 0;
+  const insurers = new Set();
+  const codes = new Set();
 
-  function escapeHtml(value) {
-    return String(value ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  for (const row of rows) {
+    const hits = Number(row.hit_count ?? 0) || 0;
+    const redos = Number(row.redos_hit_count ?? 0) || 0;
+    const carc = Number(row.carc_hit_count ?? 0) || 0;
+
+    totalHits += hits;
+    totalRedosHits += redos;
+    totalCarcHits += carc;
+
+    if (row.insurer_name) insurers.add(String(row.insurer_name));
+    if (row.medical_code) codes.add(String(row.medical_code));
   }
 
-  function normalizePayload(raw) {
-    const data = raw && typeof raw === "object" ? raw : {};
-    const rows = Array.isArray(data.by_insurer_date_code)
-      ? data.by_insurer_date_code
-      : Array.isArray(data.rows)
-        ? data.rows
-        : [];
+  return {
+    total_hits: totalHits,
+    total_redos_hits: totalRedosHits,
+    total_carc_hits: totalCarcHits,
+    distinct_insurers_count: insurers.size,
+    distinct_medical_codes_count: codes.size,
+    distinct_rows_count: rows.length,
+  };
+}
 
-    const normalizedRows = rows.map((r) => ({
-      trap_category: String(r.trap_category ?? "UNKNOWN"),
-      signal_code: String(r.signal_code ?? "UNSPECIFIED"),
-      insurer_name: String(r.insurer_name ?? "UNSPECIFIED_INSURER"),
-      service_date: String(r.service_date ?? ""),
-      medical_code: String(r.medical_code ?? ""),
-      carc_code: String(r.carc_code ?? ""),
-      hit_count: Number(r.hit_count ?? 0) || 0,
-      redos_hit_count: Number(r.redos_hit_count ?? 0) || 0,
-      carc_hit_count: Number(r.carc_hit_count ?? 0) || 0,
-      last_detail: String(r.last_detail ?? "")
-    }));
+export function filterPrevalenceRows(rows = [], criteria = {}) {
+  const insurerQuery = String(criteria.insurer ?? "").trim().toLowerCase();
+  const dateQuery = String(criteria.serviceDate ?? "").trim();
+  const codeQuery = String(criteria.medicalCode ?? "").trim().toUpperCase();
+  const carcQuery = String(criteria.carcCode ?? "").trim().toUpperCase();
+  const categoryQuery = String(criteria.trapCategory ?? "").trim().toUpperCase();
 
-    const totals = data.totals && typeof data.totals === "object" ? data.totals : {};
-    const totalHits =
-      totals.total_hits !== undefined
-        ? Number(totals.total_hits) || 0
-        : normalizedRows.reduce((acc, r) => acc + r.hit_count, 0);
-    const totalRedosHits =
-      totals.total_redos_hits !== undefined
-        ? Number(totals.total_redos_hits) || 0
-        : normalizedRows.reduce((acc, r) => acc + r.redos_hit_count, 0);
-    const totalCarcHits =
-      totals.total_carc_hits !== undefined
-        ? Number(totals.total_carc_hits) || 0
-        : normalizedRows.reduce((acc, r) => acc + r.carc_hit_count, 0);
-
-    return {
-      bannerText: String(data.banner_text || PUBLIC_BANNER_TEXT).toUpperCase(),
-      totals: {
-        total_hits: totalHits,
-        total_redos_hits: totalRedosHits,
-        total_carc_hits: totalCarcHits
-      },
-      rows: normalizedRows
-    };
-  }
-
-  function ensureStyles() {
-    if (document.getElementById("dark-pattern-prevalence-styles")) return;
-    const style = document.createElement("style");
-    style.id = "dark-pattern-prevalence-styles";
-    style.textContent = [
-      ".dp-public-banner{background:#2b0909;color:#fff4f2;border:2px solid #ff5c5c;border-radius:8px;padding:12px 16px;margin:12px 0;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;line-height:1.4}",
-      ".dp-prevalence-panel{background:#12161f;color:#eef2f7;border:1px solid #2b3548;border-radius:8px;padding:14px 16px;margin:12px 0}",
-      ".dp-prevalence-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}",
-      ".dp-prevalence-title{margin:0;font-size:1.05rem}",
-      ".dp-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}",
-      ".dp-kpi-card{background:#1a2130;border:1px solid #2e3a52;border-radius:6px;padding:10px 12px}",
-      ".dp-kpi-label{font-size:0.78rem;opacity:0.85;text-transform:uppercase}",
-      ".dp-kpi-value{font-size:1.35rem;font-weight:700;margin-top:2px}",
-      ".dp-filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}",
-      ".dp-filter-input{background:#0c1017;color:#eef2f7;border:1px solid #39465e;border-radius:6px;padding:6px 10px;min-width:220px}",
-      ".dp-table-wrap{overflow-x:auto}",
-      ".dp-table{width:100%;border-collapse:collapse;font-size:0.88rem}",
-      ".dp-table th,.dp-table td{border-bottom:1px solid #263042;padding:7px 8px;text-align:left;vertical-align:top}",
-      ".dp-table th{background:#18202e;font-weight:600}"
-    ].join("");
-    document.head.appendChild(style);
-  }
-
-  function renderDarkPatternPrevalence(rawPayload, containerSelector) {
-    ensureStyles();
-    const state = normalizePayload(rawPayload);
-
-    const mount =
-      (containerSelector && document.querySelector(containerSelector)) ||
-      document.getElementById("dark-pattern-prevalence-root") ||
-      document.body;
-
-    if (!mount) return state;
-
-    let bannerEl = document.getElementById("public-audit-dark-pattern-banner");
-    if (!bannerEl) {
-      bannerEl = document.createElement("div");
-      bannerEl.id = "public-audit-dark-pattern-banner";
-      bannerEl.setAttribute("role", "alert");
-      bannerEl.className = "dp-public-banner";
-      mount.prepend(bannerEl);
+  return rows.filter((row) => {
+    if (insurerQuery && !String(row.insurer_name ?? "").toLowerCase().includes(insurerQuery)) {
+      return false;
     }
-    bannerEl.textContent = state.bannerText;
-
-    let panelEl = document.getElementById("dark-pattern-prevalence-panel");
-    if (!panelEl) {
-      panelEl = document.createElement("section");
-      panelEl.id = "dark-pattern-prevalence-panel";
-      panelEl.className = "dp-prevalence-panel";
-      panelEl.setAttribute("aria-label", "Dark Pattern and ReDoS/CARC Prevalence Summary");
-      bannerEl.insertAdjacentElement("afterend", panelEl);
+    if (dateQuery && String(row.service_date ?? "") !== dateQuery) {
+      return false;
     }
-
-    const renderRowsHtml = (filteredRows) => {
-      if (!filteredRows.length) {
-        return '<tr><td colspan="8">No dark pattern or ReDoS/CARC hits recorded for the current filter.</td></tr>';
-      }
-      return filteredRows
-        .map(
-          (r) =>
-            "<tr>" +
-            `<td>${escapeHtml(r.insurer_name)}</td>` +
-            `<td>${escapeHtml(r.service_date)}</td>` +
-            `<td>${escapeHtml(r.medical_code)}</td>` +
-            `<td>${escapeHtml(r.carc_code || "NONE")}</td>` +
-            `<td>${escapeHtml(r.trap_category)} / ${escapeHtml(r.signal_code)}</td>` +
-            `<td>${escapeHtml(r.hit_count)}</td>` +
-            `<td>${escapeHtml(r.redos_hit_count)}</td>` +
-            `<td>${escapeHtml(r.carc_hit_count)}</td>` +
-            "</tr>"
-        )
-        .join("");
-    };
-
-    panelEl.innerHTML =
-      '<div class="dp-prevalence-header">' +
-      '<h2 class="dp-prevalence-title">Dark Pattern &amp; ReDoS / CARC Prevalence</h2>' +
-      "</div>" +
-      '<div class="dp-kpi-grid">' +
-      `<div class="dp-kpi-card"><div class="dp-kpi-label">Total Trap Hits</div><div class="dp-kpi-value" id="dp-total-hits">${escapeHtml(state.totals.total_hits)}</div></div>` +
-      `<div class="dp-kpi-card"><div class="dp-kpi-label">ReDoS Guard Hits</div><div class="dp-kpi-value" id="dp-total-redos">${escapeHtml(state.totals.total_redos_hits)}</div></div>` +
-      `<div class="dp-kpi-card"><div class="dp-kpi-label">CARC / Denial Hits</div><div class="dp-kpi-value" id="dp-total-carc">${escapeHtml(state.totals.total_carc_hits)}</div></div>` +
-      `<div class="dp-kpi-card"><div class="dp-kpi-label">Tracked Buckets</div><div class="dp-kpi-value" id="dp-total-buckets">${escapeHtml(state.rows.length)}</div></div>` +
-      "</div>" +
-      '<div class="dp-filter-row">' +
-      '<input id="dp-prevalence-filter" class="dp-filter-input" type="search" placeholder="Filter by insurer, date, medical code, CARC, or trap..." />' +
-      "</div>" +
-      '<div class="dp-table-wrap">' +
-      '<table class="dp-table" id="dark-pattern-prevalence-table">' +
-      "<thead><tr>" +
-      "<th>Insurer</th><th>Service Date</th><th>Medical Code</th><th>CARC</th>" +
-      "<th>Pattern / Signal</th><th>Hits</th><th>ReDoS</th><th>CARC Hits</th>" +
-      "</tr></thead>" +
-      `<tbody id="dark-pattern-prevalence-tbody">${renderRowsHtml(state.rows)}</tbody>` +
-      "</table></div>";
-
-    const filterInput = document.getElementById("dp-prevalence-filter");
-    const tbody = document.getElementById("dark-pattern-prevalence-tbody");
-    if (filterInput && tbody) {
-      filterInput.addEventListener("input", function () {
-        const q = filterInput.value.trim().toLowerCase();
-        if (!q) {
-          tbody.innerHTML = renderRowsHtml(state.rows);
-          return;
-        }
-        const matches = state.rows.filter((r) =>
-          [
-            r.insurer_name,
-            r.service_date,
-            r.medical_code,
-            r.carc_code,
-            r.trap_category,
-            r.signal_code,
-            r.last_detail
-          ].some((fieldVal) => fieldVal.toLowerCase().includes(q))
-        );
-        tbody.innerHTML = renderRowsHtml(matches);
-      });
+    if (codeQuery && !String(row.medical_code ?? "").toUpperCase().includes(codeQuery)) {
+      return false;
     }
+    if (carcQuery && !String(row.carc_code ?? "").toUpperCase().includes(carcQuery)) {
+      return false;
+    }
+    if (categoryQuery && String(row.trap_category ?? "").toUpperCase() !== categoryQuery) {
+      return false;
+    }
+    return true;
+  });
+}
 
-    return state;
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+export function mountDarkPatternPrevalenceUI(container, initialPayload = {}) {
+  if (!container) {
+    throw new Error("mountDarkPatternPrevalenceUI requires a target container element");
   }
 
-  function hydrateFromPage() {
-    if (window.__DARK_PATTERN_PREVALENCE__) {
-      renderDarkPatternPrevalence(window.__DARK_PATTERN_PREVALENCE__);
+  const state = {
+    banner: {
+      ...DEFAULT_PUBLIC_BANNER,
+      ...(initialPayload.banner ?? {}),
+    },
+    rows: Array.isArray(initialPayload.rows) ? [...initialPayload.rows] : [],
+    criteria: {
+      insurer: "",
+      serviceDate: "",
+      medicalCode: "",
+      carcCode: "",
+      trapCategory: "",
+    },
+  };
+
+  container.innerHTML = `
+    <section id="public-dark-pattern-banner" class="dp-public-banner" role="region" aria-label="Public Dark Pattern and ReDoS Alert">
+      <div class="dp-banner-kicker" data-dp-field="headline"></div>
+      <p class="dp-banner-copy" data-dp-field="body"></p>
+      <div class="dp-kpi-strip" aria-label="Dark Pattern and ReDoS Prevalence Totals">
+        <div class="dp-kpi-card">
+          <span class="dp-kpi-label">Total Trap Hits</span>
+          <strong class="dp-kpi-value" data-dp-kpi="total_hits">0</strong>
+        </div>
+        <div class="dp-kpi-card dp-kpi-redos">
+          <span class="dp-kpi-label">ReDoS Guard Hits</span>
+          <strong class="dp-kpi-value" data-dp-kpi="total_redos_hits">0</strong>
+        </div>
+        <div class="dp-kpi-card dp-kpi-carc">
+          <span class="dp-kpi-label">CARC Flagged Hits</span>
+          <strong class="dp-kpi-value" data-dp-kpi="total_carc_hits">0</strong>
+        </div>
+        <div class="dp-kpi-card">
+          <span class="dp-kpi-label">Affected Insurers</span>
+          <strong class="dp-kpi-value" data-dp-kpi="distinct_insurers_count">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="dark-pattern-prevalence-panel" class="dp-prevalence-panel" aria-label="Dark Pattern Prevalence Breakdown">
+      <div class="dp-panel-header">
+        <h3>dark_pattern_prevalence Summary</h3>
+        <span class="dp-row-count" data-dp-field="row_count">0 entries</span>
+      </div>
+
+      <div class="dp-filters" role="group" aria-label="Filter Dark Pattern Prevalence">
+        <label>
+          Insurer
+          <input type="text" data-dp-filter="insurer" placeholder="Filter insurer..." />
+        </label>
+        <label>
+          Date
+          <input type="date" data-dp-filter="serviceDate" />
+        </label>
+        <label>
+          Medical Code
+          <input type="text" data-dp-filter="medicalCode" placeholder="e.g. 99214" />
+        </label>
+        <label>
+          CARC
+          <input type="text" data-dp-filter="carcCode" placeholder="e.g. CARC-50" />
+        </label>
+        <label>
+          Pattern
+          <select data-dp-filter="trapCategory">
+            <option value="">All Patterns</option>
+            <option value="REDOS">REDOS</option>
+            <option value="CARC_MASKING">CARC_MASKING</option>
+            <option value="ZERO_PAYMENT">ZERO_PAYMENT</option>
+            <option value="OUTLIER_FLOOD">OUTLIER_FLOOD</option>
+            <option value="REPLAY_DUP">REPLAY_DUP</option>
+            <option value="PATH_TRAVERSAL">PATH_TRAVERSAL</option>
+            <option value="TEMPORAL_MISMATCH">TEMPORAL_MISMATCH</option>
+          </select>
+        </label>
+        <button type="button" data-dp-action="reset-filters">Reset Filters</button>
+      </div>
+
+      <div class="dp-table-wrap">
+        <table class="dp-prevalence-table">
+          <thead>
+            <tr>
+              <th>Insurer</th>
+              <th>Service Date</th>
+              <th>Medical Code</th>
+              <th>CARC</th>
+              <th>Pattern / Signal</th>
+              <th>Hits</th>
+              <th>ReDoS</th>
+              <th>CARC Hits</th>
+              <th>Latest Detail</th>
+            </tr>
+          </thead>
+          <tbody data-dp-field="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  `;
+
+  const headlineEl = container.querySelector('[data-dp-field="headline"]');
+  const bodyEl = container.querySelector('[data-dp-field="body"]');
+  const rowCountEl = container.querySelector('[data-dp-field="row_count"]');
+  const tbodyEl = container.querySelector('[data-dp-field="tbody"]');
+
+  function render() {
+    if (headlineEl) headlineEl.textContent = state.banner.headline;
+    if (bodyEl) bodyEl.textContent = state.banner.body;
+
+    const filteredRows = filterPrevalenceRows(state.rows, state.criteria);
+    const summary = initialPayload.summary && !hasActiveFilter(state.criteria)
+      ? { ...summarizePrevalenceRows(state.rows), ...initialPayload.summary }
+      : summarizePrevalenceRows(state.rows);
+
+    for (const [key, val] of Object.entries(summary)) {
+      const kpiEl = container.querySelector(`[data-dp-kpi="${key}"]`);
+      if (kpiEl) kpiEl.textContent = String(val);
+    }
+
+    if (rowCountEl) {
+      rowCountEl.textContent = `${filteredRows.length} of ${state.rows.length} entries`;
+    }
+
+    if (!tbodyEl) return;
+
+    if (filteredRows.length === 0) {
+      tbodyEl.innerHTML =
+        `<tr><td colspan="9" class="dp-empty-row">No dark_pattern_prevalence records match the active filter.</td></tr>`;
       return;
     }
-    const scriptTag = document.getElementById("dark-pattern-prevalence-data");
-    if (scriptTag && scriptTag.textContent) {
-      try {
-        renderDarkPatternPrevalence(JSON.parse(scriptTag.textContent));
-        return;
-      } catch (_err) {
-        renderDarkPatternPrevalence({ by_insurer_date_code: [] });
-        return;
+
+    tbodyEl.innerHTML = filteredRows
+      .map(
+        (r) => `
+          <tr data-trap-category="${escapeHtml(r.trap_category)}" data-redos-count="${Number(r.redos_hit_count ?? 0) || 0}" data-carc-count="${Number(r.carc_hit_count ?? 0) || 0}">
+            <td>${escapeHtml(r.insurer_name)}</td>
+            <td>${escapeHtml(r.service_date)}</td>
+            <td><code>${escapeHtml(r.medical_code)}</code></td>
+            <td><code>${escapeHtml(r.carc_code || "NONE")}</code></td>
+            <td><strong>${escapeHtml(r.trap_category)}</strong> / <span>${escapeHtml(r.signal_code)}</span></td>
+            <td>${Number(r.hit_count ?? 0) || 0}</td>
+            <td>${Number(r.redos_hit_count ?? 0) || 0}</td>
+            <td>${Number(r.carc_hit_count ?? 0) || 0}</td>
+            <td>${escapeHtml(r.last_detail ?? "")}</td>
+          </tr>
+        `
+      )
+      .join("");
+  }
+
+  function hasActiveFilter(crit) {
+    return Boolean(
+      crit.insurer || crit.serviceDate || crit.medicalCode || crit.carcCode || crit.trapCategory
+    );
+  }
+
+  for (const input of container.querySelectorAll("[data-dp-filter]")) {
+    const fieldKey = input.getAttribute("data-dp-filter");
+    const eventName = input.tagName === "SELECT" || input.type === "date" ? "change" : "input";
+    input.addEventListener(eventName, () => {
+      state.criteria[fieldKey] = input.value;
+      render();
+    });
+  }
+
+  const resetBtn = container.querySelector('[data-dp-action="reset-filters"]');
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      state.criteria = {
+        insurer: "",
+        serviceDate: "",
+        medicalCode: "",
+        carcCode: "",
+        trapCategory: "",
+      };
+      for (const input of container.querySelectorAll("[data-dp-filter]")) {
+        input.value = "";
       }
-    }
-    renderDarkPatternPrevalence({ by_insurer_date_code: [] });
+      render();
+    });
   }
 
-  window.renderDarkPatternPrevalence = renderDarkPatternPrevalence;
+  render();
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", hydrateFromPage, { once: true });
-  } else {
-    hydrateFromPage();
-  }
-})();
+  return {
+    updatePayload(nextPayload = {}) {
+      if (nextPayload.banner) {
+        state.banner = { ...state.banner, ...nextPayload.banner };
+      }
+      if (Array.isArray(nextPayload.rows)) {
+        state.rows = [...nextPayload.rows];
+      }
+      render();
+    },
+    getState() {
+      return {
+        banner: { ...state.banner },
+        rows: [...state.rows],
+        criteria: { ...state.criteria },
+      };
+    },
+  };
+}

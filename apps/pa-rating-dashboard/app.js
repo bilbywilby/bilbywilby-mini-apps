@@ -6,6 +6,8 @@
 // text; benchmark/enrollment figures are deterministic SAMPLE seeds, labeled
 // as such. Dark-pattern detectors mirror the research harness. Offline.
 
+import { mountDarkPatternPrevalenceUI } from './dark_pattern_prevalence_view.js';
+
 const AG = globalThis.AntiGem || null;
 const memStore = {};
 const storage = AG?.storage || {
@@ -380,6 +382,7 @@ function init() {
   let loudPrev = storage.get('paLoudPrev', {}) || {};
   let loudEvents = storage.get('paLoudEvents', []) || [];
   let loudHashes = storage.get('paLoudHashes', []) || [];
+  let dpHandle = null;
   let liveSeed = null;
   if (typeof window !== 'undefined') {
     if (window.__PA_LIVE_RATING_SEED__) liveSeed = window.__PA_LIVE_RATING_SEED__;
@@ -627,17 +630,11 @@ function init() {
     }
     el('prevEmpty').hidden = rows.length > 0;
     try {
-      if (typeof window !== 'undefined' && typeof window.renderDarkPatternPrevalence === 'function') {
-        const payload = {
-          totals: {
-            total_hits: rows.reduce((s, r) => s + r.hit_count, 0),
-            total_redos_hits: rows.reduce((s, r) => s + r.redos_hit_count, 0),
-            total_carc_hits: rows.reduce((s, r) => s + r.carc_hit_count, 0),
-          },
-          by_insurer_date_code: rows,
-        };
-        window.__DARK_PATTERN_PREVALENCE__ = payload;
-        window.renderDarkPatternPrevalence(payload);
+      if (typeof window !== 'undefined') {
+        window.__DARK_PATTERN_PREVALENCE__ = { rows };
+      }
+      if (dpHandle && typeof dpHandle.updatePayload === 'function') {
+        dpHandle.updatePayload({ rows });
       }
     } catch (e) { /* prevalence view is progressive enhancement over the ledger */ }
   }
@@ -750,6 +747,14 @@ function init() {
   countyOptions();
   renderDashboard();
   renderCounties();
+  try {
+    const dpHost = document.getElementById('dark-pattern-prevalence-root');
+    if (dpHost) {
+      dpHandle = mountDarkPatternPrevalenceUI(dpHost, {
+        rows: Object.values(loudPrev).sort((a, b) => b.hit_count - a.hit_count),
+      });
+    }
+  } catch (e) { dpHandle = null; }
   renderAudit();
   renderLoud([]);
 }

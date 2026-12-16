@@ -1104,13 +1104,18 @@
       "files": [
         {
           "path": "app.js",
-          "sha256": "44ee62e06836c81ae22d0210fb1d7eebaa6258d5545ab6929ae8227fbece301a",
-          "size": 43890
+          "sha256": "e7a018974449a2397db03856eebce9a57b325c34b174520a21c445b4f928d18d",
+          "size": 43963
+        },
+        {
+          "path": "dark_pattern_prevalence.css",
+          "sha256": "ef9521f780b1b51d7b4c493ded76f5ae6fdaba9041be9eb73e0d9404bc7c395e",
+          "size": 1608
         },
         {
           "path": "dark_pattern_prevalence_view.js",
-          "sha256": "6a2b4ac59cc58561cf26c442ab9b7109dde30cf2d070b2ec4e847ade7408255b",
-          "size": 9160
+          "sha256": "db69927a6a0526389899bc32a931d43b78dd706172baa2ee589a18291e7726f7",
+          "size": 10108
         },
         {
           "path": "docs/PA_PY2027_Rating_Dashboard_Report_APA.md",
@@ -1129,8 +1134,8 @@
         },
         {
           "path": "index.html",
-          "sha256": "39d0b2ef7ca1af38733499cdd0be7f5825691f26dbcc46ca4e12c4eb75006d00",
-          "size": 20889
+          "sha256": "f0b8ba45af7c0b9008ec77de99ddf5d6a9c2bb11ef9233b94ed0d9e7ccac198e",
+          "size": 20892
         },
         {
           "path": "manifest.json",
@@ -1168,14 +1173,24 @@
           "size": 20209
         },
         {
+          "path": "tools/dark_pattern_prevalence.css",
+          "sha256": "ef9521f780b1b51d7b4c493ded76f5ae6fdaba9041be9eb73e0d9404bc7c395e",
+          "size": 1608
+        },
+        {
           "path": "tools/dark_pattern_prevalence_view.js",
-          "sha256": "6a2b4ac59cc58561cf26c442ab9b7109dde30cf2d070b2ec4e847ade7408255b",
-          "size": 9160
+          "sha256": "db69927a6a0526389899bc32a931d43b78dd706172baa2ee589a18291e7726f7",
+          "size": 10108
         },
         {
           "path": "tools/ingest_pa_rating_data.py",
           "sha256": "91f8a35a29b74a7814e5888851b59f8c47829df4c2ea7ae12774c85f815b4cce",
           "size": 16213
+        },
+        {
+          "path": "tools/prevalence_ui_feed.py",
+          "sha256": "465484c7e1ef17bd1e3c128609b21db4b421ec0c579f11da7c062bef157401cf",
+          "size": 3450
         },
         {
           "path": "tools/stage_and_enforce.sh",
@@ -1191,6 +1206,11 @@
           "path": "tools/test_ingest_pa_rating_data.py",
           "sha256": "8a08e22d9966c7c2b7149cb1041f0813be060efa0571d1782ec86d4a5c532415",
           "size": 7574
+        },
+        {
+          "path": "tools/test_prevalence_ui_feed.py",
+          "sha256": "27eeb127c91e56388f47f1a977894151a60dacf8c757f3505d65f502071aafcb",
+          "size": 2246
         },
         {
           "path": "tools/verify_live_seed_dashboard.mjs",
