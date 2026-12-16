@@ -40,10 +40,10 @@
             </label>
           </div>
           <div class="ag-row stats-grid">
-            <div class="stat"><div class="micro">Active carriers</div><div class="stat-big" id="kpiCarriers">—</div></div>
-            <div class="stat"><div class="micro">Benchmark Silver (avg)</div><div class="stat-big" id="kpiBenchmark">—</div></div>
-            <div class="stat"><div class="micro">Avg rate change</div><div class="stat-big" id="kpiDelta">—</div></div>
-            <div class="stat"><div class="micro">Enrollment (sample)</div><div class="stat-big" id="kpiEnroll">—</div></div>
+            <div class="stat" data-kpi="carriers"><div class="micro">Active carriers</div><div class="stat-big" id="kpiCarriers">—</div></div>
+            <div class="stat" data-kpi="benchmark"><div class="micro">Benchmark Silver (avg)</div><div class="stat-big" id="kpiBenchmark">—</div></div>
+            <div class="stat" data-kpi="delta"><div class="micro">Avg rate change</div><div class="stat-big" id="kpiDelta">—</div></div>
+            <div class="stat" data-kpi="enrollment"><div class="micro">Enrollment (sample)</div><div class="stat-big" id="kpiEnroll">—</div></div>
           </div>
           <p class="ag-caption ag-muted" id="scopeLine"></p>
         </div>
@@ -217,6 +217,7 @@ fact_pa_enrollment: plan_year, rating_area_id, county_fips,
     hydrateLiveRatingSeed();
   }
 })();
+
 </script>
 <!-- PA_LIVE_SEED_LOADER_END -->
 </body>

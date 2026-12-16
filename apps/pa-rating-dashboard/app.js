@@ -308,7 +308,7 @@ function init() {
         }
         txt.append(nm, sub, chips);
         row.append(txt);
-        if (f.documented) row.appendChild(badge('DOCUMENTED', 'badge-doc'));
+        if (f.documented) { row.setAttribute('data-documented', 'true'); row.appendChild(badge('DOCUMENTED', 'badge-doc')); }
         wrap.appendChild(row);
       }
     }
@@ -328,6 +328,8 @@ function init() {
       sub.textContent = `${g.county_fips} · ${g.rating_area_id} · ${formatCount(enrolleeFor(g))} enrollees (sample)`;
       const barWrap = document.createElement('span'); barWrap.className = 'enroll-wrap';
       const bar = document.createElement('div'); bar.className = 'enroll-bar';
+      bar.setAttribute('data-bar-fill', '');
+      row.setAttribute('data-county-fips', g.county_fips);
       bar.style.width = Math.max(3, Math.round((enrolleeFor(g) / maxE) * 100)) + '%';
       txt.append(nm, sub, barWrap);
       barWrap.appendChild(bar);

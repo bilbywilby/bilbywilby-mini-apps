@@ -1104,8 +1104,8 @@
       "files": [
         {
           "path": "app.js",
-          "sha256": "d00996fb48b071e8b32f296f43d270611362800f7e299a2561f7c7e34cb7954a",
-          "size": 28301
+          "sha256": "584147907f2f9aebf5a083667132b5365d83e4ad9946d172d51b916d33d1530b",
+          "size": 28454
         },
         {
           "path": "icon.png",
@@ -1119,8 +1119,8 @@
         },
         {
           "path": "index.html",
-          "sha256": "cbb5f016537bfe6c101436e1d33f4e256ee64ebbf30dcad20bf3d21297a82c03",
-          "size": 10850
+          "sha256": "2f429fca4ade0bb1cfbb1d33f01bdab45dc8450ec58332ea0d489abd01d6dece",
+          "size": 10931
         },
         {
           "path": "manifest.json",
@@ -1131,6 +1131,11 @@
           "path": "style.css",
           "sha256": "56eac48c2d64df6c12ae000e7fc80f7f81d4fc47dad293d185e3beada53894cb",
           "size": 3854
+        },
+        {
+          "path": "tools/bind_live_renderers.py",
+          "sha256": "3df34b768b229bd8fcad4a42ea3ec1a8bf0697b164fb1bb6e4230005cad8a581",
+          "size": 8858
         },
         {
           "path": "tools/ingest_pa_rating_data.py",
