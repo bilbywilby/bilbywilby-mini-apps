@@ -25,13 +25,16 @@ BINDING_CODE = f"""{BIND_START}
   }}
 
   function scopeRecords(indexed, ratingAreaId, countyFips) {{
-    if (!indexed || !Array.isArray(indexed.county_hios_records)) return [];
+    if (!indexed || typeof indexed !== "object") return [];
     const byFips = indexed.byFips || Object.create(null);
+    const allRecords = Array.isArray(indexed.county_hios_records)
+      ? indexed.county_hios_records
+      : Object.values(byFips).flat().filter(Boolean);
     if (countyFips) {{
       return Array.isArray(byFips[String(countyFips)]) ? byFips[String(countyFips)] : [];
     }}
     const out = [];
-    for (const rec of indexed.county_hios_records) {{
+    for (const rec of allRecords) {{
       if (!rec) continue;
       if (!ratingAreaId || ratingAreaId === "ALL" || rec.rating_area_id === ratingAreaId) {{
         out.push(rec);
@@ -61,7 +64,7 @@ BINDING_CODE = f"""{BIND_START}
 
     document.querySelectorAll("[data-kpi], .kpi-card, .kpi-tile").forEach((card) => {{
       const kind = String(card.getAttribute("data-kpi") || card.textContent || "").toLowerCase();
-      const target = card.querySelector("[data-kpi-value], .kpi-value, .metric-value, strong") || card;
+      const target = card.querySelector("[data-kpi-value], .kpi-value, .metric-value, .stat-big, strong") || card;
       const badge = card.querySelector("[data-source-badge], .data-badge, .source-tag");
       if (badge) badge.textContent = "LIVE";
 
@@ -86,7 +89,7 @@ BINDING_CODE = f"""{BIND_START}
       if (hios) byHios[hios] = rec;
     }}
 
-    document.querySelectorAll("table tr[data-hios], tbody tr").forEach((row) => {{
+    document.querySelectorAll("tr[data-hios], tr").forEach((row) => {{
       // Preserve documented PY2027 rate-filing rows and requested->approved deltas intact
       if (row.getAttribute("data-documented") === "true" || row.classList.contains("documented-row")) {{
         return;
@@ -138,8 +141,8 @@ BINDING_CODE = f"""{BIND_START}
   }}
 
   function currentScope() {{
-    const areaCtrl = document.querySelector("[data-active-area], #ratingAreaSelect, select[name='rating_area']");
-    const fipsCtrl = document.querySelector("[data-active-fips], #countySelect, select[name='county_fips']");
+    const areaCtrl = document.querySelector("[data-active-area], #areaSel, #ratingAreaSelect, select[name='rating_area']");
+    const fipsCtrl = document.querySelector("[data-active-fips], #countySel, #countySelect, select[name='county_fips']");
     const ratingAreaId = areaCtrl
       ? String(areaCtrl.value || areaCtrl.getAttribute("data-active-area") || "ALL")
       : "ALL";

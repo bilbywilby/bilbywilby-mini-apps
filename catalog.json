@@ -1119,8 +1119,8 @@
         },
         {
           "path": "index.html",
-          "sha256": "6ad98d9673fffcbe43f59e7c5ee36ae63d407d3126a613fc06d8530b2c6e7507",
-          "size": 10826
+          "sha256": "7fb731d22e2d1c3566a8ac1b6f28ef2e6be59c6c56662679a651e7e290f9df4b",
+          "size": 17368
         },
         {
           "path": "manifest.json",
@@ -1139,8 +1139,8 @@
         },
         {
           "path": "tools/bind_live_seed_renderers.py",
-          "sha256": "f6d08501af6882dcd56f2f574d329ba626a0d194d665f67a738d1d0c37bc1e5b",
-          "size": 8761
+          "sha256": "6d90687dc0dc35fd788397cac5d8ce5dce92099d2f4b529bb7a2731148c57225",
+          "size": 8905
         },
         {
           "path": "tools/ingest_pa_rating_data.py",
@@ -1151,6 +1151,11 @@
           "path": "tools/test_ingest_pa_rating_data.py",
           "sha256": "8a08e22d9966c7c2b7149cb1041f0813be060efa0571d1782ec86d4a5c532415",
           "size": 7574
+        },
+        {
+          "path": "tools/verify_live_seed_dashboard.mjs",
+          "sha256": "c2716d4635fdf5d1e8b201c6303f85f7ffd767eb6673b9d35760b7ad7997d119",
+          "size": 9528
         },
         {
           "path": "tools/wire_live_seed.py",
