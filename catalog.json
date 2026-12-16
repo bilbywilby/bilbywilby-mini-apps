@@ -693,6 +693,48 @@
     },
     {
       "kind": "app",
+      "folder": "keystone-transcripts",
+      "id": "com.keystone.transcripts",
+      "name": "Keystone Transcripts",
+      "version": "1.0.0",
+      "description": "Index of the four Keystone Health conversation exports in Download/AntiGem/Exports: measured sizes/line counts, heading outlines, search and a reading guide for the 7.8 MB of transcripts \u2014 metadata only, bodies stay in your files",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "7c9f346aff676d4977165584654ce88f1e5cb2317db52c67e2d8214237e4a0ac",
+          "size": 10804
+        },
+        {
+          "path": "icon.png",
+          "sha256": "6b22cac3ab22bb1e056e3d7f852ba59b6473959e50a865738a073244258db4e8",
+          "size": 10689
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "c30a0377a1277a2fd945cf32ef024c03c22e60d59500d8ddc5a0b2b236ac5d53",
+          "size": 684
+        },
+        {
+          "path": "index.html",
+          "sha256": "9ebe828b128f06bffa65ef551f1e256f631efb02a28c7352a081da85f223e074",
+          "size": 6109
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "0ec9257206c29c1a53da450dbda1d7b4aaef581fb99ce794d8c2f57cf18416f7",
+          "size": 447
+        },
+        {
+          "path": "style.css",
+          "sha256": "cf6c76dd9d36e6d4d736ab91c21a50e11b54096e4bc212d0cb0617975a8ee169",
+          "size": 1882
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "md-notes",
       "id": "com.example.mdnotes",
       "name": "MD Notes",
