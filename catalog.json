@@ -481,6 +481,48 @@
     },
     {
       "kind": "app",
+      "folder": "ghostex-companion",
+      "id": "com.ghostex.companion",
+      "name": "Ghostex Companion",
+      "version": "1.0.0",
+      "description": "Mobile companion deck inspired by Ghostex: fictional agent sessions with simulated chat, approval cards, QR/barcode payload scanner (paste or simulate), and the plain-language release-verification guide \u2014 everything local and simulated, offline",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "794daa42b13265cb6ca64d34dd755eeb68fa66c038a0eb6a974a3484c3938dd8",
+          "size": 17733
+        },
+        {
+          "path": "icon.png",
+          "sha256": "8e953a2c211b1b29209796c9dee7a04a900057067522064fee2307c8de60f565",
+          "size": 15456
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "b15a930611a90103aacbd508019f48383a23b75837797cd76055918db22b15e7",
+          "size": 560
+        },
+        {
+          "path": "index.html",
+          "sha256": "1d3a67b614ba905e8d2958b09101f2c2d8a09b80ab1f70ea677845e7f0cb2407",
+          "size": 10541
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "7b41ee3129e81302f5c0554a7dd9becd19a58ef5a9802aeec968e6cb39e3b893",
+          "size": 456
+        },
+        {
+          "path": "style.css",
+          "sha256": "b40bbdca2cbb9a90b00f24d8f6bbc64627c2fbf61dd635dcba6c472b35d151e1",
+          "size": 3007
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "keystone-health-beta",
       "id": "com.keystone.healthbeta",
       "name": "Keystone Health Beta",

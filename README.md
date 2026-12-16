@@ -9,7 +9,7 @@ only the mini-app/plugin implementations written for this repo.
 
 ```
 bilbywilby-mini-apps/
-├── apps/                  # AntiGem mini apps (23) — folder per app, each runs standalone
+├── apps/                  # AntiGem mini apps (24) — folder per app, each runs standalone
 │   ├── adb-captain-deck/     # Wireless ADB/Shizuku command builder, macros, packages, log
 │   ├── anyapk-picker/         # GitHub-release APK picker (api.github.com)
 │   ├── app-registry/          # Manual app registry + MD/CSV/HTML/JSON export
@@ -21,6 +21,7 @@ bilbywilby-mini-apps/
 │   ├── connectbot-host-vault/ # SSH host metadata vault (no secrets, by design)
 │   ├── docs-desk/             # Local-first documents (no account/network), templates, markdown preview
 │   ├── find-my-ip/            # Public IPv4/IPv6 (ipify) + offline IP tools + history
+│   ├── ghostex-companion/     # Simulated Ghostex agent companion: sessions/chat, approvals, QR payloads, release guide
 │   ├── keystone-packet-builder/ # Dispute packets compatible with PacketViewerActivity
 │   ├── keystone-health-beta/    # Offline forensic audit: HMAC pseudonyms, SOL/FDCPA/NSA/501(r)/MPFS, templates, hash chain
 │   ├── md-notes/              # Markdown notes, search, tags, preview, backup/share
@@ -64,6 +65,7 @@ Design rules shared by every package:
 | apps/connectbot-host-vault | com.connectbot.hostvault | 1.0.0 | — | — |
 | apps/docs-desk | com.docsdesk.miniapp | 1.0.0 | — | — |
 | apps/find-my-ip | com.findmyip.workspace | 1.0.0 | network: ipify hosts | — |
+| apps/ghostex-companion | com.ghostex.companion | 1.0.0 | — | — |
 | apps/keystone-packet-builder | com.keystone.packetbuilder | 1.0.0 | — | — |
 | apps/keystone-health-beta | com.keystone.healthbeta | 2.0.0 | — | — |
 | apps/md-notes | com.example.mdnotes | 1.1.0 | — | — |
