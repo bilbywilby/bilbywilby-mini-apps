@@ -835,6 +835,48 @@
     },
     {
       "kind": "app",
+      "folder": "rclone-deck",
+      "id": "com.rclone.deck",
+      "name": "Rclone Deck",
+      "version": "1.0.0",
+      "description": "Rclone command builder based on the official docs: subcommand + source/destination path builder with common options, remote-path parser, connection-string builder, saved remotes, command history and syntax reference \u2014 builds real rclone commands offline",
+      "permissions": [],
+      "tools": [],
+      "files": [
+        {
+          "path": "app.js",
+          "sha256": "a0bc7ada7b6793093e5f63514a94653b2b3d372d0f9836efd531d369747aa39b",
+          "size": 28782
+        },
+        {
+          "path": "icon.png",
+          "sha256": "b117d25dcb7ef91bd2367f19f68cba2a3c7eb215f74f4a43f1645c783befe9f8",
+          "size": 12952
+        },
+        {
+          "path": "icon.svg",
+          "sha256": "4ae69d4ca3dce198f8ff6b81ffd94ce8e128ec5fbf595b049be9fdefd8382cae",
+          "size": 692
+        },
+        {
+          "path": "index.html",
+          "sha256": "9755a5faa57ffec88e95680b6a976d51a4a70db19e7170e1fc98489f27e009df",
+          "size": 17294
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "e67c6f875d1b2b2e5a087b9c9951007710c115c236d0e24f84963f0943044f94",
+          "size": 453
+        },
+        {
+          "path": "style.css",
+          "sha256": "25c333270ed80de84c80e1db532914f8b1a8039aad75d4b684854f2236f0693b",
+          "size": 2395
+        }
+      ]
+    },
+    {
+      "kind": "app",
       "folder": "rustanything-dashboard",
       "id": "com.rustanything.dashboard",
       "name": "Rust Anything",
