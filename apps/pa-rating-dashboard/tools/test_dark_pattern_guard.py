@@ -67,6 +67,41 @@ class TestDarkPatternGuard(unittest.TestCase):
         flagged, _ = mad_and_iqr_consensus(baseline, Decimal("2500.00"))
         self.assertTrue(flagged)
 
+    def test_mad_degenerate_fallback_and_insufficient_baseline_logged(self) -> None:
+        # MAD = 0 cell: scaled MeanAD substitute must still allow a MAD vote,
+        # and the degeneracy itself must be logged, never silently skipped.
+        degenerate = [Decimal("100.00")] * 4 + [Decimal("150.00")]
+        flagged, stats = mad_and_iqr_consensus(degenerate, Decimal("500.00"))
+        self.assertTrue(flagged)
+        self.assertEqual(stats["mad_degenerate"], "true")
+
+        rec = ClaimRecord(
+            claim_id="CLM-DEGEN-1",
+            insurer_name="Keystone Shield Health",
+            service_date="2026-06-11",
+            medical_code="99213",
+            billed_amount=Decimal("500.00"),
+            allowed_amount=Decimal("300.00"),
+            paid_amount=Decimal("300.00"),
+        )
+        hits = self.ledger.audit_claim(rec, peer_billed_amounts=degenerate)
+        self.assertTrue(any(h.signal_code == "MAD_DEGENERATE" for h in hits))
+        self.assertTrue(any(h.signal_code == "CONSENSUS_OUTLIER_FLAG" for h in hits))
+
+        small = self.ledger.audit_claim(
+            ClaimRecord(
+                claim_id="CLM-SMALL-1",
+                insurer_name="Keystone Shield Health",
+                service_date="2026-06-12",
+                medical_code="99213",
+                billed_amount=Decimal("999.00"),
+                allowed_amount=Decimal("500.00"),
+                paid_amount=Decimal("500.00"),
+            ),
+            peer_billed_amounts=[Decimal("100.00"), Decimal("120.00")],
+        )
+        self.assertTrue(any(h.signal_code == "INSUFFICIENT_BASELINE" for h in small))
+
     def test_canonical_script_path_prevents_nested_decoy_skip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             real_script = Path(tmp) / "purge.py"

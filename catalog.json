@@ -1104,8 +1104,8 @@
       "files": [
         {
           "path": "app.js",
-          "sha256": "e7a018974449a2397db03856eebce9a57b325c34b174520a21c445b4f928d18d",
-          "size": 43963
+          "sha256": "75d4ba1e66d7ca8df54e73dbc9f37d042b12cb98a89d5d7f9d40f4563aa551d0",
+          "size": 44730
         },
         {
           "path": "dark_pattern_prevalence.css",
@@ -1121,6 +1121,11 @@
           "path": "docs/PA_PY2027_Rating_Dashboard_Report_APA.md",
           "sha256": "7e6030d677e09bb4c576a57f56e0debc0bca98b4730c3044f09312310938acdf",
           "size": 18602
+        },
+        {
+          "path": "docs/PUBLIC_AUDIT_DARK_PATTERNS_DRAFT.md",
+          "sha256": "3413887dbd4eb785eb019c44409b662733bd6cb70a7f08c0cafe8a48a862d466",
+          "size": 9192
         },
         {
           "path": "icon.png",
@@ -1169,8 +1174,8 @@
         },
         {
           "path": "tools/dark_pattern_guard.py",
-          "sha256": "3ecd7a8e05deae34e5d19717f3985e0efabf373fbdcb6d503b96929e8bba72ea",
-          "size": 20209
+          "sha256": "72c9dc41b12487cecc4deab5c877e05ba895b481f8c93c49ba606de26c8f82f8",
+          "size": 22651
         },
         {
           "path": "tools/dark_pattern_prevalence.css",
@@ -1181,6 +1186,16 @@
           "path": "tools/dark_pattern_prevalence_view.js",
           "sha256": "db69927a6a0526389899bc32a931d43b78dd706172baa2ee589a18291e7726f7",
           "size": 10108
+        },
+        {
+          "path": "tools/hooks/pre-commit",
+          "sha256": "1e0c975633cc5f654b472dc9dadbd307d35a0504aed7c1891a2e5246979d81a6",
+          "size": 583
+        },
+        {
+          "path": "tools/hooks/pre-push",
+          "sha256": "114795f185261ae7fc443ece9bb8c0d3b80dd8b89c354757b141e9c364a1fcd7",
+          "size": 1926
         },
         {
           "path": "tools/ingest_pa_rating_data.py",
@@ -1199,8 +1214,13 @@
         },
         {
           "path": "tools/test_dark_pattern_guard.py",
-          "sha256": "b6c49bdf7c35dd3f7d5f9c77ddc2f96557cf425c49466176e52e19d12096faa3",
-          "size": 3191
+          "sha256": "5edb5a7351a81c28d29f5591fa4f8f38d619bee84018ff74e4577a0c41ed3c75",
+          "size": 4811
+        },
+        {
+          "path": "tools/test_dark_pattern_ui_dom.py",
+          "sha256": "db372caa41dfc3841a8bf92eea175afb367c3714fc3772cdada2d3bee3df8b32",
+          "size": 862
         },
         {
           "path": "tools/test_ingest_pa_rating_data.py",
@@ -1211,6 +1231,11 @@
           "path": "tools/test_prevalence_ui_feed.py",
           "sha256": "27eeb127c91e56388f47f1a977894151a60dacf8c757f3505d65f502071aafcb",
           "size": 2246
+        },
+        {
+          "path": "tools/verify_dark_pattern_ui.mjs",
+          "sha256": "b7602e862cd235cb4be35d96deaeffa3a12be50bfa0cd67e1a56dac7092916cd",
+          "size": 9316
         },
         {
           "path": "tools/verify_live_seed_dashboard.mjs",

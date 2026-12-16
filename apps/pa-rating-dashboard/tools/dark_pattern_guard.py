@@ -152,10 +152,20 @@ def mad_and_iqr_consensus(values: list[Decimal], target: Decimal) -> tuple[bool,
     p95_idx = min(n - 1, int(math.ceil(0.95 * n)) - 1)
     p95 = sorted_vals[p95_idx]
 
+    # Degenerate spread: >half the cell shares one value -> MAD collapses to 0.
+    # Never skip silently: substitute scaled MeanAD (1.2533 x MeanAD) and flag it.
+    mad_degenerate = mad == Decimal("0")
+    scaled_mean_ad = Decimal("0")
+    effective_mad = mad
+    if mad_degenerate:
+        mean_ad = sum(abs(v - median) for v in sorted_vals) / Decimal(n)
+        scaled_mean_ad = mean_ad * Decimal("1.2533")
+        effective_mad = scaled_mean_ad
+
     votes = 0
-    if mad > Decimal("0"):
+    if effective_mad > Decimal("0"):
         # Consistency constant ~1.4826 for normal distributions
-        modified_z = (Decimal("0.6745") * (target - median)) / mad
+        modified_z = (Decimal("0.6745") * (target - median)) / effective_mad
         if abs(modified_z) > Decimal("3.5"):
             votes += 1
     if upper_fence > Decimal("0") and target > upper_fence:
@@ -167,6 +177,8 @@ def mad_and_iqr_consensus(values: list[Decimal], target: Decimal) -> tuple[bool,
         "votes": str(votes),
         "median": f"{median:.2f}",
         "mad": f"{mad:.2f}",
+        "mad_degenerate": "true" if mad_degenerate else "false",
+        "scaled_mad": f"{scaled_mean_ad:.2f}",
         "iqr_upper": f"{upper_fence:.2f}",
         "p95": f"{p95:.2f}",
     }
@@ -466,7 +478,45 @@ class DarkPatternLedger:
 
         # 6. Multi-method consensus for extreme outlier flooding
         if peer_billed_amounts:
+            if len(peer_billed_amounts) < 4:
+                hits.append(
+                    self.record_loud_hit(
+                        LoudTrapHit(
+                            trap_category="OUTLIER_FLOOD",
+                            signal_code="INSUFFICIENT_BASELINE",
+                            insurer_name=rec.insurer_name,
+                            service_date=rec.service_date,
+                            medical_code=rec.medical_code,
+                            carc_code=carc,
+                            redos_flag=False,
+                            message=(
+                                f"Peer baseline too small to score (n={len(peer_billed_amounts)} < 4); "
+                                "cell not scored rather than silently skipped"
+                            ),
+                            metadata={"peer_count": str(len(peer_billed_amounts))},
+                        )
+                    )
+                )
             is_outlier, stats = mad_and_iqr_consensus(peer_billed_amounts, rec.billed_amount)
+            if stats.get("mad_degenerate") == "true":
+                hits.append(
+                    self.record_loud_hit(
+                        LoudTrapHit(
+                            trap_category="OUTLIER_FLOOD",
+                            signal_code="MAD_DEGENERATE",
+                            insurer_name=rec.insurer_name,
+                            service_date=rec.service_date,
+                            medical_code=rec.medical_code,
+                            carc_code=carc,
+                            redos_flag=False,
+                            message=(
+                                "MAD collapsed to 0 (over half the cell shares one value); "
+                                f"scaled MeanAD substitute={stats.get('scaled_mad')} applied"
+                            ),
+                            metadata=stats,
+                        )
+                    )
+                )
             if is_outlier:
                 hits.append(
                     self.record_loud_hit(

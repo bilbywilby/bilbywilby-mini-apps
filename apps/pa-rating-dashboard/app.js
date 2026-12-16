@@ -302,11 +302,19 @@ export function madConsensus(values, target) {
   const upperFence = q3 + 1.5 * (q3 - q1);
   const p95 = vals[Math.min(n - 1, Math.ceil(0.95 * n) - 1)];
   const tgt = Number(target) || 0;
+  const madDegenerate = mad === 0;
+  let scaledMad = 0;
+  let effectiveMad = mad;
+  if (madDegenerate) {
+    const meanAd = vals.reduce((s, v) => s + Math.abs(v - median), 0) / n;
+    scaledMad = meanAd * 1.2533;
+    effectiveMad = scaledMad;
+  }
   let votes = 0;
-  if (mad > 0 && Math.abs((0.6745 * (tgt - median)) / mad) > 3.5) votes++;
+  if (effectiveMad > 0 && Math.abs((0.6745 * (tgt - median)) / effectiveMad) > 3.5) votes++;
   if (upperFence > 0 && tgt > upperFence) votes++;
   if (p95 > 0 && tgt > p95 * 2.5) votes++;
-  return { flagged: votes >= 2, votes, median, mad, iqrUpper: upperFence, p95 };
+  return { flagged: votes >= 2, votes, median, mad, madDegenerate, scaledMad, iqrUpper: upperFence, p95 };
 }
 export function auditClaimJs(rec, peerBilled, seenHashes) {
   const hits = [];
@@ -342,7 +350,13 @@ export function auditClaimJs(rec, peerBilled, seenHashes) {
     add('TEMPORAL_MISMATCH', 'RULE_WINDOW_MISMATCH', `Service date ${rec.service_date} outside rule window [${eff}, ${exp}] (${rec.rules_version || 'PY2027-v1'})`, false);
   }
   if (Array.isArray(peerBilled) && peerBilled.length) {
+    if (peerBilled.length < 4) {
+      add('OUTLIER_FLOOD', 'INSUFFICIENT_BASELINE', `Peer baseline too small to score (n=${peerBilled.length} < 4); cell not scored rather than silently skipped`, false, { peer_count: peerBilled.length });
+    }
     const cons = madConsensus(peerBilled, billed);
+    if (cons.madDegenerate) {
+      add('OUTLIER_FLOOD', 'MAD_DEGENERATE', `MAD collapsed to 0 (over half the cell shares one value); scaled MeanAD substitute=${Math.round(cons.scaledMad * 100) / 100} applied`, false, cons);
+    }
     if (cons.flagged) add('OUTLIER_FLOOD', 'CONSENSUS_OUTLIER_FLAG', `Multi-method consensus flagged billed=${billed}`, false, cons);
   }
   return { hits, hash, seen };
