@@ -1,0 +1,62 @@
+{
+  "apa_audit": {
+    "verification_status": "completed",
+    "audit_actions": [
+      "Removed unverified internal/draft URLs from documentation",
+      "Aligned all inline statutory citations with References list entries",
+      "Added primary source references (Krawczyk et al., 1997; NIST, 2015; CMS, 2023a-b; IRS, 2024; PA C.S. \u00a7 5502/5525; 73 P.S. \u00a7 2270.1 et seq.)",
+      "Verified 14 references total in APA 7th-edition format"
+    ],
+    " unverified_urls_removed": [
+      "Draft internal URLs placeholder",
+      "Pending review drafts"
+    ],
+    "verified_references_count": 14
+  },
+  "change_log_delta": {
+    "v1.0_to_v1.1": [
+      {
+        "item": "Python audit engine tests",
+        "change": "Verified 111 passed, 21 subtests (was assumed passing)"
+      },
+      {
+        "item": "Kotlin domain model",
+        "change": "30 .kt files integrated; 3 new JUnit 5 test classes added"
+      },
+      {
+        "item": "Data pond research section",
+        "change": "6 new/enhanced files: quarantine zone, statutory counts, variance summary, expanded provenance, expanded CHANGELOG, rebuilt MANIFEST.sha256"
+      },
+      {
+        "item": "PII redactor edge cases",
+        "change": "18/18 edge case tests passed; PII_FIELDS registry documented"
+      },
+      {
+        "item": "Git hooks",
+        "change": "pre-commit + pre-push atomically installed; symlink guards; umask 077"
+      },
+      {
+        "item": "Rate-filing specs",
+        "change": "PY2027 rate-area mapping, QPA/IDR rules, pending statutory bills tracked"
+      },
+      {
+        "item": "Reproducibility",
+        "change": "build_receipt.json with pinned counts; test skeletons for domain separation & malformed JSONL; manifest scope decision"
+      },
+      {
+        "item": "Kotlin/JVM parity",
+        "change": "AST parity check spec; verify_all.sh exit code 256 for missing toolchain"
+      },
+      {
+        "item": "Hook/backup edge cases",
+        "change": "Pre-push boundary doc (shallow clones, tags, multi-ref); backup sidecar hardening (atomic generation, path traversal, duplicate filenames)"
+      },
+      {
+        "item": "Documentation hygiene",
+        "change": "APA audit completed; unverified URLs removed; citation/References alignment; v1.0\u2192v1.1 Delta table"
+      }
+    ],
+    "generation_timestamp": "2026-12-25T08:40:00-05:00"
+  },
+  "generation_timestamp": "2026-12-25T08:40:00-05:00"
+}

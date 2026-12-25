@@ -1,0 +1,3 @@
+{"claim_id": "CLM-DEMO-1", "patient_id": "PT-DEMO-1", "statute_domain": "FDCPA", "statute_ref": "15 U.S.C. 1692g", "billed_amount": "110.00", "benchmark_amount": "100.00", "collector_role": "third_party_agency", "notes": "Synthetic demo row"}
+{"claim_id": "CLM-DEMO-2", "patient_id": "PT-DEMO-2", "statute_domain": "NSA", "statute_ref": "42 U.S.C. 300gg-111", "billed_amount": "125.00", "benchmark_amount": "100.00", "service_category": "emergency", "qpa_decimal": "95.00"}
+{"claim_id": "CLM-DEMO-3", "patient_id": "PT-DEMO-3", "statute_domain": "IRC_501R", "statute_ref": "26 U.S.C. 501(r)", "billed_amount": "200.00", "benchmark_amount": "100.00", "fap_screening_status": "not_documented"}
