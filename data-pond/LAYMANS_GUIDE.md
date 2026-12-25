@@ -1,6 +1,6 @@
 # Layman's Guide: What Each Primary Source Can Tell or Do
 
-Verified 2026-12-25. Plain-English summaries of 54 approved primary sources.
+Verified 2026-12-25. Plain-English summaries of 61 approved primary sources.
 Use the source ID (e.g., `PS-001`) to look up the full APA 7th-edition citation in `APA_REFERENCE_LIST.md`.
 
 
@@ -133,6 +133,14 @@ Use the source ID (e.g., `PS-001`) to look up the full APA 7th-edition citation 
 - **What you can do with it:** Use to align in-app terminology with DHS's own plain-language definitions.
 - **Best for:** UX writers, consumer support
 - **APA 7th citation:** Pennsylvania Department of Human Services (2026). Medicaid and CHIP renewal glossary. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-glossary.
+
+### [PS-055] Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3)
+
+- **In plain English, what it is:** The official Pennsylvania regulation governing MA and CHIP appeal filing windows.
+- **What it can tell you:** 30 days from written notice, 60 days for no notice or agency inaction, 6 months for omitted appeal rights or agency error, plus the signed-affidavit exception.
+- **What you can do with it:** Use as the authoritative notice-date clock source for PA MA/CHIP appeal deadline engines.
+- **Best for:** Legal reviewers, appeals staff, auditors
+- **APA 7th citation:** Pennsylvania Code and Bulletin (2026). Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3). Commonwealth of Pennsylvania. https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html.
 
 
 ## Pennsylvania CHIP & Children's Coverage
@@ -343,6 +351,38 @@ Use the source ID (e.g., `PS-001`) to look up the full APA 7th-edition citation 
 - **Best for:** Beneficiaries, SHIP counselors, navigators
 - **APA 7th citation:** Centers for Medicare & Medicaid Services (2026). Medicare & You 2027. CMS. https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf.
 
+### [PS-056] 42 CFR § 405.942: Time frame for filing a request for a redetermination
+
+- **In plain English, what it is:** The federal regulation setting the 120-day Original Medicare redetermination window.
+- **What it can tell you:** 120 calendar days from receipt of initial determination, with receipt presumed 5 calendar days after notice date unless evidence rebuts the presumption.
+- **What you can do with it:** Use as the receipt-date clock authority (including the 5-day mail offset) for Medicare Level 1 appeals.
+- **Best for:** Legal reviewers, appeals staff, auditors
+- **APA 7th citation:** Electronic Code of Federal Regulations (2026). 42 CFR § 405.942: Time frame for filing a request for a redetermination. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942.
+
+### [PS-057] 42 CFR § 405.962: Timeframe for filing a request for a reconsideration
+
+- **In plain English, what it is:** The federal regulation setting the QIC reconsideration filing window for Original Medicare.
+- **What it can tell you:** The 180-day Level 2 QIC reconsideration deadline and the 5-day presumed receipt offset.
+- **What you can do with it:** Use as the authority for Medicare Level 2 external/reconsideration clocks.
+- **Best for:** Legal reviewers, appeals staff
+- **APA 7th citation:** Electronic Code of Federal Regulations (2026). 42 CFR § 405.962: Timeframe for filing a request for a reconsideration. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962.
+
+### [PS-058] 42 CFR § 435.916: Periodic renewal of Medicaid eligibility
+
+- **In plain English, what it is:** The federal Medicaid renewal rule including the 90-day missed-paperwork reconsideration period.
+- **What it can tell you:** States must reconsider eligibility without a new application if the renewal form is returned within 90 days after termination (or longer if elected by the state).
+- **What you can do with it:** Use for missed-renewal reopening logic distinct from a formal appeal.
+- **Best for:** Caseworkers, eligibility engines, auditors
+- **APA 7th citation:** Electronic Code of Federal Regulations (2026). 42 CFR § 435.916: Periodic renewal of Medicaid eligibility. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916.
+
+### [PS-059] 45 CFR § 155.520: Appeal requests (Exchange eligibility appeals)
+
+- **In plain English, what it is:** The federal ACA rule governing Exchange eligibility appeal filing windows.
+- **What it can tell you:** 90 days from the notice of eligibility determination to request an appeal with the Exchange or appeals entity.
+- **What you can do with it:** Use as the final-determination-date clock authority for Pennie eligibility appeals.
+- **Best for:** Legal reviewers, navigators, auditors
+- **APA 7th citation:** Electronic Code of Federal Regulations (2026). 45 CFR § 155.520: Appeal requests (Exchange eligibility appeals). eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520.
+
 
 ## Pennsylvania Insurance Statutes & Disclosures
 
@@ -452,4 +492,20 @@ Use the source ID (e.g., `PS-001`) to look up the full APA 7th-edition citation 
 - **What you can do with it:** Link from consumer guidance to the official portal and use it to explain where contact data must be kept current.
 - **Best for:** Consumers, caseworkers, navigators
 - **APA 7th citation:** Pennsylvania Department of Human Services (2026). COMPASS: Apply for and manage human services benefits online. Commonwealth of Pennsylvania. https://www.compass.dhs.pa.gov/home/#/.
+
+### [PS-060] Federal District Court Review (Medicare amount in controversy)
+
+- **In plain English, what it is:** Official CMS page stating the annual Medicare judicial-review amount-in-controversy threshold.
+- **What it can tell you:** $1,960 for calendar year 2026 and $2,000 for calendar year 2027 for Level 5 federal district court review.
+- **What you can do with it:** Use to enforce the 2027 AIC cutover in Medicare appeal validation rules.
+- **Best for:** Legal reviewers, appeals staff, auditors
+- **APA 7th citation:** Centers for Medicare & Medicaid Services (2026). Federal District Court Review (Medicare amount in controversy). CMS. https://cms.gov/medicare/appeals-and-grievances/mmcag/fed.
+
+### [PS-061] Third Level of Appeal: Decision by OMHA Administrative Law Judge
+
+- **In plain English, what it is:** Official CMS page stating the ALJ-level amount-in-controversy threshold.
+- **What it can tell you:** $200 amount in controversy for 2026 and 2027 for Medicare Level 3 ALJ hearings.
+- **What you can do with it:** Use to verify Level 3 ALJ AIC thresholds in 2027 rule engines.
+- **Best for:** Legal reviewers, appeals staff, auditors
+- **APA 7th citation:** Centers for Medicare & Medicaid Services (2026). Third Level of Appeal: Decision by OMHA Administrative Law Judge. CMS. https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing.
 

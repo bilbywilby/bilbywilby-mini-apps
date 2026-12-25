@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [13 0 R 24 0 R 33 0 R 44 0 R] /Count 4 >>
+<< /Type /Pages /Kids [13 0 R 24 0 R 33 0 R 44 0 R 48 0 R] /Count 5 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -19,7 +19,7 @@ BT /F2 9.0 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.00 752.00 Tm (Data Pond - Pennsylvani
 0.7 0.7 0.7 RG 0.6 w 54.0 744.00 m 558.0 744.00 l S
 BT /F2 20.0 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 732.00 Tm (Pennsylvania Medicaid / Medical Assistance \(PA DHS\)) Tj ET
 0.7 0.7 0.7 RG 0.6 w 54.0 706.00 m 558.0 706.00 l S
-BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 690.00 Tm (16 approved primary sources | APA 7th edition | Verified 2026-12-25) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 690.00 Tm (17 approved primary sources | APA 7th edition | Verified 2026-12-25) Tj ET
 BT /F2 10.5 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 676.50 Tm ([PS-001]  Changes coming to Medicaid in Pennsylvania) Tj ET
 BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 661.50 Tm (APA 7th: ) Tj ET
 BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 94.50 661.50 Tm (Pennsylvania Department of Human Services \(2026\). Changes coming to Medicaid in Pennsylvania.) Tj ET
@@ -91,7 +91,7 @@ BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 82.50 Tm (date-calculation test ca
 BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 69.50 Tm (Best for: ) Tj ET
 BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 69.50 Tm (Consumers, benefits navigators, QA engineers) Tj ET
 0.7 0.7 0.7 RG 0.6 w 54.0 42.00 m 558.0 42.00 l S
-BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (01-pa-medicaid-ma  |  Page 1 of 4) Tj ET
+BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (01-pa-medicaid-ma  |  Page 1 of 5) Tj ET
 endstream
 endobj
 6 0 obj
@@ -197,7 +197,7 @@ BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 118.00 Tm (Caseworkers, eligibilit
 BT /F2 8.5 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 105.00 Tm (URL: ) Tj ET
 BT /F1 8.5 Tf 0.05 0.35 0.70 rg 1 0 0 1 82.00 105.00 Tm (https://www.pa.gov/agencies/dhs/resources/snap/noncitizen-eligibility) Tj ET
 0.7 0.7 0.7 RG 0.6 w 54.0 42.00 m 558.0 42.00 l S
-BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (01-pa-medicaid-ma  |  Page 2 of 4) Tj ET
+BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (01-pa-medicaid-ma  |  Page 2 of 5) Tj ET
 endstream
 endobj
 15 0 obj
@@ -310,7 +310,7 @@ BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 86.00 Tm (these annual dollar limi
 BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 73.00 Tm (Best for: ) Tj ET
 BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 73.00 Tm (Eligibility engines, consumers, analysts) Tj ET
 0.7 0.7 0.7 RG 0.6 w 54.0 42.00 m 558.0 42.00 l S
-BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (01-pa-medicaid-ma  |  Page 3 of 4) Tj ET
+BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (01-pa-medicaid-ma  |  Page 3 of 5) Tj ET
 endstream
 endobj
 26 0 obj
@@ -414,7 +414,7 @@ BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 144.00 Tm (UX writers, consumer su
 BT /F2 8.5 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 131.00 Tm (URL: ) Tj ET
 BT /F1 8.5 Tf 0.05 0.35 0.70 rg 1 0 0 1 82.00 131.00 Tm (https://pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-glossary) Tj ET
 0.7 0.7 0.7 RG 0.6 w 54.0 42.00 m 558.0 42.00 l S
-BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (01-pa-medicaid-ma  |  Page 4 of 4) Tj ET
+BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (01-pa-medicaid-ma  |  Page 4 of 5) Tj ET
 endstream
 endobj
 35 0 obj
@@ -447,55 +447,95 @@ endobj
 44 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 34 0 R /Annots [35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R] >>
 endobj
+45 0 obj
+<< /Length 2426 >>
+stream
+BT /F2 9.0 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.00 752.00 Tm (Data Pond - Pennsylvania Medicaid / Medical Assistance \(PA DHS\)) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 744.00 m 558.0 744.00 l S
+BT /F2 10.5 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 732.00 Tm ([PS-055]  Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings \(§ 275.3\)) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 717.00 Tm (APA 7th: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 94.50 717.00 Tm (Pennsylvania Code and Bulletin \(2026\). Pennsylvania Code Title 55, Chapter 275: Appeals and Fair) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 704.00 Tm (Hearings \(§ 275.3\). Commonwealth of Pennsylvania.) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 691.00 Tm (https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html.) Tj ET
+BT /F1 4.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 678.00 Tm () Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 670.00 Tm (In plain English, what it is: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 189.00 670.00 Tm (The official Pennsylvania regulation governing MA and CHIP appeal filing windows.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 657.00 Tm (What it can tell you: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 153.00 657.00 Tm (30 days from written notice, 60 days for no notice or agency inaction, 6 months for) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 644.00 Tm (omitted appeal rights or agency error, plus the signed-affidavit exception.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 631.00 Tm (What you can do with it: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 166.50 631.00 Tm (Use as the authoritative notice-date clock source for PA MA/CHIP appeal deadline) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 618.00 Tm (engines.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 605.00 Tm (Best for: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 605.00 Tm (Legal reviewers, appeals staff, auditors) Tj ET
+BT /F2 8.5 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 592.00 Tm (URL: ) Tj ET
+BT /F1 8.5 Tf 0.05 0.35 0.70 rg 1 0 0 1 82.00 592.00 Tm (https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 42.00 m 558.0 42.00 l S
+BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (01-pa-medicaid-ma  |  Page 5 of 5) Tj ET
+endstream
+endobj
+46 0 obj
+<< /Type /Annot /Subtype /Link /Rect [54.00 689.00 558.00 702.00] /Border [0 0 0] /A << /S /URI /URI (https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html) >> >>
+endobj
+47 0 obj
+<< /Type /Annot /Subtype /Link /Rect [82.00 590.00 568.20 602.50] /Border [0 0 0] /A << /S /URI /URI (https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html) >> >>
+endobj
+48 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 45 0 R /Annots [46 0 R 47 0 R] >>
+endobj
 xref
-0 45
+0 49
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
-0000000143 00000 n 
-0000000240 00000 n 
-0000000342 00000 n 
-0000009248 00000 n 
-0000009440 00000 n 
-0000009632 00000 n 
-0000009824 00000 n 
-0000010016 00000 n 
-0000010247 00000 n 
-0000010478 00000 n 
-0000010709 00000 n 
-0000010901 00000 n 
-0000019514 00000 n 
-0000019745 00000 n 
-0000019976 00000 n 
-0000020207 00000 n 
-0000020404 00000 n 
-0000020601 00000 n 
-0000020781 00000 n 
-0000020961 00000 n 
-0000021156 00000 n 
-0000021351 00000 n 
-0000021562 00000 n 
-0000030721 00000 n 
-0000030856 00000 n 
-0000031159 00000 n 
-0000031346 00000 n 
-0000031599 00000 n 
-0000031784 00000 n 
-0000032077 00000 n 
-0000032235 00000 n 
-0000032432 00000 n 
-0000040542 00000 n 
-0000040700 00000 n 
-0000040924 00000 n 
-0000041185 00000 n 
-0000041393 00000 n 
-0000041631 00000 n 
-0000041815 00000 n 
-0000041999 00000 n 
-0000042217 00000 n 
-0000042435 00000 n 
+0000000150 00000 n 
+0000000247 00000 n 
+0000000349 00000 n 
+0000009255 00000 n 
+0000009447 00000 n 
+0000009639 00000 n 
+0000009831 00000 n 
+0000010023 00000 n 
+0000010254 00000 n 
+0000010485 00000 n 
+0000010716 00000 n 
+0000010908 00000 n 
+0000019521 00000 n 
+0000019752 00000 n 
+0000019983 00000 n 
+0000020214 00000 n 
+0000020411 00000 n 
+0000020608 00000 n 
+0000020788 00000 n 
+0000020968 00000 n 
+0000021163 00000 n 
+0000021358 00000 n 
+0000021569 00000 n 
+0000030728 00000 n 
+0000030863 00000 n 
+0000031166 00000 n 
+0000031353 00000 n 
+0000031606 00000 n 
+0000031791 00000 n 
+0000032084 00000 n 
+0000032242 00000 n 
+0000032439 00000 n 
+0000040549 00000 n 
+0000040707 00000 n 
+0000040931 00000 n 
+0000041192 00000 n 
+0000041400 00000 n 
+0000041638 00000 n 
+0000041822 00000 n 
+0000042006 00000 n 
+0000042224 00000 n 
+0000042442 00000 n 
+0000042653 00000 n 
+0000045131 00000 n 
+0000045367 00000 n 
+0000045603 00000 n 
 trailer
-<< /Size 45 /Root 1 0 R >>
+<< /Size 49 /Root 1 0 R >>
 startxref
-42646
+45765
 %%EOF

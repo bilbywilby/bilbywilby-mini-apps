@@ -1,6 +1,6 @@
 # Keystone Health Primary Source Data Pond
 
-**54 approved primary sources** · APA 7th edition · Verified 2026-12-25
+**61 approved primary sources** · APA 7th edition · Verified 2026-12-25
 
 Every entry is an official government, statutory, regulatory, or standards-body source
 with an APA 7th-edition reference, a clickable URL, and a plain-language explanation of
@@ -20,12 +20,12 @@ what the source can tell you and what you can do with it.
 
 | Category | Sources | Focus |
 |---|---:|---|
-| `01-pa-medicaid-ma` | 16 | Pennsylvania Medicaid / Medical Assistance (PA DHS) |
+| `01-pa-medicaid-ma` | 17 | Pennsylvania Medicaid / Medical Assistance (PA DHS) |
 | `02-pa-chip` | 4 | Pennsylvania CHIP & Children's Coverage |
 | `03-pennie-marketplace` | 9 | Pennie Marketplace, Subsidies & Tax Reconciliation |
-| `04-federal-statutes-regulations` | 12 | Federal Statutes, Regulations & CMS Guidance |
+| `04-federal-statutes-regulations` | 16 | Federal Statutes, Regulations & CMS Guidance |
 | `05-pa-insurance-statutes` | 3 | Pennsylvania Insurance Statutes & Disclosures |
-| `06-medicare-and-standards` | 10 | Medicare, Cryptographic & Linux Forensics Standards |
+| `06-medicare-and-standards` | 12 | Medicare, Cryptographic & Linux Forensics Standards |
 
 ## Export & Print All as PDFs
 

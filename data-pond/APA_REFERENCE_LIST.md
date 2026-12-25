@@ -1,20 +1,26 @@
 # APA 7th-Edition Reference List
 
-Verified 2026-12-25. 54 approved primary sources, alphabetized by authoring body.
+Verified 2026-12-25. 61 approved primary sources, alphabetized by authoring body.
 Every entry is clickable and cross-referenced by ID in `primary_sources.json` and `LAYMANS_GUIDE.md`.
 
 - **[PS-031]** Centers for Medicare & Medicaid Services (2025). Community engagement requirement for certain individuals (CMS-2454-IFC) overview slide deck. Medicaid.gov. https://medicaid.gov/medicaid/downloads/ce-requirement-ifc-deck.pdf.
 - **[PS-020]** Centers for Medicare & Medicaid Services (2026). CHIP eligibility and enrollment. Medicaid.gov. https://medicaid.gov/chip/chip-eligibility-enrollment.
+- **[PS-060]** Centers for Medicare & Medicaid Services (2026). Federal District Court Review (Medicare amount in controversy). CMS. https://cms.gov/medicare/appeals-and-grievances/mmcag/fed.
 - **[PS-045]** Centers for Medicare & Medicaid Services (2026). Joining a health or drug plan. Medicare.gov. https://medicare.gov/joining-a-health-or-drug-plan.
 - **[PS-041]** Centers for Medicare & Medicaid Services (2026). Medicare & You 2027. CMS. https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf.
 - **[PS-037]** Centers for Medicare & Medicaid Services (2026). No Surprises Act: How to get help and file a complaint. CMS. https://cms.gov/files/document/nsa-helpdesk.pdf.
 - **[PS-028]** Centers for Medicare & Medicaid Services (2026). Summary of Benefits & Coverage & Uniform Glossary. CMS. https://cms.gov/marketplace/health-plans-issuers/summary-benefits-coverage.
 - **[PS-038]** Centers for Medicare & Medicaid Services (2026). The No Surprises Act at a glance: Protecting consumers against unexpected medical bills. CMS. https://cms.gov/files/document/nsa-at-a-glance.pdf.
+- **[PS-061]** Centers for Medicare & Medicaid Services (2026). Third Level of Appeal: Decision by OMHA Administrative Law Judge. CMS. https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing.
 - **[PS-032]** Centers for Medicare & Medicaid Services (2026). Working Families Tax Cut legislation: Summary of Medicaid and CHIP provisions. Medicaid.gov. https://medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf.
+- **[PS-056]** Electronic Code of Federal Regulations (2026). 42 CFR § 405.942: Time frame for filing a request for a redetermination. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942.
+- **[PS-057]** Electronic Code of Federal Regulations (2026). 42 CFR § 405.962: Timeframe for filing a request for a reconsideration. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962.
+- **[PS-058]** Electronic Code of Federal Regulations (2026). 42 CFR § 435.916: Periodic renewal of Medicaid eligibility. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916.
 - **[PS-036]** Electronic Code of Federal Regulations (2026). 45 CFR Part 149: No Surprises Act consumer protections. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149.
 - **[PS-033]** Electronic Code of Federal Regulations (2026). 45 CFR § 147.102: Fair health insurance premiums. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102.
 - **[PS-034]** Electronic Code of Federal Regulations (2026). 45 CFR § 147.136: Internal claims and appeals and external review processes. eCFR (GovInfo / National Archives). https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136.
 - **[PS-035]** Electronic Code of Federal Regulations (2026). 45 CFR § 149.140: Methodology for calculating qualifying payment amount. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-B/section-149.140.
+- **[PS-059]** Electronic Code of Federal Regulations (2026). 45 CFR § 155.520: Appeal requests (Exchange eligibility appeals). eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520.
 - **[PS-052]** freedesktop.org (2026). systemd.socket(5): socket unit configuration. freedesktop.org. https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html.
 - **[PS-029]** HealthCare.gov (2026). Summary of Benefits and Coverage. Centers for Medicare & Medicaid Services. https://healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage.
 - **[PS-027]** Internal Revenue Service (2026). Repayment caps eliminated for excess advance payments of the Premium Tax Credit. IRS. https://irs.gov/tax-professionals/eitc-central/repayment-caps-eliminated-for-excess-advance-payments-of-the-premium-tax-credit.
@@ -26,6 +32,7 @@ Every entry is clickable and cross-referenced by ID in `primary_sources.json` an
 - **[PS-046]** National Institute of Standards and Technology (2015). FIPS Publication 180-4: Secure Hash Standard (SHS). NIST. https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf.
 - **[PS-039]** Office of the Law Revision Counsel, U.S. House of Representatives (2026). 29 U.S.C. § 1132: Civil enforcement (ERISA). United States Code. https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim).
 - **[PS-021]** Pennie (2026). What's new: Changes for Pennie enrollees. Pennie (Pennsylvania Health Insurance Exchange). https://pennie.com/whatsnew.
+- **[PS-055]** Pennsylvania Code and Bulletin (2026). Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3). Commonwealth of Pennsylvania. https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html.
 - **[PS-018]** Pennsylvania Department of Human Services (2026). Apply for children's health care. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/apply-for-childrens-health-care.
 - **[PS-004]** Pennsylvania Department of Human Services (2026). Be ready, stay covered: Shapiro administration helps Medicaid recipients maintain coverage. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/newsroom/be-ready--stay-covered--shapiro-admin-medicaid-recipients-mainta.
 - **[PS-001]** Pennsylvania Department of Human Services (2026). Changes coming to Medicaid in Pennsylvania. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes.

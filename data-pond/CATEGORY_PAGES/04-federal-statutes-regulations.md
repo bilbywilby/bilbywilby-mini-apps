@@ -1,6 +1,6 @@
 # Federal Statutes, Regulations & CMS Guidance
 
-Primary Source Data Pond · 12 sources · Verified 2026-12-25
+Primary Source Data Pond · 16 sources · Verified 2026-12-25
 
 | ID | Source (APA 7th) | Plain-English Use |
 |---|---|---|
@@ -16,6 +16,10 @@ Primary Source Data Pond · 12 sources · Verified 2026-12-25
 | PS-039 | Office of the Law Revision Counsel, U.S. House of Representatives (2026). 29 U.S.C. § 1132: Civil enforcement (ERISA). United States Code. https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim). | Who can sue to enforce ERISA plan benefits and what remedies are available for self-funded plans. Cite when explaining why self-funded ERISA plans fall outside Pennsylvania state external-review rules. |
 | PS-040 | Internal Revenue Service (2026). Requirements for 501(c)(3) hospitals under the Affordable Care Act: Section 501(r). IRS. https://irs.gov/charities-non-profits/charitable-organizations/requirements-for-501c3-hospitals-under-the-affordable-care-act-section-501r. | Community health needs assessments, financial assistance policies, emergency medical care policies, billing limits, and billing/collections practices. Use as the authority for hospital financial-assistance and billing audits under IRC § 501(r). |
 | PS-041 | Centers for Medicare & Medicaid Services (2026). Medicare & You 2027. CMS. https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf. | 2027 Medicare benefits, costs, coverage choices, and the October 15–December 7, 2026 open enrollment window. Use as the authoritative annual consumer handbook for Medicare counseling. |
+| PS-056 | Electronic Code of Federal Regulations (2026). 42 CFR § 405.942: Time frame for filing a request for a redetermination. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942. | 120 calendar days from receipt of initial determination, with receipt presumed 5 calendar days after notice date unless evidence rebuts the presumption. Use as the receipt-date clock authority (including the 5-day mail offset) for Medicare Level 1 appeals. |
+| PS-057 | Electronic Code of Federal Regulations (2026). 42 CFR § 405.962: Timeframe for filing a request for a reconsideration. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962. | The 180-day Level 2 QIC reconsideration deadline and the 5-day presumed receipt offset. Use as the authority for Medicare Level 2 external/reconsideration clocks. |
+| PS-058 | Electronic Code of Federal Regulations (2026). 42 CFR § 435.916: Periodic renewal of Medicaid eligibility. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916. | States must reconsider eligibility without a new application if the renewal form is returned within 90 days after termination (or longer if elected by the state). Use for missed-renewal reopening logic distinct from a formal appeal. |
+| PS-059 | Electronic Code of Federal Regulations (2026). 45 CFR § 155.520: Appeal requests (Exchange eligibility appeals). eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520. | 90 days from the notice of eligibility determination to request an appeal with the Exchange or appeals entity. Use as the final-determination-date clock authority for Pennie eligibility appeals. |
 
 ## Individual Source Notes
 
@@ -114,4 +118,36 @@ Primary Source Data Pond · 12 sources · Verified 2026-12-25
 - **What you can do with it:** Use as the authoritative annual consumer handbook for Medicare counseling.
 - **Best for:** Beneficiaries, SHIP counselors, navigators
 - **APA 7th:** Centers for Medicare & Medicaid Services (2026). Medicare & You 2027. CMS. https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf.
+
+### PS-056 — 42 CFR § 405.942: Time frame for filing a request for a redetermination
+
+- **What it is:** The federal regulation setting the 120-day Original Medicare redetermination window.
+- **What it can tell you:** 120 calendar days from receipt of initial determination, with receipt presumed 5 calendar days after notice date unless evidence rebuts the presumption.
+- **What you can do with it:** Use as the receipt-date clock authority (including the 5-day mail offset) for Medicare Level 1 appeals.
+- **Best for:** Legal reviewers, appeals staff, auditors
+- **APA 7th:** Electronic Code of Federal Regulations (2026). 42 CFR § 405.942: Time frame for filing a request for a redetermination. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942.
+
+### PS-057 — 42 CFR § 405.962: Timeframe for filing a request for a reconsideration
+
+- **What it is:** The federal regulation setting the QIC reconsideration filing window for Original Medicare.
+- **What it can tell you:** The 180-day Level 2 QIC reconsideration deadline and the 5-day presumed receipt offset.
+- **What you can do with it:** Use as the authority for Medicare Level 2 external/reconsideration clocks.
+- **Best for:** Legal reviewers, appeals staff
+- **APA 7th:** Electronic Code of Federal Regulations (2026). 42 CFR § 405.962: Timeframe for filing a request for a reconsideration. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962.
+
+### PS-058 — 42 CFR § 435.916: Periodic renewal of Medicaid eligibility
+
+- **What it is:** The federal Medicaid renewal rule including the 90-day missed-paperwork reconsideration period.
+- **What it can tell you:** States must reconsider eligibility without a new application if the renewal form is returned within 90 days after termination (or longer if elected by the state).
+- **What you can do with it:** Use for missed-renewal reopening logic distinct from a formal appeal.
+- **Best for:** Caseworkers, eligibility engines, auditors
+- **APA 7th:** Electronic Code of Federal Regulations (2026). 42 CFR § 435.916: Periodic renewal of Medicaid eligibility. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916.
+
+### PS-059 — 45 CFR § 155.520: Appeal requests (Exchange eligibility appeals)
+
+- **What it is:** The federal ACA rule governing Exchange eligibility appeal filing windows.
+- **What it can tell you:** 90 days from the notice of eligibility determination to request an appeal with the Exchange or appeals entity.
+- **What you can do with it:** Use as the final-determination-date clock authority for Pennie eligibility appeals.
+- **Best for:** Legal reviewers, navigators, auditors
+- **APA 7th:** Electronic Code of Federal Regulations (2026). 45 CFR § 155.520: Appeal requests (Exchange eligibility appeals). eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520.
 

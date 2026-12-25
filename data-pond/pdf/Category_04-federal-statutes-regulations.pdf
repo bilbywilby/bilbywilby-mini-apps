@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [14 0 R 25 0 R 34 0 R] /Count 3 >>
+<< /Type /Pages /Kids [14 0 R 25 0 R 35 0 R 44 0 R] /Count 4 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -19,7 +19,7 @@ BT /F2 9.0 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.00 752.00 Tm (Data Pond - Federal Sta
 0.7 0.7 0.7 RG 0.6 w 54.0 744.00 m 558.0 744.00 l S
 BT /F2 20.0 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 732.00 Tm (Federal Statutes, Regulations & CMS Guidance) Tj ET
 0.7 0.7 0.7 RG 0.6 w 54.0 706.00 m 558.0 706.00 l S
-BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 690.00 Tm (12 approved primary sources | APA 7th edition | Verified 2026-12-25) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 690.00 Tm (16 approved primary sources | APA 7th edition | Verified 2026-12-25) Tj ET
 BT /F2 10.5 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 676.50 Tm ([PS-030]  Public Law 119-21 \(H.R. 1\), enacted July 4, 2025) Tj ET
 BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 661.50 Tm (APA 7th: ) Tj ET
 BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 94.50 661.50 Tm (United States Congress \(2025\). Public Law 119-21 \(H.R. 1\), enacted July 4, 2025. GovInfo.) Tj ET
@@ -91,7 +91,7 @@ BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 95.50 Tm (Actuaries, rate-filing r
 BT /F2 8.5 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 82.50 Tm (URL: ) Tj ET
 BT /F1 8.5 Tf 0.05 0.35 0.70 rg 1 0 0 1 82.00 82.50 Tm (https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102) Tj ET
 0.7 0.7 0.7 RG 0.6 w 54.0 42.00 m 558.0 42.00 l S
-BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (04-federal-statutes-regulations  |  Page 1 of 3) Tj ET
+BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (04-federal-statutes-regulations  |  Page 1 of 4) Tj ET
 endstream
 endobj
 6 0 obj
@@ -204,7 +204,7 @@ BT /F1 4.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 77.00 Tm () Tj ET
 BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 69.00 Tm (In plain English, what it is: ) Tj ET
 BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 189.00 69.00 Tm (Short federal consumer fact sheet summarizing No Surprises Act protections and) Tj ET
 0.7 0.7 0.7 RG 0.6 w 54.0 42.00 m 558.0 42.00 l S
-BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (04-federal-statutes-regulations  |  Page 2 of 3) Tj ET
+BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (04-federal-statutes-regulations  |  Page 2 of 4) Tj ET
 endstream
 endobj
 16 0 obj
@@ -238,7 +238,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R /Annots [16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R] >>
 endobj
 26 0 obj
-<< /Length 7241 >>
+<< /Length 8556 >>
 stream
 BT /F2 9.0 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.00 752.00 Tm (Data Pond - Federal Statutes, Regulations & CMS Guidance) Tj ET
 0.7 0.7 0.7 RG 0.6 w 54.0 744.00 m 558.0 744.00 l S
@@ -306,8 +306,19 @@ BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 200.00 Tm (Best for: ) Tj ET
 BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 200.00 Tm (Beneficiaries, SHIP counselors, navigators) Tj ET
 BT /F2 8.5 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 187.00 Tm (URL: ) Tj ET
 BT /F1 8.5 Tf 0.05 0.35 0.70 rg 1 0 0 1 82.00 187.00 Tm (https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf) Tj ET
+BT /F2 10.5 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 167.00 Tm ([PS-056]  42 CFR § 405.942: Time frame for filing a request for a redetermination) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 152.00 Tm (APA 7th: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 94.50 152.00 Tm (Electronic Code of Federal Regulations \(2026\). 42 CFR § 405.942: Time frame for filing a request for a) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 139.00 Tm (redetermination. eCFR \(GovInfo / National Archives\). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/p) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 126.00 Tm (art-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942.) Tj ET
+BT /F1 4.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 113.00 Tm () Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 105.00 Tm (In plain English, what it is: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 189.00 105.00 Tm (The federal regulation setting the 120-day Original Medicare redetermination) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 92.00 Tm (window.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 79.00 Tm (What it can tell you: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 153.00 79.00 Tm (120 calendar days from receipt of initial determination, with receipt presumed 5 calendar) Tj ET
 0.7 0.7 0.7 RG 0.6 w 54.0 42.00 m 558.0 42.00 l S
-BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (04-federal-statutes-regulations  |  Page 3 of 3) Tj ET
+BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (04-federal-statutes-regulations  |  Page 3 of 4) Tj ET
 endstream
 endobj
 27 0 obj
@@ -332,47 +343,153 @@ endobj
 << /Type /Annot /Subtype /Link /Rect [82.00 185.00 329.52 197.50] /Border [0 0 0] /A << /S /URI /URI (https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf) >> >>
 endobj
 34 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R /Annots [27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R] >>
+<< /Type /Annot /Subtype /Link /Rect [54.00 137.00 558.00 150.00] /Border [0 0 0] /A << /S /URI /URI (https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/p) >> >>
+endobj
+35 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R /Annots [27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R 34 0 R] >>
+endobj
+36 0 obj
+<< /Length 7174 >>
+stream
+BT /F2 9.0 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.00 752.00 Tm (Data Pond - Federal Statutes, Regulations & CMS Guidance) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 744.00 m 558.0 744.00 l S
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 732.00 Tm (days after notice date unless evidence rebuts the presumption.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 719.00 Tm (What you can do with it: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 166.50 719.00 Tm (Use as the receipt-date clock authority \(including the 5-day mail offset\) for Medicare) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 706.00 Tm (Level 1 appeals.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 693.00 Tm (Best for: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 693.00 Tm (Legal reviewers, appeals staff, auditors) Tj ET
+BT /F2 8.5 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 680.00 Tm (URL: ) Tj ET
+BT /F1 8.5 Tf 0.05 0.35 0.70 rg 1 0 0 1 82.00 680.00 Tm (https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942) Tj ET
+BT /F2 10.5 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 660.00 Tm ([PS-057]  42 CFR § 405.962: Timeframe for filing a request for a reconsideration) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 645.00 Tm (APA 7th: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 94.50 645.00 Tm (Electronic Code of Federal Regulations \(2026\). 42 CFR § 405.962: Timeframe for filing a request for a) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 632.00 Tm (reconsideration. eCFR \(GovInfo / National Archives\).) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 619.00 Tm (https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962.) Tj ET
+BT /F1 4.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 606.00 Tm () Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 598.00 Tm (In plain English, what it is: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 189.00 598.00 Tm (The federal regulation setting the QIC reconsideration filing window for Original) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 585.00 Tm (Medicare.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 572.00 Tm (What it can tell you: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 153.00 572.00 Tm (The 180-day Level 2 QIC reconsideration deadline and the 5-day presumed receipt offset.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 559.00 Tm (What you can do with it: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 166.50 559.00 Tm (Use as the authority for Medicare Level 2 external/reconsideration clocks.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 546.00 Tm (Best for: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 546.00 Tm (Legal reviewers, appeals staff) Tj ET
+BT /F2 8.5 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 533.00 Tm (URL: ) Tj ET
+BT /F1 8.5 Tf 0.05 0.35 0.70 rg 1 0 0 1 82.00 533.00 Tm (https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962) Tj ET
+BT /F2 10.5 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 513.00 Tm ([PS-058]  42 CFR § 435.916: Periodic renewal of Medicaid eligibility) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 498.00 Tm (APA 7th: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 94.50 498.00 Tm (Electronic Code of Federal Regulations \(2026\). 42 CFR § 435.916: Periodic renewal of Medicaid) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 485.00 Tm (eligibility. eCFR \(GovInfo / National Archives\). https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 472.00 Tm (435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916.) Tj ET
+BT /F1 4.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 459.00 Tm () Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 451.00 Tm (In plain English, what it is: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 189.00 451.00 Tm (The federal Medicaid renewal rule including the 90-day missed-paperwork) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 438.00 Tm (reconsideration period.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 425.00 Tm (What it can tell you: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 153.00 425.00 Tm (States must reconsider eligibility without a new application if the renewal form is) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 412.00 Tm (returned within 90 days after termination \(or longer if elected by the state\).) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 399.00 Tm (What you can do with it: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 166.50 399.00 Tm (Use for missed-renewal reopening logic distinct from a formal appeal.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 386.00 Tm (Best for: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 386.00 Tm (Caseworkers, eligibility engines, auditors) Tj ET
+BT /F2 8.5 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 373.00 Tm (URL: ) Tj ET
+BT /F1 8.5 Tf 0.05 0.35 0.70 rg 1 0 0 1 82.00 373.00 Tm (https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916) Tj ET
+BT /F2 10.5 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 353.00 Tm ([PS-059]  45 CFR § 155.520: Appeal requests \(Exchange eligibility appeals\)) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 338.00 Tm (APA 7th: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 94.50 338.00 Tm (Electronic Code of Federal Regulations \(2026\). 45 CFR § 155.520: Appeal requests \(Exchange eligibility) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 325.00 Tm (appeals\). eCFR \(GovInfo / National Archives\).) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 312.00 Tm (https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520.) Tj ET
+BT /F1 4.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 299.00 Tm () Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 291.00 Tm (In plain English, what it is: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 189.00 291.00 Tm (The federal ACA rule governing Exchange eligibility appeal filing windows.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 278.00 Tm (What it can tell you: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 153.00 278.00 Tm (90 days from the notice of eligibility determination to request an appeal with the) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 265.00 Tm (Exchange or appeals entity.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 252.00 Tm (What you can do with it: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 166.50 252.00 Tm (Use as the final-determination-date clock authority for Pennie eligibility appeals.) Tj ET
+BT /F2 9.0 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 239.00 Tm (Best for: ) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 99.00 239.00 Tm (Legal reviewers, navigators, auditors) Tj ET
+BT /F2 8.5 Tf 0.10 0.25 0.40 rg 1 0 0 1 54.00 226.00 Tm (URL: ) Tj ET
+BT /F1 8.5 Tf 0.05 0.35 0.70 rg 1 0 0 1 82.00 226.00 Tm (https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 42.00 m 558.0 42.00 l S
+BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (04-federal-statutes-regulations  |  Page 4 of 4) Tj ET
+endstream
+endobj
+37 0 obj
+<< /Type /Annot /Subtype /Link /Rect [82.00 678.00 586.00 690.50] /Border [0 0 0] /A << /S /URI /URI (https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942) >> >>
+endobj
+38 0 obj
+<< /Type /Annot /Subtype /Link /Rect [54.00 617.00 489.24 630.00] /Border [0 0 0] /A << /S /URI /URI (https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962) >> >>
+endobj
+39 0 obj
+<< /Type /Annot /Subtype /Link /Rect [82.00 531.00 488.64 543.50] /Border [0 0 0] /A << /S /URI /URI (https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962) >> >>
+endobj
+40 0 obj
+<< /Type /Annot /Subtype /Link /Rect [54.00 483.00 558.00 496.00] /Border [0 0 0] /A << /S /URI /URI (https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-) >> >>
+endobj
+41 0 obj
+<< /Type /Annot /Subtype /Link /Rect [82.00 371.00 586.00 383.50] /Border [0 0 0] /A << /S /URI /URI (https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916) >> >>
+endobj
+42 0 obj
+<< /Type /Annot /Subtype /Link /Rect [54.00 310.00 489.24 323.00] /Border [0 0 0] /A << /S /URI /URI (https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520) >> >>
+endobj
+43 0 obj
+<< /Type /Annot /Subtype /Link /Rect [82.00 224.00 488.64 236.50] /Border [0 0 0] /A << /S /URI /URI (https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520) >> >>
+endobj
+44 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 36 0 R /Annots [37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R] >>
 endobj
 xref
-0 35
+0 45
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
-0000000136 00000 n 
-0000000233 00000 n 
-0000000335 00000 n 
-0000008627 00000 n 
-0000008799 00000 n 
-0000008971 00000 n 
-0000009163 00000 n 
-0000009355 00000 n 
-0000009549 00000 n 
-0000009743 00000 n 
-0000009951 00000 n 
-0000010157 00000 n 
-0000010356 00000 n 
-0000019250 00000 n 
-0000019472 00000 n 
-0000019694 00000 n 
-0000019912 00000 n 
-0000020130 00000 n 
-0000020322 00000 n 
-0000020514 00000 n 
-0000020687 00000 n 
-0000020860 00000 n 
-0000021035 00000 n 
-0000021246 00000 n 
-0000028539 00000 n 
-0000028715 00000 n 
-0000028921 00000 n 
-0000029127 00000 n 
-0000029344 00000 n 
-0000029608 00000 n 
-0000029790 00000 n 
-0000029972 00000 n 
+0000000143 00000 n 
+0000000240 00000 n 
+0000000342 00000 n 
+0000008634 00000 n 
+0000008806 00000 n 
+0000008978 00000 n 
+0000009170 00000 n 
+0000009362 00000 n 
+0000009556 00000 n 
+0000009750 00000 n 
+0000009958 00000 n 
+0000010164 00000 n 
+0000010363 00000 n 
+0000019257 00000 n 
+0000019479 00000 n 
+0000019701 00000 n 
+0000019919 00000 n 
+0000020137 00000 n 
+0000020329 00000 n 
+0000020521 00000 n 
+0000020694 00000 n 
+0000020867 00000 n 
+0000021042 00000 n 
+0000021253 00000 n 
+0000029861 00000 n 
+0000030037 00000 n 
+0000030243 00000 n 
+0000030449 00000 n 
+0000030666 00000 n 
+0000030930 00000 n 
+0000031112 00000 n 
+0000031294 00000 n 
+0000031479 00000 n 
+0000031683 00000 n 
+0000038909 00000 n 
+0000039161 00000 n 
+0000039379 00000 n 
+0000039597 00000 n 
+0000039786 00000 n 
+0000040038 00000 n 
+0000040256 00000 n 
+0000040474 00000 n 
 trailer
-<< /Size 35 /Root 1 0 R >>
+<< /Size 45 /Root 1 0 R >>
 startxref
-30169
+40671
 %%EOF

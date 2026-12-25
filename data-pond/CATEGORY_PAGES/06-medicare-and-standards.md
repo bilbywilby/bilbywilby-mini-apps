@@ -1,6 +1,6 @@
 # Medicare, Cryptographic & Linux Forensics Standards
 
-Primary Source Data Pond · 10 sources · Verified 2026-12-25
+Primary Source Data Pond · 12 sources · Verified 2026-12-25
 
 | ID | Source (APA 7th) | Plain-English Use |
 |---|---|---|
@@ -14,6 +14,8 @@ Primary Source Data Pond · 10 sources · Verified 2026-12-25
 | PS-052 | freedesktop.org (2026). systemd.socket(5): socket unit configuration. freedesktop.org. https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html. | BindIPv6Only=, BindToDevice=, and how systemd can hold a listening file descriptor before a service starts. Pair ss checks with socket unit inspection during Linux persistence reviews. |
 | PS-053 | The Linux Kernel Organization (2026). Virtual Routing and Forwarding (VRF). kernel.org. https://docs.kernel.org/networking/vrf.html. | How VRFs create separate routing tables and can be nested within network namespaces. Use to prevent misreading a VRF-scoped or namespaced listener as globally exposed or unused. |
 | PS-054 | Pennsylvania Department of Human Services (2026). COMPASS: Apply for and manage human services benefits online. Commonwealth of Pennsylvania. https://www.compass.dhs.pa.gov/home/#/. | Where consumers apply for, renew, and update contact information for Medicaid and CHIP. Link from consumer guidance to the official portal and use it to explain where contact data must be kept current. |
+| PS-060 | Centers for Medicare & Medicaid Services (2026). Federal District Court Review (Medicare amount in controversy). CMS. https://cms.gov/medicare/appeals-and-grievances/mmcag/fed. | $1,960 for calendar year 2026 and $2,000 for calendar year 2027 for Level 5 federal district court review. Use to enforce the 2027 AIC cutover in Medicare appeal validation rules. |
+| PS-061 | Centers for Medicare & Medicaid Services (2026). Third Level of Appeal: Decision by OMHA Administrative Law Judge. CMS. https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing. | $200 amount in controversy for 2026 and 2027 for Medicare Level 3 ALJ hearings. Use to verify Level 3 ALJ AIC thresholds in 2027 rule engines. |
 
 ## Individual Source Notes
 
@@ -96,4 +98,20 @@ Primary Source Data Pond · 10 sources · Verified 2026-12-25
 - **What you can do with it:** Link from consumer guidance to the official portal and use it to explain where contact data must be kept current.
 - **Best for:** Consumers, caseworkers, navigators
 - **APA 7th:** Pennsylvania Department of Human Services (2026). COMPASS: Apply for and manage human services benefits online. Commonwealth of Pennsylvania. https://www.compass.dhs.pa.gov/home/#/.
+
+### PS-060 — Federal District Court Review (Medicare amount in controversy)
+
+- **What it is:** Official CMS page stating the annual Medicare judicial-review amount-in-controversy threshold.
+- **What it can tell you:** $1,960 for calendar year 2026 and $2,000 for calendar year 2027 for Level 5 federal district court review.
+- **What you can do with it:** Use to enforce the 2027 AIC cutover in Medicare appeal validation rules.
+- **Best for:** Legal reviewers, appeals staff, auditors
+- **APA 7th:** Centers for Medicare & Medicaid Services (2026). Federal District Court Review (Medicare amount in controversy). CMS. https://cms.gov/medicare/appeals-and-grievances/mmcag/fed.
+
+### PS-061 — Third Level of Appeal: Decision by OMHA Administrative Law Judge
+
+- **What it is:** Official CMS page stating the ALJ-level amount-in-controversy threshold.
+- **What it can tell you:** $200 amount in controversy for 2026 and 2027 for Medicare Level 3 ALJ hearings.
+- **What you can do with it:** Use to verify Level 3 ALJ AIC thresholds in 2027 rule engines.
+- **Best for:** Legal reviewers, appeals staff, auditors
+- **APA 7th:** Centers for Medicare & Medicaid Services (2026). Third Level of Appeal: Decision by OMHA Administrative Law Judge. CMS. https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing.
 

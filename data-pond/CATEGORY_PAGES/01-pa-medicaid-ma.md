@@ -1,6 +1,6 @@
 # Pennsylvania Medicaid / Medical Assistance (PA DHS)
 
-Primary Source Data Pond · 16 sources · Verified 2026-12-25
+Primary Source Data Pond · 17 sources · Verified 2026-12-25
 
 | ID | Source (APA 7th) | Plain-English Use |
 |---|---|---|
@@ -20,6 +20,7 @@ Primary Source Data Pond · 16 sources · Verified 2026-12-25
 | PS-014 | Pennsylvania Department of Human Services (2026). Medicaid and CHIP recipient communications. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-recipient-communications. | How to recognize official renewal mailings (including pink envelopes) and what to do with them. Use for consumer education and anti-phishing guidance around renewal packets. |
 | PS-015 | Pennsylvania Department of Human Services (2026). Hearings and appeals. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/hearings-and-appeals. | When a recipient can request a fair hearing to contest a denial, reduction, suspension, or termination of benefits. Cite when describing the state fair-hearing remedy distinct from commercial-plan external review. |
 | PS-016 | Pennsylvania Department of Human Services (2026). Medicaid and CHIP renewal glossary. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-glossary. | Definitions of renewal, COMPASS, verification, and related case-management terms. Use to align in-app terminology with DHS's own plain-language definitions. |
+| PS-055 | Pennsylvania Code and Bulletin (2026). Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3). Commonwealth of Pennsylvania. https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html. | 30 days from written notice, 60 days for no notice or agency inaction, 6 months for omitted appeal rights or agency error, plus the signed-affidavit exception. Use as the authoritative notice-date clock source for PA MA/CHIP appeal deadline engines. |
 
 ## Individual Source Notes
 
@@ -150,4 +151,12 @@ Primary Source Data Pond · 16 sources · Verified 2026-12-25
 - **What you can do with it:** Use to align in-app terminology with DHS's own plain-language definitions.
 - **Best for:** UX writers, consumer support
 - **APA 7th:** Pennsylvania Department of Human Services (2026). Medicaid and CHIP renewal glossary. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-glossary.
+
+### PS-055 — Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3)
+
+- **What it is:** The official Pennsylvania regulation governing MA and CHIP appeal filing windows.
+- **What it can tell you:** 30 days from written notice, 60 days for no notice or agency inaction, 6 months for omitted appeal rights or agency error, plus the signed-affidavit exception.
+- **What you can do with it:** Use as the authoritative notice-date clock source for PA MA/CHIP appeal deadline engines.
+- **Best for:** Legal reviewers, appeals staff, auditors
+- **APA 7th:** Pennsylvania Code and Bulletin (2026). Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3). Commonwealth of Pennsylvania. https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html.
 

@@ -12,7 +12,7 @@
     "05-pa-insurance-statutes": "Pennsylvania Insurance Statutes & Disclosures",
     "06-medicare-and-standards": "Medicare, Cryptographic & Linux Forensics Standards"
   },
-  "source_count": 54,
+  "source_count": 61,
   "sources": [
     {
       "id": "PS-001",
@@ -1463,6 +1463,195 @@
         "medicaid",
         "chip",
         "contact-data"
+      ],
+      "verified_on": "2026-12-25",
+      "cited_in": [
+        "briefings/pa-health-public/2026-12-25.md"
+      ]
+    },
+    {
+      "id": "PS-055",
+      "category": "01-pa-medicaid-ma",
+      "approved_primary_source": true,
+      "author": "Pennsylvania Code and Bulletin",
+      "year": "2026",
+      "title": "Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (\u00a7 275.3)",
+      "site": "Commonwealth of Pennsylvania",
+      "url": "https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html",
+      "apa_7th": "Pennsylvania Code and Bulletin (2026). Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (\u00a7 275.3). Commonwealth of Pennsylvania. https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html.",
+      "laymans_terms": {
+        "what_it_is": "The official Pennsylvania regulation governing MA and CHIP appeal filing windows.",
+        "what_it_can_tell_you": "30 days from written notice, 60 days for no notice or agency inaction, 6 months for omitted appeal rights or agency error, plus the signed-affidavit exception.",
+        "what_you_can_do_with_it": "Use as the authoritative notice-date clock source for PA MA/CHIP appeal deadline engines.",
+        "best_for": "Legal reviewers, appeals staff, auditors"
+      },
+      "tags": [
+        "appeals",
+        "55-pa-code-275-3",
+        "notice-date",
+        "affidavit"
+      ],
+      "verified_on": "2026-12-25",
+      "cited_in": [
+        "briefings/pa-health-public/2026-12-25.md"
+      ]
+    },
+    {
+      "id": "PS-056",
+      "category": "04-federal-statutes-regulations",
+      "approved_primary_source": true,
+      "author": "Electronic Code of Federal Regulations",
+      "year": "2026",
+      "title": "42 CFR \u00a7 405.942: Time frame for filing a request for a redetermination",
+      "site": "eCFR (GovInfo / National Archives)",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 42 CFR \u00a7 405.942: Time frame for filing a request for a redetermination. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942.",
+      "laymans_terms": {
+        "what_it_is": "The federal regulation setting the 120-day Original Medicare redetermination window.",
+        "what_it_can_tell_you": "120 calendar days from receipt of initial determination, with receipt presumed 5 calendar days after notice date unless evidence rebuts the presumption.",
+        "what_you_can_do_with_it": "Use as the receipt-date clock authority (including the 5-day mail offset) for Medicare Level 1 appeals.",
+        "best_for": "Legal reviewers, appeals staff, auditors"
+      },
+      "tags": [
+        "medicare",
+        "42-cfr-405-942",
+        "receipt-date",
+        "5-day-presumption"
+      ],
+      "verified_on": "2026-12-25",
+      "cited_in": [
+        "briefings/pa-health-public/2026-12-25.md"
+      ]
+    },
+    {
+      "id": "PS-057",
+      "category": "04-federal-statutes-regulations",
+      "approved_primary_source": true,
+      "author": "Electronic Code of Federal Regulations",
+      "year": "2026",
+      "title": "42 CFR \u00a7 405.962: Timeframe for filing a request for a reconsideration",
+      "site": "eCFR (GovInfo / National Archives)",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 42 CFR \u00a7 405.962: Timeframe for filing a request for a reconsideration. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962.",
+      "laymans_terms": {
+        "what_it_is": "The federal regulation setting the QIC reconsideration filing window for Original Medicare.",
+        "what_it_can_tell_you": "The 180-day Level 2 QIC reconsideration deadline and the 5-day presumed receipt offset.",
+        "what_you_can_do_with_it": "Use as the authority for Medicare Level 2 external/reconsideration clocks.",
+        "best_for": "Legal reviewers, appeals staff"
+      },
+      "tags": [
+        "medicare",
+        "42-cfr-405-962",
+        "qic",
+        "180-days"
+      ],
+      "verified_on": "2026-12-25",
+      "cited_in": [
+        "briefings/pa-health-public/2026-12-25.md"
+      ]
+    },
+    {
+      "id": "PS-058",
+      "category": "04-federal-statutes-regulations",
+      "approved_primary_source": true,
+      "author": "Electronic Code of Federal Regulations",
+      "year": "2026",
+      "title": "42 CFR \u00a7 435.916: Periodic renewal of Medicaid eligibility",
+      "site": "eCFR (GovInfo / National Archives)",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 42 CFR \u00a7 435.916: Periodic renewal of Medicaid eligibility. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916.",
+      "laymans_terms": {
+        "what_it_is": "The federal Medicaid renewal rule including the 90-day missed-paperwork reconsideration period.",
+        "what_it_can_tell_you": "States must reconsider eligibility without a new application if the renewal form is returned within 90 days after termination (or longer if elected by the state).",
+        "what_you_can_do_with_it": "Use for missed-renewal reopening logic distinct from a formal appeal.",
+        "best_for": "Caseworkers, eligibility engines, auditors"
+      },
+      "tags": [
+        "medicaid",
+        "42-cfr-435-916",
+        "renewals",
+        "90-days"
+      ],
+      "verified_on": "2026-12-25",
+      "cited_in": [
+        "briefings/pa-health-public/2026-12-25.md"
+      ]
+    },
+    {
+      "id": "PS-059",
+      "category": "04-federal-statutes-regulations",
+      "approved_primary_source": true,
+      "author": "Electronic Code of Federal Regulations",
+      "year": "2026",
+      "title": "45 CFR \u00a7 155.520: Appeal requests (Exchange eligibility appeals)",
+      "site": "eCFR (GovInfo / National Archives)",
+      "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR \u00a7 155.520: Appeal requests (Exchange eligibility appeals). eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520.",
+      "laymans_terms": {
+        "what_it_is": "The federal ACA rule governing Exchange eligibility appeal filing windows.",
+        "what_it_can_tell_you": "90 days from the notice of eligibility determination to request an appeal with the Exchange or appeals entity.",
+        "what_you_can_do_with_it": "Use as the final-determination-date clock authority for Pennie eligibility appeals.",
+        "best_for": "Legal reviewers, navigators, auditors"
+      },
+      "tags": [
+        "pennie",
+        "45-cfr-155-520",
+        "90-days",
+        "final-determination-date"
+      ],
+      "verified_on": "2026-12-25",
+      "cited_in": [
+        "briefings/pa-health-public/2026-12-25.md"
+      ]
+    },
+    {
+      "id": "PS-060",
+      "category": "06-medicare-and-standards",
+      "approved_primary_source": true,
+      "author": "Centers for Medicare & Medicaid Services",
+      "year": "2026",
+      "title": "Federal District Court Review (Medicare amount in controversy)",
+      "site": "CMS",
+      "url": "https://cms.gov/medicare/appeals-and-grievances/mmcag/fed",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). Federal District Court Review (Medicare amount in controversy). CMS. https://cms.gov/medicare/appeals-and-grievances/mmcag/fed.",
+      "laymans_terms": {
+        "what_it_is": "Official CMS page stating the annual Medicare judicial-review amount-in-controversy threshold.",
+        "what_it_can_tell_you": "$1,960 for calendar year 2026 and $2,000 for calendar year 2027 for Level 5 federal district court review.",
+        "what_you_can_do_with_it": "Use to enforce the 2027 AIC cutover in Medicare appeal validation rules.",
+        "best_for": "Legal reviewers, appeals staff, auditors"
+      },
+      "tags": [
+        "medicare",
+        "aic",
+        "2027",
+        "federal-court"
+      ],
+      "verified_on": "2026-12-25",
+      "cited_in": [
+        "briefings/pa-health-public/2026-12-25.md"
+      ]
+    },
+    {
+      "id": "PS-061",
+      "category": "06-medicare-and-standards",
+      "approved_primary_source": true,
+      "author": "Centers for Medicare & Medicaid Services",
+      "year": "2026",
+      "title": "Third Level of Appeal: Decision by OMHA Administrative Law Judge",
+      "site": "CMS",
+      "url": "https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). Third Level of Appeal: Decision by OMHA Administrative Law Judge. CMS. https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing.",
+      "laymans_terms": {
+        "what_it_is": "Official CMS page stating the ALJ-level amount-in-controversy threshold.",
+        "what_it_can_tell_you": "$200 amount in controversy for 2026 and 2027 for Medicare Level 3 ALJ hearings.",
+        "what_you_can_do_with_it": "Use to verify Level 3 ALJ AIC thresholds in 2027 rule engines.",
+        "best_for": "Legal reviewers, appeals staff, auditors"
+      },
+      "tags": [
+        "medicare",
+        "aic",
+        "alj",
+        "200-usd"
       ],
       "verified_on": "2026-12-25",
       "cited_in": [
