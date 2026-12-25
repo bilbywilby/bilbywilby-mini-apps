@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     id("com.android.application")
     id("com.chaquo.python")
@@ -188,6 +190,6 @@ tasks.register<DefaultTask>("verifyRealWorldDataManifest") {
 }
 
 tasks.withType<Test>().configureEach {
-    dependsOn(verifyGoldenFixturesManifest)
-    dependsOn(verifyRealWorldDataManifest)
+    dependsOn("verifyGoldenFixturesManifest")
+    dependsOn("verifyRealWorldDataManifest")
 }
