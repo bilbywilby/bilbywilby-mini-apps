@@ -21,12 +21,13 @@ import com.keystone.health.audit.data.ChaquopyBridgeInvoker
 import com.keystone.health.audit.data.PaAuditBridgeRepository
 import com.keystone.health.audit.ui.AuditScreen
 import com.keystone.health.audit.ui.AuditViewModel
+import com.keystone.health.ui.theme.KeystoneHealthTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            KeystoneHealthTheme {
                 KeystoneHealthApp()
             }
         }

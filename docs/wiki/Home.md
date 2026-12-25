@@ -17,6 +17,7 @@ Keystone Health is a Pennsylvania public-health audit and appeals support projec
 | [Data Pond and Primary Sources](Data-Pond-and-Primary-Sources.md) | APA 7th source catalog, PDFs, layman guides |
 | [Build and Test](Build-and-Test.md) | Local checks, Termux gate, Android build notes |
 | [Security and Integrity](Security-and-Integrity.md) | Manifest/sha256 policy, gate, secret scan, hook behavior |
+| [UI Roadmap](UI-Roadmap.md) | Planned Material 3 audit UI add-ons and acceptance checks |
 
 ## Primary-source policy
 
