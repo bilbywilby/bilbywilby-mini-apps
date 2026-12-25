@@ -268,7 +268,7 @@ def main() -> None:
         if p.is_file() and p.name != "REAL_WORLD.sha256":
             digest = hashlib.sha256(p.read_bytes()).hexdigest()
             lines.append(f"{digest}  {p.name}")
-    manifest = "\n".join(sorted(lines, key=lambda x: x.split("  ", 1)[1])) + "\n"
+    manifest = "\n".join(sorted(lines)) + "\n"  # LC_ALL=C whole-line sort
     atomic_write(POND / "REAL_WORLD.sha256", manifest)
     atomic_write(ASSETS / "REAL_WORLD.sha256", manifest)
     print(f"Built {len(datasets)} real-world datasets + README + REAL_WORLD.sha256 in {POND}")

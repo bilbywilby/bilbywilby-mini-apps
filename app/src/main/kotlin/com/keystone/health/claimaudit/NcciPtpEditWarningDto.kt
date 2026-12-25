@@ -1,6 +1,5 @@
 package com.keystone.health.claimaudit
 
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
