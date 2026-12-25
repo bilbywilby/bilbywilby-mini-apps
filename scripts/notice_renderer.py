@@ -16,6 +16,9 @@ class NoticeDraft:
     body_markdown: str
     citations: tuple[dict[str, str], ...]
     limitations: tuple[str, ...]
+    headline: str = ""
+    recommended_next_step: str = ""
+    call_script_fields: tuple[dict[str, str], ...] = ()
 
 
 def _as_lines(items: Sequence[str]) -> str:
@@ -42,9 +45,20 @@ def render_question_notice(
         "Informational only, not legal or medical advice.",
     )
     next_steps = tuple(str(x) for x in finding.get("next_steps", []))
+    call_script = case.get("call_script", {})
+    call_lines = [
+        f"Who to call: {call_script.get('who_to_call', case.get('insurer', {}).get('name', '[INSURER/PROVIDER]'))}",
+        f"Policy/claim ref: {call_script.get('reference', docs.get('eob', {}).get('id', '[REFERENCE]'))}",
+        f"Ask: {call_script.get('question', 'Why is the amount I owe different from my EOB, and what is the appeal deadline?')}",
+        "Write down: date, person name, reference number.",
+    ]
     body = f"""# {template_id}: Question / Appeal Letter (SYNTHETIC-SAFE TEMPLATE)
 
 > Informational only, not legal or medical advice. Confirm all facts against your documents.
+
+## Do this next (plain language)
+- **Do not pay the difference yet until you get a written explanation.**
+- Call and ask for an itemized bill and the appeal deadline.
 
 Date: {docs.get('denial_notice', {}).get('notice_date', '[DATE]')}
 To: {case.get('insurer', {}).get('name', '[INSURER]')} Appeals/Grievances
@@ -58,6 +72,9 @@ RE: Bill {docs.get('bill', {}).get('id', '[BILL]')} / EOB {docs.get('eob', {}).g
 
 ## Why I am asking
 {why.get('rule', '')}
+
+## Phone call script (copy/read aloud)
+{_as_lines(call_lines)}
 
 ## Requested action
 1. Provide a written explanation/itemization for the amount in question.
@@ -73,10 +90,21 @@ RE: Bill {docs.get('bill', {}).get('id', '[BILL]')} / EOB {docs.get('eob', {}).g
 ## Limitations
 {_as_lines(limitations)}
 """
+    call_script_fields = tuple(
+        {"label": k, "value": str(v)} for k, v in {
+            "who_to_call": call_script.get("who_to_call", case.get("insurer", {}).get("name", "[INSURER/PROVIDER]")),
+            "reference": call_script.get("reference", docs.get("eob", {}).get("id", "[REFERENCE]")),
+            "question": call_script.get("question", "Why is the amount I owe different from my EOB, and what is the appeal deadline?"),
+            "note_to_record": "Date, person name, reference number",
+        }.items()
+    )
     return NoticeDraft(
         template_id=template_id,
         title="Question / Appeal Letter",
         body_markdown=body,
         citations=citations,
         limitations=limitations,
+        headline=str(finding.get("headline", "")),
+        recommended_next_step="Do not pay the difference yet until you get a written explanation. Call and ask for an itemized bill and the appeal deadline.",
+        call_script_fields=call_script_fields,
     )
