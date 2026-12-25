@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+export LC_ALL=C
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+fail() {
+    printf 'pre-commit fixture guard: %s\n' "$1" >&2
+    exit 1
+}
+
+git rev-parse --verify HEAD >/dev/null 2>&1 || exit 0
+
+STAGED_PATHS="$(git diff --cached --name-only --diff-filter=ACMRD)"
+UNSTAGED_PATHS="$(git diff --name-only --diff-filter=ACMRD)"
+
+has_prefix() {
+    list="$1"
+    prefix="$2"
+    printf '%s\n' "$list" | grep -q "^${prefix}/"
+}
+
+has_exact() {
+    list="$1"
+    target="$2"
+    printf '%s\n' "$list" | grep -qx "$target"
+}
+
+# 1. No unstaged drift on either manifest
+if has_exact "$UNSTAGED_PATHS" "tests/fixtures/FIXTURES.sha256" || has_exact "$UNSTAGED_PATHS" "app/src/test/resources/fixtures/FIXTURES.sha256"; then
+    fail "unstaged changes detected on FIXTURES.sha256; stage or restore both manifests."
+fi
+
+# 2. Fixture co-staging whenever any fixture or manifest is staged
+fixture_touched=0
+if has_prefix "$STAGED_PATHS" "tests/fixtures" || has_prefix "$STAGED_PATHS" "app/src/test/resources/fixtures"; then
+    fixture_touched=1
+fi
+
+if [ "$fixture_touched" -eq 1 ]; then
+    has_exact "$STAGED_PATHS" "tests/fixtures/FIXTURES.sha256" || fail "missing staged tests/fixtures/FIXTURES.sha256"
+    has_exact "$STAGED_PATHS" "app/src/test/resources/fixtures/FIXTURES.sha256" || fail "missing staged app/src/test/resources/fixtures/FIXTURES.sha256"
+fi
+
+[ -d "tests/fixtures" ] || fail "missing tests/fixtures"
+[ -d "app/src/test/resources/fixtures" ] || fail "missing app/src/test/resources/fixtures"
+[ -f "tests/fixtures/FIXTURES.sha256" ] && [ ! -L "tests/fixtures/FIXTURES.sha256" ] || fail "invalid or symlinked tests/fixtures/FIXTURES.sha256"
+[ -f "app/src/test/resources/fixtures/FIXTURES.sha256" ] && [ ! -L "app/src/test/resources/fixtures/FIXTURES.sha256" ] || fail "invalid or symlinked app/src/test/resources/fixtures/FIXTURES.sha256"
+
+# 3. LC_ALL=C ordering + sha256sum checks + symlink rejection
+check_dir_manifest() {
+    dir="$1"
+    manifest="$2"
+
+    for p in "$dir"/* "$dir"/.[!.]* "$dir"/..?*; do
+        [ -e "$p" ] || [ -L "$p" ] || continue
+        if [ -L "$p" ]; then
+            fail "symlinked fixture path forbidden: $p"
+        fi
+    done
+
+    names_tmp="$(mktemp "${TMPDIR:-/tmp}/fixtures_names.XXXXXX")"
+    sorted_tmp="$(mktemp "${TMPDIR:-/tmp}/fixtures_sorted.XXXXXX")"
+    disk_tmp="$(mktemp "${TMPDIR:-/tmp}/fixtures_disk.XXXXXX")"
+    trap 'rm -f "$names_tmp" "$sorted_tmp" "$disk_tmp"' EXIT
+
+    LC_ALL=C awk '
+        NF == 0 { next }
+        $0 !~ /^[0-9a-f]{64}  [A-Za-z0-9._-]+$/ { exit 2 }
+        { print $2 }
+    ' "$manifest" > "$names_tmp" || fail "malformed manifest lines in $manifest"
+
+    LC_ALL=C sort "$names_tmp" > "$sorted_tmp"
+    cmp -s "$names_tmp" "$sorted_tmp" || fail "manifest not sorted in LC_ALL=C order: $manifest"
+
+    (
+        cd "$dir" || exit 1
+        LC_ALL=C ls -1 | grep -v '^FIXTURES\.sha256$' | LC_ALL=C sort
+    ) > "$disk_tmp"
+    cmp -s "$sorted_tmp" "$disk_tmp" || fail "manifest entry set does not match files on disk in $dir"
+
+    (
+        cd "$dir" || exit 1
+        LC_ALL=C sha256sum -c --strict FIXTURES.sha256 >/dev/null 2>&1
+    ) || fail "sha256sum verification failed in $dir"
+
+    rm -f "$names_tmp" "$sorted_tmp" "$disk_tmp"
+    trap - EXIT
+}
+
+check_dir_manifest "tests/fixtures" "tests/fixtures/FIXTURES.sha256"
+check_dir_manifest "app/src/test/resources/fixtures" "app/src/test/resources/fixtures/FIXTURES.sha256"
+
+# 4. Byte-for-byte parity across both fixture directories
+src_list="$(mktemp "${TMPDIR:-/tmp}/src_files.XXXXXX")"
+dst_list="$(mktemp "${TMPDIR:-/tmp}/dst_files.XXXXXX")"
+trap 'rm -f "$src_list" "$dst_list"' EXIT
+
+(cd "tests/fixtures" && LC_ALL=C find . -maxdepth 1 -type f | LC_ALL=C sort) > "$src_list"
+(cd "app/src/test/resources/fixtures" && LC_ALL=C find . -maxdepth 1 -type f | LC_ALL=C sort) > "$dst_list"
+cmp -s "$src_list" "$dst_list" || fail "file list mismatch between tests/fixtures and app/src/test/resources/fixtures"
+
+while IFS= read -r rel; do
+    name="${rel#./}"
+    cmp -s "tests/fixtures/$name" "app/src/test/resources/fixtures/$name" || fail "content parity mismatch for $name"
+done < "$src_list"
+
+rm -f "$src_list" "$dst_list"
+trap - EXIT
+
+# Check GitHub Actions workflow SHA pinning (from test_workflow_sha_pins.py integration)
+staged_workflows="$(printf '%s\n' "$STAGED_PATHS" | grep -E '^\.github/workflows/[^/]+\.(yml|yaml)$' || true)"
+if [ -n "$staged_workflows" ]; then
+    PYTHONDONTWRITEBYTECODE=1 pytest -q tests/test_workflow_sha_pins.py
+fi

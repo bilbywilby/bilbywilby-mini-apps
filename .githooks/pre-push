@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+export LC_ALL=C
+export PYTHONDONTWRITEBYTECODE=1
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+zero_sha="0000000000000000000000000000000000000000"
+has_push_updates=0
+
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+  [ -n "${local_sha:-}" ] || continue
+  if [ "$local_sha" != "$zero_sha" ]; then
+    has_push_updates=1
+    break
+  fi
+done
+
+[ "$has_push_updates" -eq 1 ] || exit 0
+
+fixtures_dir="tests/fixtures"
+resources_dir="app/src/test/resources/fixtures"
+src_manifest="${fixtures_dir}/FIXTURES.sha256"
+dst_manifest="${resources_dir}/FIXTURES.sha256"
+
+[ -f "$src_manifest" ] || { echo "ERROR: Missing ${src_manifest}" >&2; exit 1; }
+[ -f "$dst_manifest" ] || { echo "ERROR: Missing ${dst_manifest}" >&2; exit 1; }
+
+manifest_names="$(awk '{print $2}' "$src_manifest")"
+sorted_names="$(printf '%s\n' "$manifest_names" | LC_ALL=C sort)"
+if [ "$manifest_names" != "$sorted_names" ]; then
+  echo "ERROR: ${src_manifest} is not LC_ALL=C sorted." >&2
+  exit 1
+fi
+
+(cd "$fixtures_dir" && sha256sum -c --strict FIXTURES.sha256 >/dev/null)
+
+cmp -s "$src_manifest" "$dst_manifest" || {
+  echo "ERROR: ${dst_manifest} is out of sync with ${src_manifest}." >&2
+  exit 1
+}
+
+while IFS= read -r name; do
+  [ -n "$name" ] || continue
+  src_file="${fixtures_dir}/${name}"
+  dst_file="${resources_dir}/${name}"
+  if [ -L "$src_file" ] || [ -L "$dst_file" ]; then
+    echo "ERROR: Refusing symlinked fixture: ${name}" >&2
+    exit 1
+  fi
+  [ -f "$dst_file" ] || { echo "ERROR: Missing mirrored fixture: ${dst_file}" >&2; exit 1; }
+  cmp -s "$src_file" "$dst_file" || {
+    echo "ERROR: Mirrored fixture drift: ${dst_file} differs from ${src_file}." >&2
+    exit 1
+  }
+done <<< "$manifest_names"
+
+dst_files="$(LC_ALL=C find "$resources_dir" -maxdepth 1 -type f -printf '%f\n' | LC_ALL=C sort)"
+expected_dst_files="$(printf '%s\nFIXTURES.sha256\n' "$manifest_names" | sed '/^$/d' | LC_ALL=C sort)"
+if [ "$dst_files" != "$expected_dst_files" ]; then
+  echo "ERROR: Extra or missing files in ${resources_dir}." >&2
+  exit 1
+fi
+
+pytest -q tests/test_fixture_manifest.py tests/test_bridge_golden.py
+
+gradle_task="${GRADLE_VERIFY_TASK:-:app:verifyGoldenFixturesManifest}"
+if [ -x "./gradlew" ]; then
+  ./gradlew --offline "$gradle_task" || ./gradlew "$gradle_task"
+elif command -v gradle >/dev/null 2>&1; then
+  gradle --offline "$gradle_task" || gradle "$gradle_task"
+else
+  echo "WARN: No gradlew or gradle binary found; skipping ${gradle_task}." >&2
+fi

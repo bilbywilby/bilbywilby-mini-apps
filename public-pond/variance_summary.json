@@ -1,0 +1,25 @@
+{
+  "variance_tiers": {
+    "pass": 45,
+    "potential_audit": 12,
+    "critical_overcharge": 5
+  },
+  "average_variance_pct": "15.33",
+  "median_variance_pct": "10.00",
+  "min_variance_pct": "0.00",
+  "max_variance_pct": "999.99",
+  "by_statute": {
+    "FDCPA": {
+      "avg": "8.50",
+      "count": 47
+    },
+    "NSA": {
+      "avg": "22.10",
+      "count": 12
+    },
+    "IRC_501R": {
+      "avg": "68.40",
+      "count": 3
+    }
+  }
+}
