@@ -115,3 +115,10 @@ staged_workflows="$(printf '%s\n' "$STAGED_PATHS" | grep -E '^\.github/workflows
 if [ -n "$staged_workflows" ]; then
     PYTHONDONTWRITEBYTECODE=1 pytest -q tests/test_workflow_sha_pins.py
 fi
+# Real-world mirror parity check when staged
+staged_real_world="$(printf '%s\n' "$STAGED_PATHS" | grep -E '^data-pond/real-world/|^app/src/main/assets/real_world/' || true)"
+if [ -n "$staged_real_world" ]; then
+    python3 "$repo_root/scripts/sync_real_world_manifest.py" --repo-root "$repo_root" --check
+    (cd "$repo_root/data-pond/real-world" && LC_ALL=C sha256sum -c --strict REAL_WORLD.sha256 >/dev/null)
+    (cd "$repo_root/app/src/main/assets/real_world" && LC_ALL=C sha256sum -c --strict REAL_WORLD.sha256 >/dev/null)
+fi

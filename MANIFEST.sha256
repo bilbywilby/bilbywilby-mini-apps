@@ -1,5 +1,5 @@
-1aa4268cac80038e4bd2ca54228373499b68f4a50286b26a5106e44464e11415  .githooks/pre-commit
-049c13cfcf01d6cdcb0bbb975c4d9e094c9c08c627c706992d06a730ad05afcf  .githooks/pre-push
+9b852460321f5726766ff5aa7d389eae920ecc73b9b8780c34eb986d21cf66f8  .githooks/pre-commit
+fc4ddead189f868d4c0b2d7cf6802122dbc6b01bbcea614dfc2f7e7649a19ee4  .githooks/pre-push
 725e97fec8d9da188d65154678ff827f54c6cb3a3c6ea85e4116ee47391dc5e9  .github/workflows/golden-fixtures-gate.yml
 d5dd9e136f0eaa77ff1d458edded29d4b8be7e8607e5e01371e5b862e44efd08  .github/workflows/release-apk-sign.yml
 6e7c7d4a75736d53b30ea3f9b51a02fbfb7e07299128e426829a981baeb13b11  .github/workflows/validate.yml
