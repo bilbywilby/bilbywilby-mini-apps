@@ -1,1 +1,0 @@
-{"claim_id": "CLM-QUAR-001", "patient_id": "PT-QUAR-001", "statute_domain": "FDCPA", "statute_ref": "15 U.S.C. 1692e", "billed_amount": "500.00", "benchmark_amount": "100.00", "collector_role": "third_party_agency", "notes": "Invalid statute reference; out of SOL window; quarantined", "quarantine_reason": "SOL_expired", "variance_pct": "999.99", "variance_tier": "CRITICAL"}

@@ -1,10 +1,3 @@
-import argparse
-import hashlib
-import json
-import os
-import pathlib
-import sys
-import tempfile
 """Command-line audit runner for the Keystone forensic audit engine.
 
 Usage:
@@ -20,14 +13,19 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import pathlib
 import secrets
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 from audit_engine import AuditConfig, AuditEngine, Severity
-from schema import ClaimRecord, PiiKeyError, PiiSanitizer, SchemaError, load_key_from_env
+from schema import ClaimRecord, KeyRing, PiiKeyError, PiiSanitizer, SchemaError, load_key_from_env
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -99,9 +97,6 @@ def main(argv: list[str] | None = None) -> int:
     return 1 if has_high else 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
-
 def run_rekey(
     *,
     keyring_path: pathlib.Path,
@@ -159,8 +154,20 @@ def run_rekey(
     return event
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+def _load_records(input_path: pathlib.Path) -> list[dict[str, Any]]:
+    _reject_symlink(input_path)
+    records: list[dict[str, Any]] = []
+    for line in input_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        parsed = json.loads(stripped)
+        if not isinstance(parsed, dict):
+            raise ValueError(f"Expected JSON object line in {input_path}")
+        records.append(parsed)
+    return records
+
+
 def _reject_symlink(path: pathlib.Path) -> None:
     if path.is_symlink():
         raise ValueError(f"Refusing symlink path: {path}")
@@ -219,3 +226,6 @@ def _load_keyring(keyring_path: pathlib.Path) -> tuple:
     return KeyRing(active_key_id=active_key_id, keys=decoded_keys), digest
 
 
+
+if __name__ == "__main__":
+    raise SystemExit(main())

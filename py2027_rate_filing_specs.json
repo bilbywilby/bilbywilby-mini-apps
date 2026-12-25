@@ -19,13 +19,23 @@
   "qpa_idr_rule_specs": {
     "qpa_cost_sharing": "Qualifying Payment Amount caps under 45 CFR \u00a7 149.140",
     "initial_payment_disclosure": "Must disclose initial payment amount and QPA basis to enrollees",
-    "pa_filing_windows": "Pennsylvania external-review filing windows: 4 months from final adverse benefit determination for regulated plans",
+    "pa_filing_windows": "Pennsylvania external-review filing windows: 4 months from final adverse benefit determination for regulated plans (40 P.S. \u00a7 991.2164e; Act 146 of 2022)",
     "erisa_exclusion": "Self-funded plans are ERISA-external; Pennsylvania state external-review rules do not apply",
     "statute_references": [
       "45 CFR \u00a7 149.140 (QPA determination)",
-      "45 CFR \u00a7 155.1025 (external review eligibility)",
-      "29 U.S.C. \u00a7 1132 (ERISA enforcement)"
-    ]
+      "45 CFR \u00a7 147.136 (internal claims and appeals and external review processes)",
+      "40 P.S. \u00a7 991.2164e / Act 146 of 2022 (4-month external review filing window)",
+      "29 U.S.C. \u00a7 1132 (ERISA civil enforcement)"
+    ],
+    "statutory_source_urls": {
+      "45 CFR \u00a7 147.102": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+      "45 CFR \u00a7 147.136": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136",
+      "45 CFR \u00a7 149.140": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-B/section-149.140",
+      "45 CFR Part 149": "https://govinfo.gov/link/cfr/45/149?link-type=pdf&sectionnum=110&year=mostrecent",
+      "40 P.S. \u00a7 991.2164e / Act 146 of 2022": "https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000.",
+      "29 U.S.C. \u00a7 1132": "https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim)"
+    },
+    "sources_verified_on": "2026-12-25"
   },
   "pending_statutory_bills": [
     {

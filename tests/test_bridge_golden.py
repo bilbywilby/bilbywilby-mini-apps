@@ -1,17 +1,17 @@
 from __future__ import annotations
 
+import importlib.util
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BRIDGE_DIR = ROOT / "app" / "src" / "main" / "python"
+BRIDGE_PATH = ROOT / "app" / "src" / "main" / "python" / "pa_audit" / "bridge.py"
 FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 
-if str(BRIDGE_DIR) not in sys.path:
-    sys.path.insert(0, str(BRIDGE_DIR))
-
-from pa_audit import bridge  # noqa: E402
+_spec = importlib.util.spec_from_file_location("keystone_pa_audit_bridge", BRIDGE_PATH)
+assert _spec is not None and _spec.loader is not None
+bridge = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bridge)
 
 
 def test_ok_golden_fixture_matches_contract() -> None:

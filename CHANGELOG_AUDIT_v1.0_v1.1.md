@@ -16,3 +16,20 @@ Keystone Health Baseline — v1.0 to v1.1 Changelog Audit
 ====================================================================
 v1.0 → v1.1 Changelog Table — Complete Audit Record
 ====================================================================
+
+## Primary Source Ledger (verified 2026-12-25)
+
+Every statutory and regulatory authority cited in the v1.0 → v1.1 changelog resolves to an
+official primary source below:
+
+| Authority | Primary URL |
+|---|---|
+| 42 Pa.C.S. § 5502 (computation of limitation periods) | https://legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.055.002.000..HTM |
+| 42 Pa.C.S. § 5525(a) (four-year limitation, contract actions) | https://legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.055.025.000..HTM |
+| 73 P.S. § 2270.1 et seq. (PA Fair Credit Extension Uniformity Act, Act 7 of 2000) | https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2000/0/0007..HTM |
+| 45 CFR Part 149 (No Surprises Act / NSA consumer protections) | https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149 |
+| 45 CFR § 149.140 (QPA methodology) | https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-B/section-149.140 |
+| 45 CFR § 147.136 (internal appeals and external review) | https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136 |
+| 26 U.S.C. § 501(r) / IRS § 501(r) guidance | https://irs.gov/charities-non-profits/charitable-organizations/requirements-for-501c3-hospitals-under-the-affordable-care-act-section-501r |
+| 40 P.S. § 991.2164e / Act 146 of 2022 (4-month external review window) | https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000. |
+| 29 U.S.C. § 1132 (ERISA civil enforcement) | https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim) |

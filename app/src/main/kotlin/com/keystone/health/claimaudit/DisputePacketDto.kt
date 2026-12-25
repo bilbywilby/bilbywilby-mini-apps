@@ -1,3 +1,7 @@
+package com.keystone.health.claimaudit
+
+import kotlinx.serialization.Serializable
+
 @Serializable
 data class DisputePacketDto(
     val packetFormCode: String,
