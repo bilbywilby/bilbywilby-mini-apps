@@ -9,3 +9,11 @@ node_modules/
 .tmp-*
 *.tmp-mcpreset
 .antigem-state/
+
+# Android/Gradle
+.gradle/
+local.properties
+*.iml
+.idea/
+/build/
+app/build/
