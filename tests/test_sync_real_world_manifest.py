@@ -107,3 +107,28 @@ def test_rejects_symlink_entry() -> None:
         r = _run("--repo-root", str(repo), "--check", cwd=repo)
         assert r.returncode != 0
         assert "symlink" in (r.stderr + r.stdout).lower()
+
+def test_check_detects_crlf_and_duplicate_manifest_entries() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        repo = Path(td)
+        src = repo / "data-pond" / "real-world"
+        dst = repo / "app/src/main/assets/real_world"
+        src.mkdir(parents=True)
+        dst.mkdir(parents=True)
+        (src / "a.json").write_text('{"a":1}\n', encoding="utf-8")
+        (dst / "a.json").write_text('{"a":1}\n', encoding="utf-8")
+        digest = _sha256(src / "a.json")
+        good = f"{digest}  a.json\n"
+        # CRLF
+        (src / "REAL_WORLD.sha256").write_bytes(good.replace("\n", "\r\n").encode("utf-8"))
+        (dst / "REAL_WORLD.sha256").write_text(good, encoding="utf-8")
+        bad = _run("--repo-root", str(repo), "--check", cwd=repo)
+        assert bad.returncode != 0
+        assert "crlf" in (bad.stderr + bad.stdout).lower() or "malformed" in (bad.stderr + bad.stdout).lower() or "newline" in (bad.stderr + bad.stdout).lower()
+        # duplicate entry
+        dup = good + good
+        (src / "REAL_WORLD.sha256").write_text(dup, encoding="utf-8")
+        (dst / "REAL_WORLD.sha256").write_text(dup, encoding="utf-8")
+        bad2 = _run("--repo-root", str(repo), "--check", cwd=repo)
+        assert bad2.returncode != 0
+        assert "duplicate" in (bad2.stderr + bad2.stdout).lower()
