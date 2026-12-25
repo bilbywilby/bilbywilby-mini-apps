@@ -9,6 +9,16 @@ RE: Question about bill BILL-001 / EOB EOB-001 / denial notice DENIAL-001
 
 I am writing to ask for a written explanation and to dispute the amount billed to me if it is not correct.
 
+## Do this next (plain language)
+- **Do not pay the difference yet until you get a written explanation.**
+- Call and ask for an itemized bill and the appeal deadline.
+
+## Phone call script (copy/read aloud)
+- Who to call: Sample Health Plan billing/appeals
+- Reference: EOB EOB-001 / Bill BILL-001
+- Ask: "Why is the amount I owe different from my EOB, and what is the appeal deadline?"
+- Write down: date, person name, reference number.
+
 ## What I found (check this)
 - Verdict: Question this
 - Bill amount is higher than the EOB patient responsibility shown.

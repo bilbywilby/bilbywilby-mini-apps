@@ -28,3 +28,8 @@ def test_render_question_notice_uses_finding_and_citations():
     assert "PS-037" in draft.body_markdown
     assert draft.citations and draft.citations[0]["id"] == "PS-037"
     assert "not legal or medical advice" in draft.body_markdown.lower()
+    assert "Do not pay the difference yet" in draft.body_markdown
+    assert "Phone call script" in draft.body_markdown
+    assert draft.headline == "Bill amount is higher than the EOB patient responsibility shown."
+    assert "Do not pay the difference yet" in draft.recommended_next_step
+    assert any(f["label"] == "reference" for f in draft.call_script_fields)
