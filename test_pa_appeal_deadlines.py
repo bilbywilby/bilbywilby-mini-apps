@@ -260,5 +260,43 @@ class TestPennieDeadlines(unittest.TestCase):
         self.assertIn("40 P.S. § 991.2164e", result["authority"])
 
 
+class TestInvalidInputs(unittest.TestCase):
+    def test_unknown_clock_basis_reports_error(self) -> None:
+        result = pad.compute_deadlines(
+            {
+                "program": "MEDICAID_MA",
+                "action_type": "ELIGIBILITY",
+                "clock_basis": "POSTMARK_DATE",
+                "notice_date": "2027-01-10",
+            }
+        )
+        self.assertFalse(result["valid"])
+        codes = [f["code"] for f in result["findings"]]
+        self.assertIn("UNKNOWN_CLOCK_BASIS", codes)
+        errors = [
+            f["message"] for f in result["findings"]
+            if f["code"] == "UNKNOWN_CLOCK_BASIS" and f["severity"] == "ERROR"
+        ]
+        self.assertTrue(errors)
+
+    def test_unknown_program_reports_error(self) -> None:
+        result = pad.compute_deadlines(
+            {
+                "program": "TRICARE_PA_TEST",
+                "action_type": "ELIGIBILITY",
+                "clock_basis": "NOTICE_DATE",
+                "notice_date": "2027-01-10",
+            }
+        )
+        self.assertFalse(result["valid"])
+        codes = [f["code"] for f in result["findings"]]
+        self.assertIn("UNKNOWN_PROGRAM", codes)
+        errors = [
+            f["message"] for f in result["findings"]
+            if f["code"] == "UNKNOWN_PROGRAM" and f["severity"] == "ERROR"
+        ]
+        self.assertTrue(errors)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
