@@ -107,7 +107,13 @@ def _parse_manifest(manifest_path: Path) -> tuple[list[str], dict[str, str], lis
     errors: list[str] = []
     if not manifest_path.is_file() or manifest_path.is_symlink():
         return [], {}, [f"Missing or non-regular manifest: {manifest_path}"]
-    text = manifest_path.read_text(encoding="utf-8")
+    raw = manifest_path.read_bytes()
+    if b"\r" in raw:
+        errors.append(f"{manifest_path}: CRLF/CR line endings are not allowed")
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return [], {}, [f"{manifest_path}: not valid UTF-8: {exc}"]
     if text and not text.endswith("\n"):
         errors.append(f"{manifest_path}: missing trailing newline")
     lines = text.splitlines()
@@ -119,7 +125,7 @@ def _parse_manifest(manifest_path: Path) -> tuple[list[str], dict[str, str], lis
             errors.append(f"{manifest_path}:{idx}: malformed manifest entry")
             continue
         digest, name = match.group(1), match.group(2)
-        if "/" in name or name in {".", "..", MANIFEST_NAME}:
+        if "/" in name or "\\" in name or name in {".", "..", MANIFEST_NAME}:
             errors.append(f"{manifest_path}:{idx}: disallowed manifest filename {name!r}")
             continue
         if name in entries:
