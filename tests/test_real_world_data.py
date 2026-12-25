@@ -11,6 +11,7 @@ FILES = [
     "pa_2027_program_parameters.json",
     "pa_py2027_rate_filings.json",
     "pa_rating_areas_counties_hios.json",
+    "resources_index.json",
 ]
 
 
