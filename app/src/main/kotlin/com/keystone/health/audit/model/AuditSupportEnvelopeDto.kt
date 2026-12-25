@@ -1,3 +1,8 @@
+package com.keystone.health.audit.model
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
 @Serializable
 data class AuditSupportEnvelopeDto(
     @SerialName("schema_version") val schemaVersion: Int = 1,

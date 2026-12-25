@@ -1,15 +1,55 @@
 plugins {
-    kotlin("jvm") version "1.9.23"
-    test("junit") version "4.13.2"
+    id("com.android.application")
+    id("com.chaquo.python")
+    kotlin("android")
+    kotlin("plugin.serialization") version "1.9.23"
 }
 
 repositories {
+    google()
     mavenCentral()
 }
 
+android {
+    namespace = "com.keystone.health"
+    compileSdk = 35
+    defaultConfig {
+        applicationId = "com.keystone.health"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 11
+        versionName = "1.1.0"
+    }
+    buildFeatures {
+        compose = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.14"
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = "3.11"
+        pip {
+            // Stdlib-only Python bridge: no third-party packages.
+        }
+    }
+    sourceSets {
+        get("main").srcDir("src/main/python")
+    }
+}
+
 dependencies {
-    implementation("org.jetbrains.kotlin:kotlin-stdlib")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+    implementation(platform("androidx.compose:compose-bom:2024.12.01"))
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.ui:ui")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
 }
 
 tasks.register<DefaultTask>("verifyGoldenFixturesManifest") {
@@ -70,6 +110,50 @@ tasks.register<DefaultTask>("verifyGoldenFixturesManifest") {
     }
 }
 
+tasks.register<DefaultTask>("verifyRealWorldDataManifest") {
+    val assetsDir = project.projectDir.toPath().resolve("src/main/assets/real_world")
+    val pondDir = rootProject.projectDir.toPath().resolve("data-pond/real-world")
+    val manifest = assetsDir.resolve("REAL_WORLD.sha256").toFile()
+
+    inputs.dir(assetsDir.toFile())
+    inputs.dir(pondDir.toFile())
+
+    doLast {
+        require(manifest.isFile) { "Missing manifest: ${manifest.absolutePath}" }
+        val lineRegex = Regex("""^([0-9a-f]{64})  ([A-Za-z0-9._-]+)$""")
+        val entries = manifest.readLines(Charsets.UTF_8).filter { it.isNotBlank() }.map { line ->
+            val m = lineRegex.matchEntire(line) ?: throw GradleException("Malformed real-world manifest line: $line")
+            m.groupValues[1] to m.groupValues[2]
+        }
+        val names = entries.map { it.second }
+        check(names == names.sorted()) { "REAL_WORLD.sha256 must be LC_ALL=C sorted" }
+        fun sha256Hex(file: java.io.File): String {
+            val digest = MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buf = ByteArray(65536)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n <= 0) break
+                    digest.update(buf, 0, n)
+                }
+            }
+            return digest.digest().joinToString("") { "%02x".format(it) }
+        }
+        listOf(assetsDir.toFile(), pondDir.toFile()).forEach { dir ->
+            val actual = dir.listFiles()?.filter { it.isFile }?.map { it.name }?.sorted() ?: emptyList()
+            check(actual == names.sorted()) { "Real-world dataset file set mismatch in ${dir.path}" }
+            entries.forEach { (expected, name) ->
+                val file = dir.resolve(name)
+                val actualHex = sha256Hex(file)
+                check(MessageDigest.isEqual(actualHex.toByteArray(), expected.toByteArray())) {
+                    "SHA-256 mismatch for ${file.path}: expected $expected, got $actualHex"
+                }
+            }
+        }
+    }
+}
+
 tasks.withType<Test>().configureEach {
     dependsOn(verifyGoldenFixturesManifest)
+    dependsOn(verifyRealWorldDataManifest)
 }

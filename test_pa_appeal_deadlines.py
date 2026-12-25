@@ -298,5 +298,56 @@ class TestInvalidInputs(unittest.TestCase):
         self.assertTrue(errors)
 
 
+class TestMissingKeysAndActionTypes(unittest.TestCase):
+    def test_missing_notice_date_raises_key_error(self) -> None:
+        with self.assertRaises(KeyError):
+            pad.compute_deadlines(
+                {
+                    "program": "MEDICAID_MA",
+                    "action_type": "ELIGIBILITY",
+                    "clock_basis": "NOTICE_DATE",
+                }
+            )
+
+    def test_missing_program_raises_key_error(self) -> None:
+        with self.assertRaises(KeyError):
+            pad.compute_deadlines(
+                {
+                    "action_type": "ELIGIBILITY",
+                    "clock_basis": "NOTICE_DATE",
+                    "notice_date": "2027-01-10",
+                }
+            )
+
+    def test_missing_clock_basis_raises_key_error(self) -> None:
+        with self.assertRaises(KeyError):
+            pad.compute_deadlines(
+                {
+                    "program": "MEDICAID_MA",
+                    "action_type": "ELIGIBILITY",
+                    "notice_date": "2027-01-10",
+                }
+            )
+
+    def test_unrecognized_action_type_reports_error_for_all_programs(self) -> None:
+        for program in ("MEDICAID_MA", "CHIP", "MEDICARE", "PENNIE"):
+            with self.subTest(program=program):
+                payload = {
+                    "program": program,
+                    "action_type": "BOGUS_ACTION",
+                    "clock_basis": "NOTICE_DATE",
+                    "notice_date": "2027-01-10",
+                }
+                if program == "MEDICARE":
+                    payload["medicare_level"] = 1
+
+                result = pad.compute_deadlines(payload)
+                self.assertFalse(result["valid"])
+                self.assertEqual(result["deadlines"], {})
+                self.assertEqual(result["authority"], "")
+                codes = [f["code"] for f in result["findings"]]
+                self.assertIn("UNKNOWN_ACTION_TYPE", codes)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
